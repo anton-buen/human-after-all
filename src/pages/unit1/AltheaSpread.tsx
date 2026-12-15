@@ -60,6 +60,8 @@ interface AudienceProfile {
   leadAppeal: string;
   priorityFocus: string;
   adaptedMessage: string;
+  balanceWorks: string;
+  pitfall: string;
   guidingQuestion: string;
 }
 
@@ -71,6 +73,10 @@ const AUDIENCE_PROFILES: AudienceProfile[] = [
     priorityFocus: 'System performance, architecture trade-offs & test coverage',
     adaptedMessage:
       'Present benchmark comparisons, security edge cases tested, and remaining architectural limitations plainly so peers can inspect the logic.',
+    balanceWorks:
+      'Logos makes the evidence inspectable, while Ethos signals accountability about limits and trade-offs.',
+    pitfall:
+      'Avoid treating dense metrics as self-explanatory or dismissing concerns that are not purely technical.',
     guidingQuestion:
       'What changes in the codebase, and what evidence proves it scales?',
   },
@@ -81,6 +87,10 @@ const AUDIENCE_PROFILES: AudienceProfile[] = [
     priorityFocus: 'Delivery timeline, sprint scope & team resource impact',
     adaptedMessage:
       'Translate technical debt or refactoring into concrete schedule risk, sprint velocity, and realistic mitigation milestones.',
+    balanceWorks:
+      'Ethos establishes that the estimate is trustworthy; Logos connects the engineering decision to delivery evidence.',
+    pitfall:
+      'Avoid burying scope and timing behind jargon or presenting uncertain estimates as guarantees.',
     guidingQuestion:
       'What does this decision require, and how does it protect delivery?',
   },
@@ -91,6 +101,10 @@ const AUDIENCE_PROFILES: AudienceProfile[] = [
     priorityFocus: 'Operational reliability, human workflow relief & cost clarity',
     adaptedMessage:
       'Connect features to daily human stakes—like saving clinic staff from stock disruptions—while defining unfamiliar terms plainly.',
+    balanceWorks:
+      'Pathos makes the workflow impact concrete, while Ethos supports confidence through clear limits and costs.',
+    pitfall:
+      'Avoid emotional promises that outpace the evidence or obscure recurring costs and friction.',
     guidingQuestion:
       'How does this solve our real problem without hidden friction?',
   },
@@ -136,16 +150,39 @@ const AudienceSwitcherWidget: React.FC = () => {
 
         <div className="rounded border border-mahogany/15 bg-white p-3 font-sans">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-mahogany">
-              Priority: {active.priorityFocus}
+            <span className="text-[9.5px] font-bold uppercase tracking-wider text-mahogany">
+              {active.audience}
             </span>
             <span className="rounded-sm bg-terracotta/15 px-2 py-0.5 text-[8.5px] font-bold uppercase text-terracotta">
               {active.leadAppeal}
             </span>
           </div>
-          <p className="mt-1.5 font-body text-[10.4px] leading-[1.48] text-charcoal">
-            {active.adaptedMessage}
-          </p>
+          <div className="mt-2 grid grid-cols-2 gap-3">
+            <div>
+              <h3 className="font-sans text-[8.8px] font-bold uppercase tracking-wider text-terracotta">
+                Stakeholder Priority &amp; Adapted Framing
+              </h3>
+              <p className="mt-1 font-body text-[9.8px] leading-[1.42] text-charcoal">
+                <strong className="font-sans text-mahogany">Priority:</strong>{' '}
+                {active.priorityFocus}
+              </p>
+              <p className="mt-1 font-body text-[10px] leading-[1.44] text-charcoal">
+                {active.adaptedMessage}
+              </p>
+            </div>
+            <div className="border-l border-mahogany/10 pl-3">
+              <h3 className="font-sans text-[8.8px] font-bold uppercase tracking-wider text-terracotta">
+                Why This Rhetorical Balance Works
+              </h3>
+              <p className="mt-1 font-body text-[9.8px] leading-[1.42] text-charcoal">
+                {active.balanceWorks}
+              </p>
+              <p className="mt-1 font-body text-[9.6px] leading-[1.4] text-mahogany/85">
+                <strong className="font-sans">Pitfall to avoid:</strong>{' '}
+                {active.pitfall}
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="rounded bg-mahogany px-3 py-1.5 font-sans text-[9.2px] text-cream">
@@ -319,7 +356,7 @@ export const AltheaPage2: React.FC = () => (
     sectionTitle="Unit 01 • Rhetorical Appeals & Persuasion Dynamics"
     footerLeft="By Althea Kate P. Fian • Content & Copy Editor"
   >
-    <div className="flex h-full flex-col gap-3.5">
+    <div className="flex h-full flex-col gap-2.5">
       <div>
         <h2 className="font-display text-[17px] font-bold text-mahogany">
           Being Right Isn&apos;t Always Enough: Three Ways to Make Your Point
@@ -444,7 +481,7 @@ export const AltheaPage2: React.FC = () => (
 
       <AudienceSwitcherWidget />
 
-      <div className="hidden rounded-md border border-mahogany/20 bg-white/85 p-3 print:block">
+      <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
         <h3 className="font-display text-[12px] font-bold text-mahogany">
           One Evidence Base, Three Audience Bridges
         </h3>
@@ -479,7 +516,7 @@ export const AltheaPage3: React.FC = () => (
     sectionTitle="Unit 01 • Communication Growth Roadmap"
     footerLeft="By Althea Kate P. Fian • Content & Copy Editor"
   >
-    <div className="flex h-full flex-col gap-3 print:pb-7">
+    <div className="flex h-full flex-col gap-3">
       <div>
         <h2 className="font-display text-[17px] font-bold text-mahogany">
           From Self-Awareness to Adaptability: A 5-Step Growth Roadmap
@@ -491,47 +528,50 @@ export const AltheaPage3: React.FC = () => (
         </p>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2.5">
-        {/* Step 1 & Step 2 side by side */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
-            <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
-              Step 01 • Audit Habits
-            </span>
-            <h3 className="mt-0.5 font-display text-[12px] font-bold text-mahogany">
-              Recognize Your Default
-            </h3>
-            <p className="mt-1 font-body text-[10px] leading-[1.46] text-charcoal">
-              Observe how you communicate when comfortable, uncertain, or
-              pressured. Do you prepare a detailed outline, think aloud while
-              solving, or pause before sharing an unfinished idea? When someone
-              disagrees, do you ask questions, defend your first answer, or go
-              quiet? The pattern is information, not a verdict.
-            </p>
-            <p className="mt-1.5 border-t border-mahogany/10 pt-1.5 font-body text-[9.6px] italic leading-[1.4] text-mahogany/85">
-              Self-check: Which setting brings out your best contribution, and
-              what small adjustment would help others hear it?
-            </p>
-          </div>
-
-          <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
-            <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
-              Step 02 • Audience Fit
-            </span>
-            <h3 className="mt-0.5 font-display text-[12px] font-bold text-mahogany">
-              Read the Room, Not Just the Spec
-            </h3>
-            <p className="mt-1 font-body text-[10px] leading-[1.46] text-charcoal">
-              Keep technical facts intact while adapting emphasis to what
-              matters to the listener{' '}
-              <CitationLink id="hirsh-2012" label="(Hirsh et al., 2012)" />.
-              Before a design review, learn whether the group needs a clear
-              decision, a risk comparison, or time to explore options. Define
-              unfamiliar terms and frame consequences in language each
-              stakeholder can act upon.
-            </p>
-          </div>
+      {/* Step 1 & Step 2 side by side */}
+      <div className="grid grid-cols-2 gap-3">
+        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
+          <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
+            Step 01 • Audit Habits
+          </span>
+          <h3 className="mt-0.5 font-display text-[12px] font-bold text-mahogany">
+            Recognize Your Default
+          </h3>
+          <p className="mt-1 font-body text-[10px] leading-[1.46] text-charcoal">
+            Observe how you communicate when comfortable, uncertain, or
+            pressured. Do you prepare a detailed outline, think aloud while
+            solving, or pause before sharing an unfinished idea? When someone
+            disagrees, do you ask questions, defend your first answer, or go
+            quiet? The pattern is information, not a verdict.
+          </p>
+          <p className="mt-1.5 border-t border-mahogany/10 pt-1.5 font-body text-[9.6px] italic leading-[1.4] text-mahogany/85">
+            Self-check: Which setting brings out your best contribution, and
+            what small adjustment would help others hear it?
+          </p>
         </div>
+
+        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
+          <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
+            Step 02 • Audience Fit
+          </span>
+          <h3 className="mt-0.5 font-display text-[12px] font-bold text-mahogany">
+            Read the Room, Not Just the Spec
+          </h3>
+          <p className="mt-1 font-body text-[10px] leading-[1.46] text-charcoal">
+            Keep technical facts intact while adapting emphasis to what matters
+            to the listener{' '}
+            <CitationLink id="hirsh-2012" label="(Hirsh et al., 2012)" />.
+            Before a design review, learn whether the group needs a clear
+            decision, a risk comparison, or time to explore options. Define
+            unfamiliar terms and frame consequences in language each
+            stakeholder can act upon.
+          </p>
+          <p className="mt-1.5 border-t border-mahogany/10 pt-1.5 font-body text-[9.6px] italic leading-[1.4] text-mahogany/85">
+            Practice: Before presenting, ask what decision this listener must
+            make and what evidence will help them make it.
+          </p>
+        </div>
+      </div>
 
         {/* Step 3 */}
         <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
@@ -548,6 +588,10 @@ export const AltheaPage3: React.FC = () => (
             For a performance proposal, use <em>Logos</em> to compare measured
             latency and alternatives. Combine all three when the decision needs
             trust, human context, and evidence.
+          </p>
+          <p className="mt-1.5 border-t border-mahogany/10 pt-1.5 font-body text-[9.6px] italic leading-[1.4] text-mahogany/85">
+            Self-check: Which appeal is missing from this example, and what
+            concrete fact or human consequence would strengthen it?
           </p>
         </div>
 
@@ -609,8 +653,6 @@ export const AltheaPage3: React.FC = () => (
             responsibility with the people in the room.
           </p>
         </div>
-      </div>
-
       <HorizonStrip
         shortTerm="Before this week's group sync or code review, identify your listener's core priority and pair your default Logos reasoning with explicit Pathos consideration."
         longTerm="Lead cross-functional software teams with rhetorical versatility—bridging engineering rigor, stakeholder empathy, and accountable technical ownership."

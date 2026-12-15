@@ -30,7 +30,43 @@ const PAGE_HEIGHT_PX = 1056; // 11in at 96dpi
 const DEFAULT_DESKTOP_ZOOM = 0.9; // 90% default scale on desktop browsers
 
 const SPOTIFY_PLAYLIST_ID = '0mgTCInsvHTpGmT0BqD115';
+const SPOTIFY_PLAYLIST_URI = `spotify:playlist:${SPOTIFY_PLAYLIST_ID}`;
+const SPOTIFY_EMBED_API_URL = 'https://open.spotify.com/embed/iframe-api/v1';
 const SPOTIFY_PLAYLIST_URL = `https://open.spotify.com/playlist/${SPOTIFY_PLAYLIST_ID}?si=lSMeNfaLThehMrmOkJZICQ`;
+const SPOTIFY_EMBED_SRC = `https://open.spotify.com/embed/playlist/${SPOTIFY_PLAYLIST_ID}?utm_source=generator&theme=0`;
+const HOVER_TICK_SELECTOR =
+  '.magazine-page div[class*="border"][class*="rounded"]:not(.pointer-events-none):not([role="dialog"]), .magazine-page section[class*="border"], .magazine-page blockquote, .magazine-page tbody tr, nav button, header button, .magazine-page button, .magazine-page a';
+
+interface SpotifyPlaybackUpdate {
+  data: {
+    isPaused: boolean;
+  };
+}
+
+interface SpotifyEmbedController {
+  addListener(
+    event: 'playback_update',
+    listener: (event: SpotifyPlaybackUpdate) => void
+  ): void;
+  destroy?: () => void;
+  loadUri: (uri: string) => void;
+  pause: () => void;
+}
+
+interface SpotifyIframeAPI {
+  createController(
+    mount: HTMLElement,
+    options: { uri: string },
+    callback: (controller: SpotifyEmbedController) => void
+  ): void;
+}
+
+declare global {
+  interface Window {
+    SpotifyIframeAPI?: SpotifyIframeAPI;
+    onSpotifyIframeApiReady?: (api: SpotifyIframeAPI) => void;
+  }
+}
 
 const VINYL_SOURCES = [
   '/images/vinyl-record.png',
@@ -67,12 +103,11 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
   const [tocOpen, setTocOpen] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
 
-  // Default ON (unmuted) on entry + cache-busted Spotify embed key
+  // Default ON (unmuted) on entry
   const [isMuted, setIsMuted] = useState(false);
+  const [audioRunning, setAudioRunning] = useState(false);
   const [spotifyPlaying, setSpotifyPlaying] = useState(false);
-  const [spotifyCacheKey, setSpotifyCacheKey] = useState<number>(() =>
-    Date.now()
-  );
+  const [spotifyFallbackReload, setSpotifyFallbackReload] = useState(0);
   const [vinylSrcIdx, setVinylSrcIdx] = useState(0);
   const [catSrcIdx, setCatSrcIdx] = useState(0);
 
@@ -85,15 +120,19 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
 
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
+  const audioStateListenerRef = useRef<(() => void) | null>(null);
   const chordTimerRef = useRef<number | null>(null);
   const chordIdxRef = useRef<number>(0);
   const isMutedRef = useRef<boolean>(false);
   const spotifyPlayingRef = useRef<boolean>(false);
+  const spotifyMountRef = useRef<HTMLDivElement>(null);
+  const spotifyFallbackFrameRef = useRef<HTMLIFrameElement>(null);
+  const embedControllerRef = useRef<SpotifyEmbedController | null>(null);
+  const lastHoveredRef = useRef<Element | null>(null);
+  const lastTickTimeRef = useRef(Number.NEGATIVE_INFINITY);
 
   isMutedRef.current = isMuted;
   spotifyPlayingRef.current = spotifyPlaying;
-
-  const spotifyEmbedSrc = `https://open.spotify.com/embed/playlist/${SPOTIFY_PLAYLIST_ID}?utm_source=generator&theme=0&v=${spotifyCacheKey}`;
 
   const getOrCreateAudioContext = useCallback((): AudioContext | null => {
     const AudioCtx =
@@ -102,7 +141,13 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
         .webkitAudioContext;
     if (!AudioCtx) return null;
     if (!audioCtxRef.current) {
-      audioCtxRef.current = new AudioCtx();
+      const context = new AudioCtx();
+      audioCtxRef.current = context;
+      const updateAudioRunning = () =>
+        setAudioRunning(context.state === 'running');
+      audioStateListenerRef.current = updateAudioRunning;
+      context.addEventListener('statechange', updateAudioRunning);
+      updateAudioRunning();
     }
     return audioCtxRef.current;
   }, []);
@@ -176,6 +221,40 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
     },
     [getOrCreateAudioContext]
   );
+
+  const playHoverTickSound = useCallback(() => {
+    if (
+      isMutedRef.current ||
+      !window.matchMedia('(hover: hover)').matches
+    ) {
+      return;
+    }
+
+    const ctx = getOrCreateAudioContext();
+    if (!ctx || ctx.state !== 'running') return;
+
+    const now = ctx.currentTime;
+    const duration = 0.011;
+    const oscillator = ctx.createOscillator();
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(950, now);
+    oscillator.frequency.exponentialRampToValueAtTime(320, now + duration);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1500, now);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.018, now + 0.0015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    oscillator.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    oscillator.start(now);
+    oscillator.stop(now + duration);
+  }, [getOrCreateAudioContext]);
 
   // Stop ambient synth loop
   const stopAmbientLoop = useCallback(() => {
@@ -274,46 +353,140 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
         window.clearInterval(chordTimerRef.current);
       }
       if (audioCtxRef.current) {
+        if (audioStateListenerRef.current) {
+          audioCtxRef.current.removeEventListener(
+            'statechange',
+            audioStateListenerRef.current
+          );
+        }
         audioCtxRef.current.close().catch(() => undefined);
       }
     };
   }, [startAmbientLoop]);
 
-  // Yield ambient synth automatically when user presses Play inside Spotify embed
-  useEffect(() => {
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin !== 'https://open.spotify.com') return;
-      const data = e.data;
-      if (data && data.type === 'playback_update' && data.payload) {
-        const playing = !data.payload.isPaused;
-        spotifyPlayingRef.current = playing;
-        setSpotifyPlaying(playing);
-        if (playing) {
-          stopAmbientLoop();
-        } else if (!isMutedRef.current) {
-          startAmbientLoop();
-        }
-      }
-    };
-    window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
-  }, [startAmbientLoop, stopAmbientLoop]);
-
-  const toggleMute = useCallback(() => {
-    setIsMuted((prev) => {
-      const nextMuted = !prev;
-      isMutedRef.current = nextMuted;
-      if (nextMuted) {
+  const updateSpotifyPlayback = useCallback(
+    (playing: boolean) => {
+      spotifyPlayingRef.current = playing;
+      setSpotifyPlaying(playing);
+      if (playing) {
         stopAmbientLoop();
-        if (audioCtxRef.current && audioCtxRef.current.state === 'running') {
-          audioCtxRef.current.suspend().catch(() => undefined);
-        }
-      } else if (!spotifyPlayingRef.current) {
+      } else if (!isMutedRef.current) {
         startAmbientLoop();
       }
-      return nextMuted;
-    });
-  }, [startAmbientLoop, stopAmbientLoop]);
+    },
+    [startAmbientLoop, stopAmbientLoop]
+  );
+
+  // Create Spotify's official controller when its iframe API becomes available.
+  useEffect(() => {
+    let active = true;
+    const mount = spotifyMountRef.current;
+    const createController = (api: SpotifyIframeAPI) => {
+      if (!active || !mount || embedControllerRef.current) return;
+      api.createController(
+        mount,
+        { uri: SPOTIFY_PLAYLIST_URI },
+        (controller) => {
+          if (!active) {
+            controller.destroy?.();
+            return;
+          }
+          embedControllerRef.current = controller;
+          controller.addListener('playback_update', (event) => {
+            updateSpotifyPlayback(!event.data.isPaused);
+          });
+        }
+      );
+    };
+
+    const previousReady = window.onSpotifyIframeApiReady;
+    const handleApiReady = (api: SpotifyIframeAPI) => {
+      window.SpotifyIframeAPI = api;
+      createController(api);
+    };
+    window.onSpotifyIframeApiReady = handleApiReady;
+
+    if (window.SpotifyIframeAPI) {
+      createController(window.SpotifyIframeAPI);
+    } else if (
+      !document.querySelector(`script[src="${SPOTIFY_EMBED_API_URL}"]`)
+    ) {
+      const script = document.createElement('script');
+      script.src = SPOTIFY_EMBED_API_URL;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+
+    return () => {
+      active = false;
+      if (window.onSpotifyIframeApiReady === handleApiReady) {
+        window.onSpotifyIframeApiReady = previousReady;
+      }
+      embedControllerRef.current?.destroy?.();
+      embedControllerRef.current = null;
+    };
+  }, [updateSpotifyPlayback]);
+
+  // Fallback Spotify embeds do not expose playback events, but focusing one must
+  // still stop the ambient loop immediately when the user starts playback.
+  useEffect(() => {
+    const stopAmbientOnSpotifyFocus = () => {
+      const activeElement = document.activeElement;
+      if (
+        activeElement instanceof HTMLIFrameElement &&
+        activeElement.src.startsWith('https://open.spotify.com/embed/')
+      ) {
+        stopAmbientLoop();
+      }
+    };
+    window.addEventListener('blur', stopAmbientOnSpotifyFocus);
+    return () =>
+      window.removeEventListener('blur', stopAmbientOnSpotifyFocus);
+  }, [stopAmbientLoop]);
+
+  const toggleMute = useCallback(() => {
+    const ctx = getOrCreateAudioContext();
+    const currentlyMuted = isMutedRef.current;
+
+    if (!currentlyMuted && (!ctx || ctx.state !== 'running' || !audioRunning)) {
+      if (ctx) {
+        ctx
+          .resume()
+          .then(() => {
+            setAudioRunning(ctx.state === 'running');
+            if (!spotifyPlayingRef.current) startAmbientLoop();
+          })
+          .catch(() => undefined);
+      }
+      return;
+    }
+
+    const nextMuted = !currentlyMuted;
+    isMutedRef.current = nextMuted;
+    setIsMuted(nextMuted);
+
+    if (nextMuted) {
+      stopAmbientLoop();
+      if (spotifyPlayingRef.current) {
+        embedControllerRef.current?.pause();
+        spotifyPlayingRef.current = false;
+        setSpotifyPlaying(false);
+      }
+      if (ctx?.state === 'running') {
+        ctx.suspend().catch(() => undefined);
+      }
+    } else if (ctx && ctx.state !== 'running') {
+      ctx
+        .resume()
+        .then(() => {
+          setAudioRunning(ctx.state === 'running');
+          if (!spotifyPlayingRef.current) startAmbientLoop();
+        })
+        .catch(() => undefined);
+    } else if (!spotifyPlayingRef.current) {
+      startAmbientLoop();
+    }
+  }, [audioRunning, getOrCreateAudioContext, startAmbientLoop, stopAmbientLoop]);
 
   // Responsive viewport & mobile detection
   useEffect(() => {
@@ -481,9 +654,34 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
   const atEnd = visibleIndices[visibleIndices.length - 1] >= pages.length - 1;
 
   const isTurntableSpinning = !isMuted || spotifyPlaying;
+  const handlePointerOver = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      const target = event.target;
+      const matched =
+        target instanceof Element ? target.closest(HOVER_TICK_SELECTOR) : null;
+      if (!matched) {
+        lastHoveredRef.current = null;
+        return;
+      }
+
+      const now = performance.now();
+      const shouldPlay =
+        matched !== lastHoveredRef.current &&
+        now - lastTickTimeRef.current > 55;
+      lastHoveredRef.current = matched;
+      if (shouldPlay) {
+        lastTickTimeRef.current = now;
+        playHoverTickSound();
+      }
+    },
+    [playHoverTickSound]
+  );
 
   return (
-    <div className="viewer-root relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-x-clip bg-desk text-cream selection:bg-terracotta/30">
+    <div
+      className="viewer-root relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-x-clip bg-desk text-cream selection:bg-terracotta/30"
+      onPointerOver={handlePointerOver}
+    >
       {/* Synced Spinning Vinyl Record + Cat GIF Center Label Backdrop (Right Side, Screen Only) */}
       <div
         aria-hidden="true"
@@ -621,6 +819,8 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
                 ? 'border-terracotta bg-terracotta/20 text-cream'
                 : 'border-cream/20 bg-[#261D1C]/90 text-cream/80 hover:border-terracotta/60'
             }`}
+            aria-pressed={!isMuted}
+            data-audio-running={audioRunning}
             title={
               !isMuted
                 ? 'Mute ambient music & page-flip SFX'
@@ -680,12 +880,12 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
         </div>
       </header>
 
-      {/* Persistent Collapsible Spotify Drawer (Forced Fresh Embed Key) */}
+      {/* Persistent Spotify drawer remains mounted so the cross-origin player can stay active. */}
       <div
         className={`fixed right-3 top-12 z-40 w-80 max-w-[calc(100vw-1.5rem)] rounded-xl border border-terracotta/40 bg-[#231918]/95 p-3.5 font-sans text-cream shadow-2xl backdrop-blur-md transition-all duration-200 sm:right-5 print:hidden ${
           musicOpen
-            ? 'visible translate-y-0 opacity-100'
-            : 'pointer-events-none invisible -translate-y-2 opacity-0'
+            ? 'pointer-events-auto translate-y-0 opacity-100'
+            : 'pointer-events-none -translate-y-2 opacity-0'
         }`}
       >
         <div className="flex items-center justify-between border-b border-cream/15 pb-2">
@@ -698,7 +898,13 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
           <div className="flex items-center gap-1">
             <button
               type="button"
-              onClick={() => setSpotifyCacheKey(Date.now())}
+              onClick={() => {
+                if (embedControllerRef.current) {
+                  embedControllerRef.current.loadUri(SPOTIFY_PLAYLIST_URI);
+                } else {
+                  setSpotifyFallbackReload((key) => key + 1);
+                }
+              }}
               title="Reload latest Spotify playlist tracks"
               className="inline-flex items-center gap-1 rounded border border-cream/15 px-1.5 py-0.5 text-[9px] font-semibold text-cream/80 hover:border-terracotta hover:text-cream"
             >
@@ -716,16 +922,19 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
           </div>
         </div>
 
-        <iframe
-          key={spotifyCacheKey}
-          src={spotifyEmbedSrc}
-          title="Human After All Spotify Playlist"
-          width="100%"
-          height="152"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="eager"
-          className="mt-2.5 rounded-lg border-0"
-        />
+        <div ref={spotifyMountRef} className="mt-2.5">
+          <iframe
+            key={spotifyFallbackReload}
+            ref={spotifyFallbackFrameRef}
+            src={SPOTIFY_EMBED_SRC}
+            title="Human After All Spotify Playlist"
+            width="100%"
+            height="152"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="eager"
+            className="rounded-lg border-0"
+          />
+        </div>
 
         <div className="mt-2 flex items-center justify-between text-[9.5px] text-cream/65">
           <span>Playlist ID: {SPOTIFY_PLAYLIST_ID.slice(0, 8)}…</span>
