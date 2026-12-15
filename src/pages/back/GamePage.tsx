@@ -52,7 +52,7 @@ export const GamePage: React.FC = () => {
       sectionTitle="Interactive Feature • Synthesis Challenge"
       footerLeft="Designed by Dwayne Anthony E. Ilano & Andrei Jonathan E. Cupalao"
     >
-      <div className="flex h-full flex-col gap-3">
+      <div className="flex h-full flex-col gap-3 pb-7">
         {/* Compact Feature Header */}
         <header className="border-b border-mahogany/20 pb-2.5">
           <div className="flex items-center justify-between">
