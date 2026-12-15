@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mahogany: #4A2C2A;
+  --terracotta: #D27D67;
+  --cream: #EADDCF;
+  --charcoal: #222222;
+  --white: #FFFFFF;
+}
+
+@layer utilities {
+  /* Subtle warm linen/paper grain overlay for #EADDCF pages on screen */
+  .paper-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+
+  .hanging-indent {
+    padding-left: 1.75rem;
+    text-indent: -1.75rem;
+  }
+}
+
+/* Screen-only stage scaling & inactive page hiding */
+@media screen {
+  .is-inactive-page {
+    display: none !important;
+  }
+
+  .scale-stage {
+    transform: scale(var(--stage-scale, 1));
+    transform-origin: center center;
+    transition: transform 180ms ease-out;
+  }
+}
+
+/* Exact US Letter Print-to-PDF Engine */
+@page {
+  size: 8.5in 11in;
+  margin: 0;
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  #root {
+    background: #FFFFFF !important;
+    width: 8.5in !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .viewer-root,
+  .viewer-stage,
+  .scale-stage {
+    display: block !important;
+    position: static !important;
+    width: 8.5in !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    gap: 0 !important;
+  }
+
+  .is-inactive-page {
+    display: block !important;
+  }
+
+  .magazine-page-wrapper {
+    display: block !important;
+    width: 8.5in !important;
+    height: 11in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .magazine-page-wrapper:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  .magazine-page {
+    width: 8.5in !important;
+    height: 11in !important;
+    min-height: 11in !important;
+    max-height: 11in !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+  }
+}
