@@ -34,6 +34,18 @@ import {
   DwaynePage3,
   DwaynePage4,
 } from './pages/unit2/DwayneSpread';
+import {
+  JoshuaPage1,
+  JoshuaPage2,
+  JoshuaPage3,
+  JoshuaPage4,
+} from './pages/unit3/JoshuaSpread';
+import {
+  EthanPage1,
+  EthanPage2,
+  EthanPage3,
+  EthanPage4,
+} from './pages/unit3/EthanSpread';
 
 const MAGAZINE_PAGES: MagazinePageSpec[] = [
   {
@@ -239,6 +251,78 @@ const MAGAZINE_PAGES: MagazinePageSpec[] = [
     author: 'Dwayne Anthony E. Ilano',
     role: 'Interactive Content & Ethics Coordinator',
     render: (onNavigate) => <DwaynePage4 onNavigate={onNavigate} />,
+  },
+  {
+    pageNumber: 24,
+    id: 'p24-joshua-1',
+    title: 'Dress to Impress: Enclothed Cognition & Thin Slicing (1/4)',
+    sectionTitle: 'Unit 03 • Visual Presence & Cognition',
+    author: 'Joshua Jakob C. Roxas',
+    role: 'Art & Layout Director',
+    render: () => <JoshuaPage1 />,
+  },
+  {
+    pageNumber: 25,
+    id: 'p25-joshua-2',
+    title: 'Professional Dress Code Editorial Lookbook (2/4)',
+    sectionTitle: 'Unit 03 • Visual Presence & Cognition',
+    author: 'Joshua Jakob C. Roxas',
+    role: 'Art & Layout Director',
+    render: () => <JoshuaPage2 />,
+  },
+  {
+    pageNumber: 26,
+    id: 'p26-joshua-3',
+    title: 'The Hybrid Workplace & Wardrobe Context Matcher (3/4)',
+    sectionTitle: 'Unit 03 • Visual Presence & Cognition',
+    author: 'Joshua Jakob C. Roxas',
+    role: 'Art & Layout Director',
+    render: () => <JoshuaPage3 />,
+  },
+  {
+    pageNumber: 27,
+    id: 'p27-joshua-4',
+    title: 'How Changing My Attire Changed My Focus (4/4)',
+    sectionTitle: 'Unit 03 • Visual Presence & Cognition',
+    author: 'Joshua Jakob C. Roxas',
+    role: 'Art & Layout Director',
+    render: () => <JoshuaPage4 />,
+  },
+  {
+    pageNumber: 28,
+    id: 'p28-ethan-1',
+    title: 'How to Gain Digital Aura: Media Richness & Framing (1/4)',
+    sectionTitle: 'Unit 03 • Ergonomics & Virtual Kinesics',
+    author: 'Ethan J. Santiago',
+    role: 'Visual Assets & Infographics Specialist',
+    render: () => <EthanPage1 />,
+  },
+  {
+    pageNumber: 29,
+    id: 'p29-ethan-2',
+    title: 'Expansive Postures & Cross-Cultural Context Spectrum (2/4)',
+    sectionTitle: 'Unit 03 • Ergonomics & Virtual Kinesics',
+    author: 'Ethan J. Santiago',
+    role: 'Visual Assets & Infographics Specialist',
+    render: () => <EthanPage2 />,
+  },
+  {
+    pageNumber: 30,
+    id: 'p30-ethan-3',
+    title: 'Ergonomics Roadmap & Pre-Call Framing Checklist (3/4)',
+    sectionTitle: 'Unit 03 • Ergonomics & Virtual Kinesics',
+    author: 'Ethan J. Santiago',
+    role: 'Visual Assets & Infographics Specialist',
+    render: () => <EthanPage3 />,
+  },
+  {
+    pageNumber: 31,
+    id: 'p31-ethan-4',
+    title: "From Bed-Table 'Tech Neck' to Mindful Framing (4/4)",
+    sectionTitle: 'Unit 03 • Ergonomics & Virtual Kinesics',
+    author: 'Ethan J. Santiago',
+    role: 'Visual Assets & Infographics Specialist',
+    render: () => <EthanPage4 />,
   },
 ];
 
