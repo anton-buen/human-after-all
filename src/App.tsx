@@ -46,6 +46,43 @@ import {
   EthanPage3,
   EthanPage4,
 } from './pages/unit3/EthanSpread';
+import { GamePage } from './pages/back/GamePage';
+import * as ReferencesAndColophonSpread from './pages/back/ReferencesAndColophonSpread';
+import { BackCoverPage } from './pages/back/BackCoverPage';
+
+const referencesModule = ReferencesAndColophonSpread as unknown as Record<string, unknown>;
+
+const getReferencePage = (...names: string[]): React.ComponentType => {
+  for (const name of names) {
+    const component = referencesModule[name];
+    if (typeof component === 'function') {
+      return component as React.ComponentType;
+    }
+  }
+
+  const exportedPages = Object.values(referencesModule).filter(
+    (component): component is React.ComponentType => typeof component === 'function'
+  );
+
+  return exportedPages[names.includes('default') ? 1 : 0] ?? (() => null);
+};
+
+const ReferencesPage1 = getReferencePage(
+  'ReferencesPage1',
+  'ReferencesAndColophonPage1',
+  'ReferencesColophonPage1',
+  'ReferencesAndColophonSpreadPage1',
+  'ReferencePage1',
+  'default'
+);
+
+const ReferencesPage2 = getReferencePage(
+  'ReferencesPage2',
+  'ReferencesAndColophonPage2',
+  'ReferencesColophonPage2',
+  'ReferencesAndColophonSpreadPage2',
+  'ReferencePage2'
+);
 
 const MAGAZINE_PAGES: MagazinePageSpec[] = [
   {
@@ -323,6 +360,39 @@ const MAGAZINE_PAGES: MagazinePageSpec[] = [
     author: 'Ethan J. Santiago',
     role: 'Visual Assets & Infographics Specialist',
     render: () => <EthanPage4 />,
+  },
+  {
+    pageNumber: 32,
+    id: 'p32-interactive-game',
+    title: '"Self & System" Interactive Connections Puzzle',
+    sectionTitle: 'Interactive Feature • Synthesis Challenge',
+    author: 'Dwayne Ilano & Andrei Cupalao',
+    role: 'Interactive Content & Production',
+    render: () => <GamePage />,
+  },
+  {
+    pageNumber: 33,
+    id: 'p33-references-1',
+    title: 'APA 7th Master References (A–L)',
+    sectionTitle: 'Back Matter • Master Bibliography',
+    author: 'Althea Kate P. Fian',
+    role: 'Content & Copy Editor',
+    render: () => <ReferencesPage1 />,
+  },
+  {
+    pageNumber: 34,
+    id: 'p34-references-2',
+    title: 'Master References (M–W), Acknowledgments & Ethical AI Colophon',
+    sectionTitle: 'Back Matter • Credits & Ethics',
+    render: () => <ReferencesPage2 />,
+  },
+  {
+    pageNumber: 35,
+    id: 'p35-back-cover',
+    title: 'Human After All (Back Cover & Colophon)',
+    sectionTitle: 'Back Cover',
+    isCoverOrBleed: true,
+    render: (onNavigate) => <BackCoverPage onNavigate={onNavigate} />,
   },
 ];
 

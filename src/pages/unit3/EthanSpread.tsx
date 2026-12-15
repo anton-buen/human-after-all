@@ -125,7 +125,7 @@ export const EthanPage1: React.FC = () => (
     sectionTitle="Unit 03 • Media Richness & Digital Presence"
     footerLeft="By Ethan J. Santiago • Visual Assets & Infographics Specialist"
   >
-    <div className="flex h-full flex-col gap-3.5">
+    <div className="flex h-full flex-col gap-4">
       <ArticleHeader
         unitBadge="Unit 03 • Ergonomics & Virtual Kinesics"
         title="How to Gain Digital Aura: Posture, Framing & Media Richness"
@@ -134,7 +134,7 @@ export const EthanPage1: React.FC = () => (
         role="Visual Assets & Infographics Specialist"
       />
 
-      <div className="grid grid-cols-2 gap-4 font-body text-[10.6px] leading-[1.52] text-charcoal">
+      <div className="grid grid-cols-2 gap-4 font-body text-[10.8px] leading-[1.55] text-charcoal">
         <div className="space-y-2.5">
           <p>
             <span className="float-left mr-2 mt-0.5 font-display text-[33px] font-bold leading-[0.85] text-terracotta">
@@ -188,7 +188,7 @@ export const EthanPage1: React.FC = () => (
 
         <svg
           viewBox="0 0 660 132"
-          className="mt-2 h-[122px] w-full"
+          className="mt-2 h-[132px] w-full"
           role="img"
           aria-label="Media Richness spectrum progressing from Async Text to Voice Audio, Video Conferencing Bandwidth Gap, and Face-to-Face Interaction"
         >
@@ -379,45 +379,68 @@ export const EthanPage1: React.FC = () => (
 
       {/* 3 Pillars to Bridge the Bandwidth Gap */}
       <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
+        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3.5">
           <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
             01 • Camera Elevation
           </span>
           <h3 className="mt-0.5 font-display text-[11.5px] font-bold text-mahogany">
             Eye-Level Medium Shot
           </h3>
-          <p className="mt-1 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
             Looking down at a low webcam projects detachment or aggression;
             angling up projects submissiveness. Eye-level framing from chest up
             preserves natural hand gestures and balanced authority.
           </p>
         </div>
 
-        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
+        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3.5">
           <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
             02 • Focal Clarity
           </span>
           <h3 className="mt-0.5 font-display text-[11.5px] font-bold text-mahogany">
             Warm Front Illumination
           </h3>
-          <p className="mt-1 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
             Front-facing, warm lighting eliminates harsh facial shadows and
             visual grain—allowing teammates and interviewers to read subtle
             micro-expressions with psychological safety.
           </p>
         </div>
 
-        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
+        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3.5">
           <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
             03 • Gaze Adaptation
           </span>
           <h3 className="mt-0.5 font-display text-[11.5px] font-bold text-mahogany">
             Direct Lens Eye Contact
           </h3>
-          <p className="mt-1 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
             Staring at faces near the bottom of your monitor appears downward to
             viewers. Speak directly into the camera lens during key technical
             points to simulate warm, direct eye contact.
+          </p>
+        </div>
+      </div>
+
+      <div className="rounded-md border border-terracotta/40 bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          Build a workstation that supports the next sprint
+        </h3>
+        <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p>
+            <strong className="font-sans text-mahogany">Set:</strong> Raise the
+            display to eye level and bring the keyboard close enough for
+            relaxed shoulders and neutral wrists.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Reset:</strong> At a
+            natural break, stand, move gently, and recheck posture instead of
+            waiting for discomfort to become intense.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Prepare:</strong> Before
+            a call, preview the frame, light, and background; keep the setup
+            comfortable rather than theatrical.
           </p>
         </div>
       </div>
@@ -431,13 +454,13 @@ export const EthanPage2: React.FC = () => (
     sectionTitle="Unit 03 • Kinesics & Cross-Cultural Context"
     footerLeft="By Ethan J. Santiago • Visual Assets & Infographics Specialist"
   >
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-4">
       {/* Expansive Postures & Thin Slicing */}
       <div>
         <h2 className="font-display text-[16.5px] font-bold text-mahogany">
           Expansive Postures, Accessibility &amp; Thin-Slicing
         </h2>
-        <div className="mt-1.5 grid grid-cols-2 gap-4 font-body text-[10.5px] leading-[1.5] text-charcoal">
+        <div className="mt-1.5 grid grid-cols-2 gap-4 font-body text-[10.8px] leading-[1.55] text-charcoal">
           <p>
             Beyond the webcam border, physical movement—or{' '}
             <em>kinesics</em>—continuously broadcasts our internal state.
@@ -468,21 +491,21 @@ export const EthanPage2: React.FC = () => (
 
       {/* Open vs. Closed Kinesics Comparison Strip */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-md border border-terracotta/45 bg-white/85 p-2.5">
+        <div className="rounded-md border border-terracotta/45 bg-white/85 p-3.5">
           <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
             Expansive &amp; Accessible Kinesics (Open Broadcast)
           </span>
-          <p className="mt-1 font-body text-[9.7px] leading-[1.44] text-charcoal">
+          <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
             Upright spinal alignment, relaxed shoulders, uncrossed arms, and
             visible open-palm gestures project poise, collaborative readiness,
             and congruent verbal confidence.
           </p>
         </div>
-        <div className="rounded-md border border-mahogany/20 bg-white/85 p-2.5">
+        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3.5">
           <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-mahogany/75">
             Constrictive &amp; Guarded Kinesics (Closed Broadcast)
           </span>
-          <p className="mt-1 font-body text-[9.7px] leading-[1.44] text-charcoal">
+          <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
             Hunched &ldquo;tech neck&rdquo; curvature, folded arms, hidden
             hands, and downward screen gaze trigger thin-sliced impressions of
             detachment, fatigue, or defensiveness.
@@ -507,7 +530,7 @@ export const EthanPage2: React.FC = () => (
 
         <svg
           viewBox="0 0 660 112"
-          className="mt-2 h-[102px] w-full"
+          className="mt-2 h-[110px] w-full"
           role="img"
           aria-label="Comparison diagram linking High-Context Culture and Low-Context Culture across an Adaptability Axis"
         >
@@ -646,8 +669,8 @@ export const EthanPage2: React.FC = () => (
           </text>
         </svg>
 
-        <div className="mt-2.5 grid grid-cols-2 gap-3 font-body text-[9.7px] leading-[1.44] text-charcoal">
-          <div className="rounded border border-mahogany/15 bg-white p-2.5">
+        <div className="mt-2.5 grid grid-cols-2 gap-3 font-body text-[10px] leading-[1.48] text-charcoal">
+          <div className="rounded border border-mahogany/15 bg-white p-3">
             <strong className="block font-sans text-[8.8px] uppercase text-mahogany">
               High-Context Adaptability{' '}
               <CitationLink id="hall-1976" label="(Hall, 1976)" />
@@ -657,7 +680,7 @@ export const EthanPage2: React.FC = () => (
             softened to preserve relational trust—attend closely to pacing and
             micro-expressions.
           </div>
-          <div className="rounded border border-mahogany/15 bg-white p-2.5">
+          <div className="rounded border border-mahogany/15 bg-white p-3">
             <strong className="block font-sans text-[8.8px] uppercase text-terracotta">
               Low-Context Adaptability{' '}
               <CitationLink id="hall-1976" label="(Hall, 1976)" />
@@ -669,10 +692,43 @@ export const EthanPage2: React.FC = () => (
         </div>
       </div>
 
-      <p className="rounded border border-mahogany/15 bg-white/80 px-3.5 py-2 font-body text-[10px] italic leading-[1.45] text-mahogany">
+      <p className="rounded border border-mahogany/15 bg-white/80 px-3.5 py-2.5 font-body text-[10.4px] italic leading-[1.5] text-mahogany">
         Mastering visual presence is never rigid performance—it is cultivating
         flexible habits that communicate competence, warmth, and respect across
         every physical and cultural space.
+      </p>
+
+      <div className="rounded-md border border-terracotta/40 bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          Adapt across cultures without relying on shortcuts
+        </h3>
+        <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p>
+            <strong className="font-sans text-mahogany">Observe:</strong> Learn
+            the team&apos;s agreed norms from repeated interaction, not a single
+            person&apos;s clothing, accent, or silence.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Clarify:</strong> Ask
+            how colleagues prefer feedback and decisions to be shared, then
+            make expectations explicit when uncertainty remains.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Include:</strong> Offer
+            more than one way to contribute—spoken discussion, written notes,
+            or a follow-up—without ranking one style as superior.
+          </p>
+        </div>
+        <p className="mt-2 border-t border-mahogany/15 pt-1.5 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          In a distributed sprint, agree on how decisions and disagreement will
+          be recorded, then invite a quiet follow-up channel so context does not
+          get mistaken for consensus.
+        </p>
+      </div>
+
+      <p className="rounded border-l-[3px] border-terracotta bg-[#F6EFE6] px-3 py-2 font-body text-[9.8px] leading-[1.44] text-mahogany">
+        Cultural context is a guide for asking better questions, not a formula
+        for predicting any individual&apos;s behavior.
       </p>
     </div>
   </MagazinePage>
@@ -684,12 +740,12 @@ export const EthanPage3: React.FC = () => (
     sectionTitle="Unit 03 • Ergonomics & Digital Framing Roadmap"
     footerLeft="By Ethan J. Santiago • Visual Assets & Infographics Specialist"
   >
-    <div className="flex h-full flex-col gap-2.5">
+    <div className="flex h-full flex-col gap-3.5">
       <div>
         <h2 className="font-display text-[16.5px] font-bold text-mahogany">
           A Roadmap on Ergonomics &amp; Digital Framing
         </h2>
-        <p className="mt-0.5 font-body text-[10.1px] leading-[1.45] text-charcoal">
+        <p className="mt-0.5 font-body text-[10.7px] leading-[1.52] text-charcoal">
           For tech students logging long hours coding and collaborating online,
           workstation ergonomics and pre-call framing protect spinal health,
           cognitive stamina, and professional poise.
@@ -697,10 +753,10 @@ export const EthanPage3: React.FC = () => (
       </div>
 
       {/* Vector Replacement for Ethan's ASCII Diagram #2: Daily Tech Routine */}
-      <div className="rounded-md border border-mahogany/20 bg-white/90 px-3 py-2">
+      <div className="rounded-md border border-mahogany/20 bg-white/90 px-3 py-3">
         <svg
           viewBox="0 0 660 104"
-          className="h-[96px] w-full"
+          className="h-[108px] w-full"
           role="img"
           aria-label="Daily Tech Routine branching into Physical Ergonomics and Digital Framing"
         >
@@ -805,32 +861,32 @@ export const EthanPage3: React.FC = () => (
               <th className="px-3 py-1.5">Operational Posture Guideline</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-mahogany/15 font-body text-[9.6px] leading-[1.4] text-charcoal">
+          <tbody className="divide-y divide-mahogany/15 font-body text-[10px] leading-[1.48] text-charcoal">
             <tr>
-              <td className="px-3 py-2 font-sans font-bold text-mahogany">
+              <td className="px-3 py-2.5 font-sans font-bold text-mahogany">
                 1. Computer Workstation Setup
               </td>
-              <td className="px-3 py-2">
+              <td className="px-3 py-2.5">
                 Position monitor top at or slightly below eye level; keep elbows
                 and knees bent at ~90°; plant feet flat on the floor or
                 footrest; maintain neutral, straight wrists while typing.
               </td>
             </tr>
             <tr className="bg-cream/35">
-              <td className="px-3 py-2 font-sans font-bold text-mahogany">
+              <td className="px-3 py-2.5 font-sans font-bold text-mahogany">
                 2. Backpack Ergonomics
               </td>
-              <td className="px-3 py-2">
+              <td className="px-3 py-2.5">
                 Limit total campus backpack weight to under 15% of body weight;
                 adjust padded straps so the load rests at mid-back; always wear
                 both straps and engage chest/waist support.
               </td>
             </tr>
             <tr>
-              <td className="px-3 py-2 font-sans font-bold text-mahogany">
+              <td className="px-3 py-2.5 font-sans font-bold text-mahogany">
                 3. Active Posture Cues
               </td>
-              <td className="px-3 py-2">
+              <td className="px-3 py-2.5">
                 Keep shoulders relaxed, pulled back, and down; prevent forward
                 head lean (&ldquo;tech neck&rdquo;) over keyboards; take a
                 2-minute stretch and movement reset every 30–45 minutes.
@@ -847,6 +903,24 @@ export const EthanPage3: React.FC = () => (
         shortTerm="Elevate your laptop screen to eye level and run the 6-point Camera Preview audit before every online class or team standup this week."
         longTerm="Protect lifelong musculoskeletal health and command calm executive presence across international remote engineering teams."
       />
+
+      <div className="rounded-md border border-terracotta/40 bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          Make the reset easy to repeat
+        </h3>
+        <div className="mt-1 grid grid-cols-2 gap-4 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p>
+            Link a brief posture check to a routine you already have: after
+            saving a milestone, returning from class, or before opening the
+            meeting link.
+          </p>
+          <p>
+            Adjust the setup to your space and comfort. If pain persists or
+            worsens, seek appropriate professional guidance rather than
+            forcing a position.
+          </p>
+        </div>
+      </div>
     </div>
   </MagazinePage>
 );
@@ -859,7 +933,7 @@ export const EthanPage4: React.FC = () => (
   >
     <div className="flex h-full flex-col gap-3.5">
       <ReflectionBox title="From Bed-Table 'Tech Neck' to Mindful Digital Framing: A Personal Reflection">
-        <div className="space-y-2.5 text-[10.4px] leading-[1.52]">
+        <div className="space-y-3 text-[10.8px] leading-[1.56]">
           <p>
             When I was in senior high school during the late stages of the
             pandemic, I spent nearly two full years in front of my laptop with
@@ -916,7 +990,7 @@ export const EthanPage4: React.FC = () => (
             <h4 className="mt-0.5 font-display text-[11px] font-bold text-mahogany">
               Bed-Table Conditioning
             </h4>
-            <p className="mt-1 font-body text-[9.6px] leading-[1.44] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               Low laptop angle forced chronic cervical flexion (&ldquo;tech
               neck&rdquo;), camera avoidance, and diminished virtual
               self-confidence.
@@ -930,7 +1004,7 @@ export const EthanPage4: React.FC = () => (
             <h4 className="mt-0.5 font-display text-[11px] font-bold text-mahogany">
               Dedicated Desk &amp; Preview Ritual
             </h4>
-            <p className="mt-1 font-body text-[9.6px] leading-[1.44] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               Proper seat support paired with a 15-second pre-meeting webcam
               preview established an external feedback loop for upright alignment.
             </p>
@@ -943,7 +1017,7 @@ export const EthanPage4: React.FC = () => (
             <h4 className="mt-0.5 font-display text-[11px] font-bold text-mahogany">
               Conscious Somatic Reset
             </h4>
-            <p className="mt-1 font-body text-[9.6px] leading-[1.44] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               Catching mid-sprint slouching early and resetting spinal posture
               sustains physical endurance and calm on-camera authority.
             </p>
@@ -952,12 +1026,12 @@ export const EthanPage4: React.FC = () => (
       </div>
 
       {/* 45-Minute Coding Sprint Micro-Reset Strip */}
-      <div className="grid grid-cols-3 gap-2.5 rounded-md border border-mahogany/20 bg-[#F6EFE6] p-3 font-sans">
+      <div className="grid grid-cols-3 gap-2.5 rounded-md border border-mahogany/20 bg-[#F6EFE6] p-3.5 font-sans">
         <div>
           <span className="text-[8.2px] font-bold uppercase tracking-wider text-terracotta">
             Reset 01 • Cervical Alignment
           </span>
-          <p className="mt-0.5 font-body text-[9.6px] leading-[1.42] text-charcoal">
+          <p className="mt-0.5 font-body text-[10px] leading-[1.48] text-charcoal">
             Perform 5 gentle chin tucks every 45 minutes to reverse forward
             screen lean over your mechanical keyboard.
           </p>
@@ -966,7 +1040,7 @@ export const EthanPage4: React.FC = () => (
           <span className="text-[8.2px] font-bold uppercase tracking-wider text-terracotta">
             Reset 02 • Scapular Drop
           </span>
-          <p className="mt-0.5 font-body text-[9.6px] leading-[1.42] text-charcoal">
+          <p className="mt-0.5 font-body text-[10px] leading-[1.48] text-charcoal">
             Roll shoulders back and down while planting both feet flat to reopen
             chest posture and breathing depth.
           </p>
@@ -975,9 +1049,32 @@ export const EthanPage4: React.FC = () => (
           <span className="text-[8.2px] font-bold uppercase tracking-wider text-terracotta">
             Reset 03 • Pre-Call Lens Check
           </span>
-          <p className="mt-0.5 font-body text-[9.6px] leading-[1.42] text-charcoal">
+          <p className="mt-0.5 font-body text-[10px] leading-[1.48] text-charcoal">
             Open Zoom/Meet preview before unmuting video to verify eye-level
             framing and warm front illumination.
+          </p>
+        </div>
+      </div>
+
+      <div className="rounded-md border border-terracotta/40 bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          A repeatable desk-to-call habit loop
+        </h3>
+        <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p>
+            <strong className="font-sans text-mahogany">Cue:</strong> Use a
+            natural transition—saving work or joining a call—to notice your
+            shoulders, screen height, and comfort.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Reset:</strong> Make
+            one manageable adjustment, then move or stretch gently if you have
+            been still for a while.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Review:</strong> At the
+            end of the session, keep the setup change that supported focus and
+            revise the one that did not.
           </p>
         </div>
       </div>

@@ -167,7 +167,7 @@ const DressContextMatcherWidget: React.FC = () => {
             <span className="block font-sans text-[8px] font-bold uppercase tracking-wider text-terracotta">
               Recommended Wardrobe &amp; Hybrid Call Execution
             </span>
-            <p className="mt-1 font-body text-[9.8px] leading-[1.45] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               {active.attireFormula}
             </p>
             <p className="mt-1.5 border-t border-mahogany/10 pt-1 font-body text-[9.3px] italic leading-[1.4] text-mahogany/85">
@@ -493,7 +493,7 @@ export const JoshuaPage1: React.FC = () => (
           <h3 className="mt-0.5 font-display text-[11.5px] font-bold text-mahogany">
             Eliminate Self-Doubt
           </h3>
-          <p className="mt-1 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
             Removing physical discomfort and wardrobe uncertainty frees working
             memory for live algorithmic problem-solving.
           </p>
@@ -506,7 +506,7 @@ export const JoshuaPage1: React.FC = () => (
           <h3 className="mt-0.5 font-display text-[11.5px] font-bold text-mahogany">
             Grooming Fundamentals
           </h3>
-          <p className="mt-1 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
             Clean, pressed fabrics and consistent grooming anchor positive
             self-evaluation before external evaluation even begins.
           </p>
@@ -525,6 +525,29 @@ export const JoshuaPage1: React.FC = () => (
           </p>
         </div>
       </div>
+
+      <div className="rounded-md border border-terracotta/40 bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          Dress with intention, not as a disguise
+        </h3>
+        <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p>
+            <strong className="font-sans text-mahogany">Match the setting:</strong>{' '}
+            Check the organization&apos;s everyday norm and choose one polished
+            step that suits the interview or defense.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Protect comfort:</strong>{' '}
+            Sit, stand, and reach in the outfit beforehand; remove avoidable
+            physical distractions before the high-stakes moment.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Keep your identity:</strong>{' '}
+            Use fit and grooming to support focus while retaining the details
+            that feel authentic to you.
+          </p>
+        </div>
+      </div>
     </div>
   </MagazinePage>
 );
@@ -535,7 +558,7 @@ export const JoshuaPage2: React.FC = () => (
     sectionTitle="Unit 03 • Professional Dress Code Lookbook"
     footerLeft="By Joshua Jakob C. Roxas • Art & Layout Director"
   >
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-4">
       <div>
         <div className="flex items-baseline justify-between">
           <h2 className="font-display text-[17px] font-bold text-mahogany">
@@ -545,7 +568,7 @@ export const JoshuaPage2: React.FC = () => (
             Visual Presence Matrix
           </span>
         </div>
-        <p className="mt-0.5 font-body text-[10.4px] leading-[1.48] text-charcoal">
+        <p className="mt-0.5 font-body text-[10.8px] leading-[1.55] text-charcoal">
           Matching your attire to the organizational setting projects competence
           while respecting workplace culture across three foundational tiers:
         </p>
@@ -553,7 +576,7 @@ export const JoshuaPage2: React.FC = () => (
 
       {/* 3 Illustrated Editorial Lookbook Cards */}
       <div className="grid grid-cols-3 gap-2.5">
-        <div className="rounded-md border border-mahogany/20 bg-white/90 p-2.5">
+        <div className="rounded-md border border-mahogany/20 bg-white/90 p-3">
           <LookbookImage
             basePath="/images/lookbook-formal"
             alt="Editorial illustration of men's and women's Business Formal attire"
@@ -566,16 +589,17 @@ export const JoshuaPage2: React.FC = () => (
             <h3 className="font-display text-[11.5px] font-bold text-mahogany">
               1. Business Formal
             </h3>
-            <p className="mt-1 font-body text-[9.5px] leading-[1.42] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               <strong>Men:</strong> Full matching tailored dark suits, collared
               dress shirts, matching ties, polished leather dress shoes.{' '}
               <strong>Women:</strong> Conservative dark tailored suits, collared
               blouses, closed-toe leather pumps, flats, or loafers.
             </p>
           </div>
+
         </div>
 
-        <div className="rounded-md border border-mahogany/20 bg-white/90 p-2.5">
+        <div className="rounded-md border border-mahogany/20 bg-white/90 p-3">
           <LookbookImage
             basePath="/images/lookbook-business-casual"
             alt="Editorial illustration of men's and women's Business Casual attire"
@@ -588,7 +612,7 @@ export const JoshuaPage2: React.FC = () => (
             <h3 className="font-display text-[11.5px] font-bold text-mahogany">
               2. Business Casual
             </h3>
-            <p className="mt-1 font-body text-[9.5px] leading-[1.42] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               <strong>Men:</strong> Pressed neutral trousers/chinos, tucked
               button-downs, blazers or sweaters, leather shoes.{' '}
               <strong>Women:</strong> Tailored neutral slacks/skirts, neutral
@@ -597,7 +621,7 @@ export const JoshuaPage2: React.FC = () => (
           </div>
         </div>
 
-        <div className="rounded-md border border-mahogany/20 bg-white/90 p-2.5">
+        <div className="rounded-md border border-mahogany/20 bg-white/90 p-3">
           <LookbookImage
             basePath="/images/lookbook-smart-casual"
             alt="Editorial illustration of men's and women's Smart Casual attire"
@@ -610,7 +634,7 @@ export const JoshuaPage2: React.FC = () => (
             <h3 className="font-display text-[11.5px] font-bold text-mahogany">
               3. Smart Casual
             </h3>
-            <p className="mt-1 font-body text-[9.5px] leading-[1.42] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               <strong>Men:</strong> Neutral button-downs or tailored polos,
               chinos or dark trousers, suede shoes or clean minimal sneakers.{' '}
               <strong>Women:</strong> Neutral tops, neat dark denim or chinos,
@@ -630,7 +654,7 @@ export const JoshuaPage2: React.FC = () => (
               <th className="w-[36%] px-3 py-2">Tech &amp; Industry Context</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-mahogany/15 font-body text-[9.7px] leading-[1.42] text-charcoal">
+          <tbody className="divide-y divide-mahogany/15 font-body text-[10px] leading-[1.48] text-charcoal">
             <tr>
               <td className="px-3 py-2 font-sans font-bold text-mahogany">
                 Business Formal
@@ -676,7 +700,7 @@ export const JoshuaPage2: React.FC = () => (
       </div>
 
       {/* Golden Rule Strip */}
-      <div className="rounded-md border border-terracotta/50 bg-mahogany px-3.5 py-2.5 text-cream">
+      <div className="rounded-md border border-terracotta/50 bg-mahogany px-3.5 py-3 text-cream">
         <p className="font-body text-[10px] leading-[1.45] text-cream/95">
           <strong className="font-sans text-[9px] uppercase tracking-wider text-terracotta">
             The One-Tier-Above Protocol:
@@ -685,6 +709,34 @@ export const JoshuaPage2: React.FC = () => (
           baseline and deliberately dress one tier above it—eliminating
           self-doubt so your cognitive resources stay locked on technical
           execution.
+        </p>
+      </div>
+
+      <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          A quick context scan before you choose
+        </h3>
+        <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p>
+            <strong className="font-sans text-mahogany">Read the room:</strong>{' '}
+            Look at the team&apos;s usual dress, client contact, and formality
+            of the event rather than guessing from job titles alone.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Choose one step up:</strong>{' '}
+            Add structure or polish appropriate to the occasion; avoid treating
+            a tier as a universal rule for every employer.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Check the whole signal:</strong>{' '}
+            Confirm the clothes are clean, comfortable, and consistent with
+            your own professional identity.
+          </p>
+        </div>
+        <p className="mt-2 border-t border-mahogany/15 pt-1.5 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          If expectations are unclear, ask the recruiter or host what people
+          typically wear; use that context rather than relying on a stereotype
+          about the company or role.
         </p>
       </div>
     </div>
@@ -697,7 +749,7 @@ export const JoshuaPage3: React.FC = () => (
     sectionTitle="Unit 03 • The Hybrid Workplace & Wardrobe Roadmap"
     footerLeft="By Joshua Jakob C. Roxas • Art & Layout Director"
   >
-    <div className="flex h-full flex-col gap-3.5">
+    <div className="flex h-full flex-col gap-4">
       <div>
         <h2 className="font-display text-[17px] font-bold text-mahogany">
           The Hybrid Workplace &amp; Virtual Presence
@@ -743,11 +795,13 @@ export const JoshuaPage3: React.FC = () => (
           <h3 className="mt-1 font-display text-[12px] font-bold text-mahogany">
             Identify the Basis
           </h3>
-          <p className="mt-1 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
             Research the organization&apos;s daily dress norm first—whether
             quantitative finance (Business Formal), mid-size software
             consultancy (Business Casual), or agile startup (Smart
             Casual)—so your visual presence aligns with expectations.
+            Compare more than one reliable signal, such as team photos and
+            recruiter guidance, instead of assuming from a company logo.
           </p>
         </div>
 
@@ -761,11 +815,13 @@ export const JoshuaPage3: React.FC = () => (
           <h3 className="mt-1 font-display text-[12px] font-bold text-mahogany">
             Elevate (+1 Tier)
           </h3>
-          <p className="mt-1 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
             To boost internal confidence and project high competence,
             deliberately dress one tier above the company&apos;s daily baseline
             for interviews, client demos, or capstone defenses—honoring the
             occasion without feeling out of place.
+            Choose one appropriate upgrade in structure or polish rather than
+            adding formality without context.
           </p>
         </div>
 
@@ -779,11 +835,36 @@ export const JoshuaPage3: React.FC = () => (
           <h3 className="mt-1 font-display text-[12px] font-bold text-mahogany">
             Execute the Fit Check
           </h3>
-          <p className="mt-1 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
             Verify that every piece is clean, pressed, well-fitted, and
             physically comfortable ahead of time. Eliminating somatic
             distraction lowers social anxiety and keeps executive focus entirely
             on problem-solving.
+            Test sitting, standing, and reaching before the event so fit does
+            not become a last-minute distraction.
+          </p>
+        </div>
+      </div>
+
+      <div className="rounded-md border border-terracotta/40 bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          A short rehearsal for a high-stakes call
+        </h3>
+        <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p>
+            <strong className="font-sans text-mahogany">Before:</strong> Set the
+            camera at eye level, check the background, and choose a layer that
+            fits the organization&apos;s baseline.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">During:</strong> Keep
+            the posture relaxed and let clear answers, attentive listening, and
+            technical evidence carry the conversation.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">After:</strong> Note
+            which preparation helped you feel focused and what you would change
+            next time; do not score your worth by a single impression.
           </p>
         </div>
       </div>
@@ -795,6 +876,13 @@ export const JoshuaPage3: React.FC = () => (
         shortTerm="Assemble and press one reliable Business Casual 'capstone & interview kit' this week so high-stakes days require zero last-minute wardrobe stress."
         longTerm="Leverage intentional grooming and context-calibrated attire across hybrid tech roles to lock in cognitive focus while preserving authentic self-identity."
       />
+
+      <p className="rounded border-l-[3px] border-terracotta bg-[#F6EFE6] px-3 py-2 font-body text-[9.8px] leading-[1.44] text-mahogany">
+        A useful outfit supports your work; it does not replace preparation,
+        technical skill, or an authentic way of communicating. On video, check
+        lighting and eye-level framing as well as clothing so the full signal
+        supports clear, comfortable communication.
+      </p>
     </div>
   </MagazinePage>
 );
@@ -805,9 +893,9 @@ export const JoshuaPage4: React.FC = () => (
     sectionTitle="Unit 03 • Personal Reflection & Style Integration"
     footerLeft="By Joshua Jakob C. Roxas • Art & Layout Director"
   >
-    <div className="flex h-full flex-col gap-3.5">
+    <div className="flex h-full flex-col gap-4">
       <ReflectionBox title="How Changing My Attire Changed My Focus">
-        <div className="space-y-2.5 text-[10.5px] leading-[1.54]">
+        <div className="space-y-3 text-[10.8px] leading-[1.56]">
           <p>
             In the circles I&apos;m a part of, the way you dress communicates a
             lot about what type of person you may be. My wardrobe has always
@@ -871,7 +959,7 @@ export const JoshuaPage4: React.FC = () => (
             <h4 className="mt-0.5 font-display text-[11px] font-bold text-mahogany">
               &ldquo;Selling Out&rdquo; Identity
             </h4>
-            <p className="mt-1 font-body text-[9.6px] leading-[1.44] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               Viewing structured attire as an artificial corporate mask that
               erases personal values and subcultural roots.
             </p>
@@ -884,7 +972,7 @@ export const JoshuaPage4: React.FC = () => (
             <h4 className="mt-0.5 font-display text-[11px] font-bold text-mahogany">
               Intentional &ldquo;Locking In&rdquo;
             </h4>
-            <p className="mt-1 font-body text-[9.6px] leading-[1.44] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               Using well-fitted silhouettes and clean grooming as a deliberate
               cue telling the brain it is time for high-focus execution.
             </p>
@@ -897,7 +985,7 @@ export const JoshuaPage4: React.FC = () => (
             <h4 className="mt-0.5 font-display text-[11px] font-bold text-mahogany">
               Grounded Adaptability
             </h4>
-            <p className="mt-1 font-body text-[9.6px] leading-[1.44] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               Expressing authentic taste through fit, earth-toned palettes, and
               poise while commanding trust in any technical room.
             </p>
@@ -911,7 +999,7 @@ export const JoshuaPage4: React.FC = () => (
           <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
             In-Person Defense &amp; Interview Check
           </span>
-          <p className="mt-0.5 font-body text-[9.7px] leading-[1.44] text-charcoal">
+          <p className="mt-0.5 font-body text-[10px] leading-[1.48] text-charcoal">
             Test sitting, standing, and whiteboard movement in your outfit 24
             hours prior so zero physical stiffness distracts your delivery.
           </p>
@@ -920,12 +1008,40 @@ export const JoshuaPage4: React.FC = () => (
           <span className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-mahogany">
             Remote Technical Screen Check
           </span>
-          <p className="mt-0.5 font-body text-[9.7px] leading-[1.44] text-charcoal">
+          <p className="mt-0.5 font-body text-[10px] leading-[1.48] text-charcoal">
             Pair full Business/Smart Casual attire (including trousers) with
             solid mid-tone colors that avoid camera moiré distortion on video.
           </p>
         </div>
+
       </div>
+
+      <div className="rounded-md border border-terracotta/40 bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          A personal style check before the next presentation
+        </h3>
+        <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p>
+            <strong className="font-sans text-mahogany">Authenticity:</strong>{' '}
+            Which detail still feels like you while fitting the setting?
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Comfort:</strong> Can
+            you move, sit, and focus without adjusting the outfit repeatedly?
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Purpose:</strong> Does
+            the presentation support your message, or is it competing for your
+            attention?
+          </p>
+        </div>
+      </div>
+
+      <p className="rounded border-l-[3px] border-terracotta bg-[#F6EFE6] px-3 py-2 font-body text-[9.8px] italic leading-[1.44] text-mahogany">
+        The goal is not to imitate a single professional template; it is to
+        make choices that help you show up with focus and remain recognizable
+        to yourself.
+      </p>
     </div>
   </MagazinePage>
 );
