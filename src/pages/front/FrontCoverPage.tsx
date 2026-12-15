@@ -8,36 +8,52 @@ export const FrontCoverPage: React.FC = () => (
     variant="mahogany-bleed"
     hideChrome
   >
-    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-mahogany text-cream">
+    <div className="relative h-full w-full overflow-hidden bg-mahogany text-cream">
       <img
         alt="A botanical illustration intertwines a human profile with circuitry"
-        className="absolute inset-0 h-full w-full object-cover opacity-70"
+        className="absolute inset-0 h-full w-full object-cover object-bottom"
         src="/images/cover-art.jpg"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-mahogany/65 via-transparent to-mahogany/95" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#4A2C2A]/95 via-[#4A2C2A]/35 to-[#2D1918]/75" />
 
-      <header className="relative z-10 flex items-start justify-between p-[0.7in] pb-0 font-sans text-[10px] uppercase tracking-[0.2em]">
-        <span className="font-semibold">Human After All</span>
-        <span>Issue 01 · 2026</span>
-      </header>
-
-      <div className="relative z-10 px-[0.7in] pb-[0.72in]">
-        <p className="mb-3 font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-terracotta">
-          A field guide to being human in a digital age
-        </p>
-        <h1 className="max-w-[6.5in] font-display text-[58px] font-bold leading-[1.05] tracking-tight text-cream">
-          Human
-          <br />
-          After All
-        </h1>
-        <div className="mt-7 flex items-end justify-between gap-6 border-t border-cream/35 pt-4">
-          <p className="max-w-[4.5in] font-body text-[15px] italic leading-relaxed text-cream/90">
-            Personality, persuasion, and finding our footing alongside
-            technology.
+      <div
+        className="relative z-10 flex h-full w-full flex-col justify-between"
+        style={{ padding: '0.6in 0.65in 0.55in 0.65in' }}
+      >
+        <div>
+          <div className="flex items-center justify-between border-b border-cream/30 pb-2.5 font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-cream/85">
+            <span>UNIVERSITY OF SANTO TOMAS • COLLEGE OF SCIENCE</span>
+            <span className="text-terracotta">ISSUE 01 • AY 2026–2027</span>
+          </div>
+          <p className="mt-5 font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-terracotta">
+            BS COMPUTER SCIENCE (3CSC) • F-ELECK: PERSONALITY DEVELOPMENT
           </p>
-          <span className="shrink-0 font-sans text-[9px] uppercase tracking-[0.18em] text-cream/75">
-            UST College of Science · 3CSC
-          </span>
+          <h1 className="mt-2.5 font-display text-[64px] font-bold leading-[1.03] tracking-tight text-cream">
+            Human
+            <br />
+            <span className="font-normal italic text-terracotta">After</span>{' '}
+            All
+          </h1>
+          <p className="mt-4 max-w-md font-body text-[14.5px] leading-relaxed text-cream/90">
+            Synthesizing psychological frameworks, cognitive agency, and
+            human-centered artificial intelligence for future technologists.
+          </p>
+        </div>
+
+        <div className="flex items-end justify-between gap-6 border-t border-cream/30 pt-3.5">
+          <div className="space-y-1 font-sans text-[10px] uppercase tracking-[0.15em] text-cream/80">
+            <p className="font-semibold text-terracotta">
+              INSIDE THIS UNIFYING PROJECT
+            </p>
+            <p>
+              PERSONALITY ARCHITECTURE • BIG FIVE &amp; PERSUASION •
+              PSYCHO-CYBERNETICS • ENCLOTHED COGNITION • DIGITAL ERGONOMICS
+            </p>
+          </div>
+          <div className="shrink-0 border border-terracotta/60 bg-mahogany/85 px-3 py-1.5 text-right font-sans">
+            <p className="text-[8.5px] text-terracotta">SOUP PUBLICATION</p>
+            <p className="text-[11px] font-bold text-cream">DECEMBER 2026</p>
+          </div>
         </div>
       </div>
     </div>

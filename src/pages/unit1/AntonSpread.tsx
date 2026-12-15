@@ -84,7 +84,7 @@ const CapsSimulatorWidget: React.FC = () => {
     CAPS_SCENARIOS.find((s) => s.id === activeId) ?? CAPS_SCENARIOS[0];
 
   return (
-    <div className="flex flex-1 flex-col justify-between rounded-md border border-mahogany/25 bg-[#F6EFE6] p-3.5">
+    <div className="space-y-2.5 rounded-md border border-mahogany/25 bg-[#F6EFE6] p-3.5">
       <div className="flex items-center justify-between border-b border-mahogany/15 pb-2">
         <div className="flex items-center gap-1.5">
           <Cpu className="h-3.5 w-3.5 text-terracotta" />
@@ -99,7 +99,7 @@ const CapsSimulatorWidget: React.FC = () => {
       </div>
 
       {/* Screen Interactive Mode */}
-      <div className="mt-2.5 flex flex-1 flex-col justify-between print:hidden">
+      <div className="mt-2.5 space-y-2.5 print:hidden">
         <div className="grid grid-cols-3 gap-2">
           {CAPS_SCENARIOS.map((sc) => (
             <button
@@ -435,7 +435,7 @@ export const AntonPage2: React.FC = () => (
         </div>
 
         {/* Centerpiece Architectural SVG + Direct vs Proxy Agency Footer */}
-        <div className="flex flex-1 flex-col justify-between rounded-md border border-mahogany/25 bg-[#F6EFE6] px-4 py-3">
+        <div className="space-y-2 rounded-md border border-mahogany/25 bg-[#F6EFE6] px-4 py-3">
           <p className="text-center font-sans text-[9px] font-bold uppercase tracking-[0.18em] text-terracotta">
             Triadic Reciprocal Determinism in AI-Mediated Engineering (Bandura,
             1986, 2006)
@@ -967,7 +967,7 @@ export const AntonPage4: React.FC = () => (
       />
 
       {/* Compiling the Future Closing */}
-      <div className="flex flex-1 flex-col justify-center rounded-md border border-mahogany/25 bg-[#F6EFE6] px-4 py-3">
+      <div className="rounded-md border border-mahogany/25 bg-[#F6EFE6] px-4 py-3">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-[14px] font-bold text-mahogany">
             Compiling the Future

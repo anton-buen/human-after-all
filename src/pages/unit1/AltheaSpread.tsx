@@ -102,7 +102,7 @@ const AudienceSwitcherWidget: React.FC = () => {
     AUDIENCE_PROFILES.find((a) => a.id === selected) ?? AUDIENCE_PROFILES[0];
 
   return (
-    <div className="flex flex-1 flex-col justify-between rounded-md border border-mahogany/25 bg-[#F6EFE6] p-3.5">
+    <div className="space-y-2.5 rounded-md border border-mahogany/25 bg-[#F6EFE6] p-3.5">
       <div className="flex items-center justify-between border-b border-mahogany/15 pb-2">
         <div className="flex items-center gap-1.5">
           <Users className="h-3.5 w-3.5 text-terracotta" />
@@ -116,7 +116,7 @@ const AudienceSwitcherWidget: React.FC = () => {
       </div>
 
       {/* Screen Interactive Switcher */}
-      <div className="mt-2.5 flex flex-1 flex-col justify-between print:hidden">
+      <div className="mt-2.5 space-y-2.5 print:hidden">
         <div className="grid grid-cols-3 gap-2">
           {AUDIENCE_PROFILES.map((item) => (
             <button
@@ -134,7 +134,7 @@ const AudienceSwitcherWidget: React.FC = () => {
           ))}
         </div>
 
-        <div className="my-2 rounded border border-mahogany/15 bg-white p-3 font-sans">
+        <div className="rounded border border-mahogany/15 bg-white p-3 font-sans">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-mahogany">
               Priority: {active.priorityFocus}
@@ -223,7 +223,7 @@ export const AltheaPage1: React.FC = () => (
           {OCEAN_CARDS.map((card) => (
             <div
               key={card.letter}
-              className="flex flex-col justify-between rounded-md border border-mahogany/20 bg-white/85 p-3"
+              className="rounded-md border border-mahogany/20 bg-white/85 p-3"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -329,7 +329,7 @@ export const AltheaPage2: React.FC = () => (
 
         {/* 3-Column Rhetorical Triad */}
         <div className="mt-3 grid grid-cols-3 gap-3">
-          <div className="flex flex-col justify-between rounded-md border border-mahogany/20 bg-white/85 p-3">
+          <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
             <div>
               <span className="font-sans text-[8.5px] font-bold uppercase tracking-[0.16em] text-terracotta">
                 01 • Credibility &amp; Trust
@@ -350,7 +350,7 @@ export const AltheaPage2: React.FC = () => (
             </p>
           </div>
 
-          <div className="flex flex-col justify-between rounded-md border border-mahogany/20 bg-white/85 p-3">
+          <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
             <div>
               <span className="font-sans text-[8.5px] font-bold uppercase tracking-[0.16em] text-terracotta">
                 02 • Human Resonance
@@ -372,7 +372,7 @@ export const AltheaPage2: React.FC = () => (
             </p>
           </div>
 
-          <div className="flex flex-col justify-between rounded-md border border-mahogany/20 bg-white/85 p-3">
+          <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
             <div>
               <span className="font-sans text-[8.5px] font-bold uppercase tracking-[0.16em] text-terracotta">
                 03 • Visible Reasoning
@@ -396,24 +396,39 @@ export const AltheaPage2: React.FC = () => (
         </div>
       </div>
 
-      {/* Empirical Nuance Callout */}
+      {/* Personality and persuasion work together without fixing anyone's response. */}
       <div className="rounded-md border border-mahogany/20 bg-white/80 px-3.5 py-2.5">
         <p className="font-sans text-[9px] font-bold uppercase tracking-[0.15em] text-mahogany">
           What Psychological Research Suggests: Personality Shapes, Not Dictates
         </p>
-        <p className="mt-1 font-body text-[10.2px] leading-[1.48] text-charcoal">
-          <CitationLink id="hirsh-2012" label="Hirsh et al. (2012)" /> found
-          that messages tailored to recipients&apos; dispositional motives
-          received more positive evaluations, while{' '}
-          <CitationLink
-            id="oreg-sverdlik-2014"
-            label="Oreg and Sverdlik (2014)"
-          />{' '}
-          linked source personality to perceived persuasiveness moderated by
-          message involvement. Trait-appeal links are reflective starting
-          points, not rigid laws: the goal is developing flexibility beyond our
-          natural defaults.
-        </p>
+        <div className="mt-1.5 grid grid-cols-2 gap-3 font-body text-[9.8px] leading-[1.43] text-charcoal">
+          <p>
+            <CitationLink id="hirsh-2012" label="Hirsh et al. (2012)" /> found
+            that tailored appeals can improve evaluations, while{' '}
+            <CitationLink
+              id="oreg-sverdlik-2014"
+              label="Oreg and Sverdlik (2014)"
+            />{' '}
+            linked source personality to perceived persuasiveness in ways that
+            depend on message involvement. Traits can shape our first
+            communication defaults, but they do not prescribe how a person must
+            respond or persuade.
+          </p>
+          <p>
+            Evidence-focused developers can pair <em>Logos</em> with human
+            context: explain how performance evidence affects the people using
+            the system. Expressive presenters can anchor <em>Pathos</em> in
+            verifiable data, and harmony-seekers can deliver candid feedback
+            clearly while keeping the person separate from the problem.
+          </p>
+        </div>
+        <div className="mt-1.5 rounded bg-mahogany px-3 py-1.5 font-sans text-[9px] leading-snug text-cream">
+          <strong className="mr-1 uppercase tracking-wider text-terracotta">
+            Combining All Three Appeals:
+          </strong>
+          establish trust with <em>Ethos</em>, connect the decision to real
+          people with <em>Pathos</em>, and show the evidence with <em>Logos</em>.
+        </div>
       </div>
 
       <AudienceSwitcherWidget />
@@ -439,7 +454,7 @@ export const AltheaPage3: React.FC = () => (
         </p>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-2.5">
+      <div className="flex flex-1 flex-col gap-2.5">
         {/* Step 1 & Step 2 side by side */}
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
@@ -451,9 +466,14 @@ export const AltheaPage3: React.FC = () => (
             </h3>
             <p className="mt-1 font-body text-[10px] leading-[1.46] text-charcoal">
               Observe how you communicate when comfortable, uncertain, or
-              pressured. Preparation clarifies complex logic, yet overpreparing
-              can hinder spontaneous Q&amp;A; directness spots bugs fast, yet
-              phrasing shapes whether critique lands constructively.
+              pressured. Do you prepare a detailed outline, think aloud while
+              solving, or pause before sharing an unfinished idea? When someone
+              disagrees, do you ask questions, defend your first answer, or go
+              quiet? The pattern is information, not a verdict.
+            </p>
+            <p className="mt-1.5 border-t border-mahogany/10 pt-1.5 font-body text-[9.6px] italic leading-[1.4] text-mahogany/85">
+              Self-check: Which setting brings out your best contribution, and
+              what small adjustment would help others hear it?
             </p>
           </div>
 
@@ -468,8 +488,10 @@ export const AltheaPage3: React.FC = () => (
               Keep technical facts intact while adapting emphasis to what
               matters to the listener{' '}
               <CitationLink id="hirsh-2012" label="(Hirsh et al., 2012)" />.
-              Define unfamiliar terms plainly and frame consequences in language
-              each stakeholder can act upon.
+              Before a design review, learn whether the group needs a clear
+              decision, a risk comparison, or time to explore options. Define
+              unfamiliar terms and frame consequences in language each
+              stakeholder can act upon.
             </p>
           </div>
         </div>
@@ -483,11 +505,12 @@ export const AltheaPage3: React.FC = () => (
             Choose the Appeal That Serves the Conversation
           </h3>
           <p className="mt-1 font-body text-[10px] leading-[1.46] text-charcoal">
-            Treat <em>Ethos</em> (trust via preparation and transparent limits),{' '}
-            <em>Pathos</em> (honest user impact without exaggeration), and{' '}
-            <em>Logos</em> (explicit benchmarks and alternatives) as
-            complementary pillars—selecting what the moment requires rather than
-            what feels habitual.
+            In a security review, use <em>Ethos</em> by showing the tests run and
+            naming what remains unknown. In a feature demo, use <em>Pathos</em>{' '}
+            to show how a clearer workflow reduces a real user&apos;s friction.
+            For a performance proposal, use <em>Logos</em> to compare measured
+            latency and alternatives. Combine all three when the decision needs
+            trust, human context, and evidence.
           </p>
         </div>
 
@@ -540,14 +563,13 @@ export const AltheaPage3: React.FC = () => (
             Use Tools to Support Growth, Not Replace Human Judgment
           </h3>
           <p className="mt-1 font-body text-[10px] leading-[1.46] text-charcoal">
-            Use AI tools to rehearse explaining architectures to non-technical
-            listeners or checking whether drafts separate evidence from
-            assumptions—while verifying every claim yourself and reflecting
-            after key talks:{' '}
-            <em>
-              Did they understand? Did I listen to their concerns? What can I
-              clarify next time?
-            </em>
+            Use AI tools to rehearse explaining an architecture to a
+            non-technical listener or to check whether a draft separates
+            evidence from assumptions. Verify every claim yourself, then
+            reflect after the discussion: <em>Did they understand? Did I listen
+            to the concern beneath the question? What will I clarify or ask
+            differently next time?</em> Keep the final judgment and
+            responsibility with the people in the room.
           </p>
         </div>
       </div>
@@ -651,22 +673,32 @@ export const AltheaPage4: React.FC = () => (
       />
 
       {/* Closing Feature Box */}
-      <div className="flex flex-1 flex-col justify-between rounded-md border border-mahogany/20 bg-white/85 p-3.5">
+      <div className="rounded-md border border-mahogany/20 bg-white/85 p-3.5">
         <div>
           <h2 className="font-display text-[15.5px] font-bold text-mahogany">
             The Person We Bring Into the Room Matters
           </h2>
-          <p className="mt-1 font-body text-[10.4px] leading-[1.5] text-charcoal">
-            As we prepare for careers in technology, we will continually learn
-            new languages, frameworks, and tools. Those technical skills
-            matter—but so will our capacity to listen, earn trust, and adapt
-            alongside people whose perspectives differ from our own.
-            Understanding OCEAN and persuasion offers no formula for predicting
-            every reaction; instead, it equips us with three enduring habits:
-          </p>
+          <div className="mt-1 space-y-1.5 font-body text-[10.2px] leading-[1.46] text-charcoal">
+            <p>
+              Understanding personality offers awareness of our own habits and
+              possible blind spots; it is not a prediction formula for another
+              person. Persuasion gives us tools to communicate with care, not a
+              guarantee that others will agree. People bring different
+              priorities and experiences to a discussion, so effective
+              collaboration depends on curiosity as much as preparation.
+            </p>
+            <p>
+              Collaboration also does not require being the loudest voice in the
+              room. It asks us to make space for evidence, questions, and
+              quieter contributions—and to disagree clearly without diminishing
+              one another. Technology is built by people, used by people, and
+              ultimately experienced by people; the choices we make as
+              technologists carry that responsibility with them.
+            </p>
+          </div>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-3 gap-2.5 font-sans">
+        <div className="mt-3 grid grid-cols-3 gap-2.5 font-sans">
           <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2.5">
             <span className="block text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
               01 • Self-Awareness

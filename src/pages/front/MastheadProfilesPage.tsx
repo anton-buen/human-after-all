@@ -108,7 +108,7 @@ export const MastheadProfilesPage: React.FC<MastheadProfilesPageProps> = ({
           {boardMembers.map((member) => (
             <div
               key={member.id}
-              className="flex flex-col justify-between rounded-md border border-mahogany/20 bg-white/80 p-3"
+              className="flex flex-col gap-2 rounded-md border border-mahogany/20 bg-white/80 p-3"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
@@ -143,7 +143,7 @@ export const MastheadProfilesPage: React.FC<MastheadProfilesPageProps> = ({
                 </p>
               </div>
 
-              <div className="mt-2 flex items-center justify-between border-t border-mahogany/10 pt-1.5 font-sans text-[8.8px]">
+              <div className="flex items-center justify-between border-t border-mahogany/10 pt-1.5 font-sans text-[8.8px]">
                 <span className="truncate pr-2 font-medium text-mahogany/75">
                   Feature: <em>{member.featureTitle}</em>
                 </span>
