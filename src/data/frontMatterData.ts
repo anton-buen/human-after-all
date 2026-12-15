@@ -137,8 +137,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     pageRange: '04–07',
     avatarPath: '/images/avatars/anton.jpg',
     bioPlaceholder:
-      '[PLACEHOLDER BIO: 3rd-year BSCS student focused on systems architecture, full-stack engineering, and intentional cognitive agency alongside AI tools.]',
-    signatureStrength: '[PLACEHOLDER: Strategic Synthesis]',
+      '3rd-year BSCS student focused on systems architecture, full-stack engineering, and reclaiming deliberate cognitive agency alongside generative AI.',
+    signatureStrength: 'Strategic Synthesis',
   },
   {
     id: 'althea',
@@ -152,8 +152,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     pageRange: '08–11',
     avatarPath: '/images/avatars/althea.jpg',
     bioPlaceholder:
-      '[PLACEHOLDER BIO: BSCS student emphasizing clear technical documentation, audience-centered persuasion, and accountable scholarship.]',
-    signatureStrength: '[PLACEHOLDER: Conscientious Precision]',
+      '3rd-year BSCS student pairing structured conscientiousness with audience-centered technical persuasion and accountable scholarship.',
+    signatureStrength: 'Conscientious Precision',
   },
   {
     id: 'marc',
@@ -167,8 +167,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     pageRange: '12–15',
     avatarPath: '/images/avatars/marc.jpg',
     bioPlaceholder:
-      '[PLACEHOLDER BIO: BSCS developer exploring software architecture while refactoring imposter syndrome into deliberate technical practice.]',
-    signatureStrength: '[PLACEHOLDER: Operational Steadiness]',
+      '3rd-year BSCS developer exploring software integration while refactoring imposter syndrome into intentional, hands-on technical mastery.',
+    signatureStrength: 'Operational Steadiness',
   },
   {
     id: 'andrei',
@@ -182,8 +182,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     pageRange: '16–19',
     avatarPath: '/images/avatars/andrei.jpg',
     bioPlaceholder:
-      '[PLACEHOLDER BIO: BSCS student examining algorithmic culture, authentic peer connection, and resilient digital production workflows.]',
-    signatureStrength: '[PLACEHOLDER: Grounded Authenticity]',
+      '3rd-year BSCS student examining algorithmic culture, authentic offline belonging, and resilient digital publishing workflows.',
+    signatureStrength: 'Grounded Authenticity',
   },
   {
     id: 'dwayne',
@@ -197,8 +197,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     pageRange: '20–23',
     avatarPath: '/images/avatars/dwayne.jpg',
     bioPlaceholder:
-      '[PLACEHOLDER BIO: BSCS builder gamifying psychological literacy and applying growth-mindset habits to collaborative leadership.]',
-    signatureStrength: '[PLACEHOLDER: Reflective Growth]',
+      '3rd-year BSCS builder gamifying psychological recall and applying self-compassionate growth-mindset habits to collaborative leadership.',
+    signatureStrength: 'Reflective Growth',
   },
   {
     id: 'joshua',
@@ -212,8 +212,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     pageRange: '24–27',
     avatarPath: '/images/avatars/joshua.jpg',
     bioPlaceholder:
-      '[PLACEHOLDER BIO: BSCS creative technologist bridging personal identity, visual design systems, and intentional professional presence.]',
-    signatureStrength: '[PLACEHOLDER: Visual Direction]',
+      '3rd-year BSCS creative technologist bridging personal authenticity, editorial design systems, and intentional professional presence.',
+    signatureStrength: 'Visual Direction',
   },
   {
     id: 'ethan',
@@ -227,7 +227,7 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     pageRange: '28–31',
     avatarPath: '/images/avatars/ethan.jpg',
     bioPlaceholder:
-      '[PLACEHOLDER BIO: BSCS visual systems specialist translating complex behavioral and ergonomic frameworks into clear diagrams.]',
-    signatureStrength: '[PLACEHOLDER: Visual Clarity]',
+      '3rd-year BSCS visual systems specialist translating cross-cultural communication and ergonomic habits into clear vector schematics.',
+    signatureStrength: 'Visual Clarity',
   },
 ];
