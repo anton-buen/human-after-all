@@ -44,6 +44,7 @@ export const MagazinePage: React.FC<MagazinePageProps> = ({
 
   return (
     <article
+      id={`page-${pageNumber}`}
       data-page={pageNumber}
       className={`magazine-page relative select-text overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.55)] ${
         isBleed ? 'bg-mahogany text-cream' : 'bg-cream text-charcoal'
@@ -53,7 +54,6 @@ export const MagazinePage: React.FC<MagazinePageProps> = ({
         height: '11in',
       }}
     >
-      {/* Subtle Paper Grain on Cream Editorial Pages (Screen Only for Pure Vector Print) */}
       {!isBleed && (
         <div
           aria-hidden="true"
@@ -61,7 +61,6 @@ export const MagazinePage: React.FC<MagazinePageProps> = ({
         />
       )}
 
-      {/* Dev-Mode Overflow Safety Badge */}
       {import.meta.env.DEV && overflowPx > 0 && (
         <div className="pointer-events-none absolute right-3 top-3 z-50 rounded bg-red-700 px-2.5 py-1 font-sans text-[11px] font-semibold tracking-wide text-white shadow-md print:hidden">
           OVERFLOW +{overflowPx}px (P.{formattedPage})
@@ -77,19 +76,16 @@ export const MagazinePage: React.FC<MagazinePageProps> = ({
           className="relative z-10 flex h-full w-full flex-col"
           style={{ padding: '0.52in 0.55in 0.48in 0.55in' }}
         >
-          {/* Running Header */}
-          <header className="mb-3.5 flex shrink-0 items-center justify-between border-b border-mahogany/20 pb-2 font-sans text-[9.5px] uppercase tracking-[0.18em] text-mahogany/80">
+          <header className="mb-3 flex shrink-0 items-center justify-between border-b border-mahogany/20 pb-2 font-sans text-[9.5px] uppercase tracking-[0.18em] text-mahogany/80">
             <span className="font-semibold text-mahogany">Human After All</span>
-            <span className="text-terracotta font-semibold">{sectionTitle}</span>
+            <span className="font-semibold text-terracotta">{sectionTitle}</span>
           </header>
 
-          {/* Main Safe Content Area */}
           <div ref={bodyRef} className="relative flex-1 overflow-hidden">
             {children}
           </div>
 
-          {/* Running Footer */}
-          <footer className="mt-3.5 flex shrink-0 items-center justify-between border-t border-mahogany/20 pt-2 font-sans text-[9.5px] tracking-[0.12em] text-mahogany/75">
+          <footer className="mt-3 flex shrink-0 items-center justify-between border-t border-mahogany/20 pt-2 font-sans text-[9.5px] tracking-[0.12em] text-mahogany/75">
             <span className="uppercase">{footerLeft}</span>
             <span className="font-semibold text-mahogany">
               {formattedPage}{' '}
