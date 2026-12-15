@@ -7,10 +7,15 @@ import {
   ExternalLink,
   FileText,
   List,
+  Maximize2,
+  Minimize2,
+  Minus,
   Music,
-  Pause,
-  Play,
+  Plus,
   Printer,
+  RefreshCw,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import { MagazinePageSpec } from '../../types/magazine';
@@ -22,11 +27,32 @@ interface MagazineViewerProps {
 
 const PAGE_WIDTH_PX = 816; // 8.5in at 96dpi
 const PAGE_HEIGHT_PX = 1056; // 11in at 96dpi
+const DEFAULT_DESKTOP_ZOOM = 0.9; // 90% default scale on desktop browsers
 
-const SPOTIFY_PLAYLIST_URL =
-  'https://open.spotify.com/playlist/0mgTCInsvHTpGmT0BqD115?si=lSMeNfaLThehMrmOkJZICQ';
-const SPOTIFY_EMBED_SRC =
-  'https://open.spotify.com/embed/playlist/0mgTCInsvHTpGmT0BqD115?utm_source=generator&theme=0';
+const SPOTIFY_PLAYLIST_ID = '0mgTCInsvHTpGmT0BqD115';
+const SPOTIFY_PLAYLIST_URL = `https://open.spotify.com/playlist/${SPOTIFY_PLAYLIST_ID}?si=lSMeNfaLThehMrmOkJZICQ`;
+
+const VINYL_SOURCES = [
+  '/images/vinyl-record.png',
+  '/images/vinyl-record.webp',
+  '/images/vinyl-record.jpg',
+  '/images/vinyl-record.jpeg',
+];
+
+const CAT_SOURCES = [
+  '/images/cat-music.gif',
+  '/images/cat-music.webp',
+  '/images/cat-music.png',
+  '/images/cat-music.jpg',
+];
+
+// Warm lo-fi electric-piano progression (Fmaj9 -> Em7 -> Dm9 -> Cmaj9)
+const AMBIENT_CHORDS: number[][] = [
+  [174.61, 220.0, 261.63, 329.63, 392.0],
+  [164.81, 196.0, 246.94, 293.66, 392.0],
+  [146.83, 220.0, 261.63, 329.63, 349.23],
+  [130.81, 196.0, 246.94, 293.66, 329.63],
+];
 
 export const MagazineViewer: React.FC<MagazineViewerProps> = ({
   pages,
@@ -34,32 +60,273 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [spreadMode, setSpreadMode] = useState<'single' | 'spread'>('spread');
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobileFitWidth, setMobileFitWidth] = useState(false);
+  const [userZoom, setUserZoom] = useState(DEFAULT_DESKTOP_ZOOM);
+
   const [tocOpen, setTocOpen] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
-  const [isVinylSpinning, setIsVinylSpinning] = useState(true);
-  const [vinylImgFailed, setVinylImgFailed] = useState(false);
-  const [catMediaFailed, setCatMediaFailed] = useState(false);
-  const [turnAnim, setTurnAnim] = useState<{
+
+  // Default ON (unmuted) on entry + cache-busted Spotify embed key
+  const [isMuted, setIsMuted] = useState(false);
+  const [spotifyPlaying, setSpotifyPlaying] = useState(false);
+  const [spotifyCacheKey, setSpotifyCacheKey] = useState<number>(() =>
+    Date.now()
+  );
+  const [vinylSrcIdx, setVinylSrcIdx] = useState(0);
+  const [catSrcIdx, setCatSrcIdx] = useState(0);
+
+  const [slideAnim, setSlideAnim] = useState<{
     dir: 'next' | 'prev';
-    key: number;
+    tick: number;
   } | null>(null);
-  const [dragOffsetPx, setDragOffsetPx] = useState(0);
   const [pageInput, setPageInput] = useState('1');
-  const [scale, setScale] = useState(0.75);
+  const [baseScale, setBaseScale] = useState(0.75);
 
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
-  const pendingIndexRef = useRef<number | null>(null);
-  const swapTimerRef = useRef<number | null>(null);
-  const clearTimerRef = useRef<number | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const chordTimerRef = useRef<number | null>(null);
+  const chordIdxRef = useRef<number>(0);
+  const isMutedRef = useRef<boolean>(false);
+  const spotifyPlayingRef = useRef<boolean>(false);
 
-  useEffect(() => {
-    if (window.innerWidth < 1100) {
-      setSpreadMode('single');
+  isMutedRef.current = isMuted;
+  spotifyPlayingRef.current = spotifyPlaying;
+
+  const spotifyEmbedSrc = `https://open.spotify.com/embed/playlist/${SPOTIFY_PLAYLIST_ID}?utm_source=generator&theme=0&v=${spotifyCacheKey}`;
+
+  const getOrCreateAudioContext = useCallback((): AudioContext | null => {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!audioCtxRef.current) {
+      audioCtxRef.current = new AudioCtx();
     }
-    return () => {
-      if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current);
-      if (clearTimerRef.current) window.clearTimeout(clearTimerRef.current);
+    return audioCtxRef.current;
+  }, []);
+
+  // Subtle coated-paper page-turn sound cue (140ms)
+  const playPageFlipSound = useCallback(
+    (dir: 'next' | 'prev') => {
+      if (isMutedRef.current) return;
+      const ctx = getOrCreateAudioContext();
+      if (!ctx) return;
+
+      const emitPaperTurn = () => {
+        if (ctx.state !== 'running' || isMutedRef.current) return;
+        const now = ctx.currentTime;
+        const duration = 0.14;
+        const sampleRate = ctx.sampleRate;
+        const frameCount = Math.floor(sampleRate * duration);
+        const buffer = ctx.createBuffer(1, frameCount, sampleRate);
+        const channel = buffer.getChannelData(0);
+
+        let lastOut = 0;
+        for (let i = 0; i < frameCount; i++) {
+          const white = Math.random() * 2 - 1;
+          lastOut = 0.72 * lastOut + 0.28 * white;
+          const progress = i / frameCount;
+          const windowEnv = Math.sin(Math.PI * Math.pow(progress, 0.65));
+          channel[i] = lastOut * windowEnv;
+        }
+
+        const noiseSource = ctx.createBufferSource();
+        noiseSource.buffer = buffer;
+
+        const bandpass = ctx.createBiquadFilter();
+        bandpass.type = 'bandpass';
+        const pitchJitter = 0.94 + Math.random() * 0.12;
+        const startFreq = (dir === 'next' ? 920 : 1260) * pitchJitter;
+        const peakFreq = (dir === 'next' ? 1850 : 1550) * pitchJitter;
+        const endFreq = (dir === 'next' ? 1050 : 880) * pitchJitter;
+
+        bandpass.frequency.setValueAtTime(startFreq, now);
+        bandpass.frequency.exponentialRampToValueAtTime(peakFreq, now + 0.055);
+        bandpass.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+        bandpass.Q.setValueAtTime(1.35, now);
+
+        const highpass = ctx.createBiquadFilter();
+        highpass.type = 'highpass';
+        highpass.frequency.setValueAtTime(380, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.052, now + 0.024);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        noiseSource.connect(bandpass);
+        bandpass.connect(highpass);
+        highpass.connect(gain);
+        gain.connect(ctx.destination);
+
+        noiseSource.start(now);
+        noiseSource.stop(now + duration + 0.01);
+      };
+
+      if (ctx.state === 'running') {
+        emitPaperTurn();
+      } else {
+        ctx
+          .resume()
+          .then(emitPaperTurn)
+          .catch(() => undefined);
+      }
+    },
+    [getOrCreateAudioContext]
+  );
+
+  // Stop ambient synth loop
+  const stopAmbientLoop = useCallback(() => {
+    if (chordTimerRef.current !== null) {
+      window.clearInterval(chordTimerRef.current);
+      chordTimerRef.current = null;
+    }
+  }, []);
+
+  // Start warm ambient reading soundtrack (waits for AudioContext resume before firing chord 1)
+  const startAmbientLoop = useCallback(() => {
+    if (isMutedRef.current || spotifyPlayingRef.current) return;
+    const ctx = getOrCreateAudioContext();
+    if (!ctx) return;
+
+    const playChord = () => {
+      if (
+        !audioCtxRef.current ||
+        audioCtxRef.current.state !== 'running' ||
+        isMutedRef.current ||
+        spotifyPlayingRef.current
+      ) {
+        return;
+      }
+      const now = ctx.currentTime;
+      const freqs = AMBIENT_CHORDS[chordIdxRef.current % AMBIENT_CHORDS.length];
+      chordIdxRef.current += 1;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(580, now);
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(0.045, now + 0.65);
+      master.gain.exponentialRampToValueAtTime(0.0008, now + 3.7);
+
+      filter.connect(master);
+      master.connect(ctx.destination);
+
+      freqs.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        osc.type = i === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.detune.setValueAtTime((i - 2) * 2.5, now);
+        osc.connect(filter);
+        osc.start(now + i * 0.035);
+        osc.stop(now + 3.85);
+      });
     };
+
+    const activateTimer = () => {
+      if (isMutedRef.current || spotifyPlayingRef.current) return;
+      if (chordTimerRef.current !== null) return;
+      playChord();
+      chordTimerRef.current = window.setInterval(playChord, 3800);
+    };
+
+    if (ctx.state === 'running') {
+      activateTimer();
+    } else {
+      ctx
+        .resume()
+        .then(() => {
+          if (ctx.state === 'running') {
+            activateTimer();
+          }
+        })
+        .catch(() => undefined);
+    }
+  }, [getOrCreateAudioContext]);
+
+  // Attempt autoplay immediately on entry + auto-unlock on first user gesture if browser blocks cold audio
+  useEffect(() => {
+    startAmbientLoop();
+
+    const unlockOnFirstGesture = () => {
+      if (!isMutedRef.current && !spotifyPlayingRef.current) {
+        startAmbientLoop();
+      }
+    };
+
+    window.addEventListener('pointerdown', unlockOnFirstGesture, {
+      passive: true,
+    });
+    window.addEventListener('keydown', unlockOnFirstGesture);
+    window.addEventListener('touchstart', unlockOnFirstGesture, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener('pointerdown', unlockOnFirstGesture);
+      window.removeEventListener('keydown', unlockOnFirstGesture);
+      window.removeEventListener('touchstart', unlockOnFirstGesture);
+      if (chordTimerRef.current !== null) {
+        window.clearInterval(chordTimerRef.current);
+      }
+      if (audioCtxRef.current) {
+        audioCtxRef.current.close().catch(() => undefined);
+      }
+    };
+  }, [startAmbientLoop]);
+
+  // Yield ambient synth automatically when user presses Play inside Spotify embed
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== 'https://open.spotify.com') return;
+      const data = e.data;
+      if (data && data.type === 'playback_update' && data.payload) {
+        const playing = !data.payload.isPaused;
+        spotifyPlayingRef.current = playing;
+        setSpotifyPlaying(playing);
+        if (playing) {
+          stopAmbientLoop();
+        } else if (!isMutedRef.current) {
+          startAmbientLoop();
+        }
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [startAmbientLoop, stopAmbientLoop]);
+
+  const toggleMute = useCallback(() => {
+    setIsMuted((prev) => {
+      const nextMuted = !prev;
+      isMutedRef.current = nextMuted;
+      if (nextMuted) {
+        stopAmbientLoop();
+        if (audioCtxRef.current && audioCtxRef.current.state === 'running') {
+          audioCtxRef.current.suspend().catch(() => undefined);
+        }
+      } else if (!spotifyPlayingRef.current) {
+        startAmbientLoop();
+      }
+      return nextMuted;
+    });
+  }, [startAmbientLoop, stopAmbientLoop]);
+
+  // Responsive viewport & mobile detection
+  useEffect(() => {
+    const handleViewportMode = () => {
+      const mobile = window.innerWidth < 640;
+      setIsMobile(mobile);
+      if (window.innerWidth < 1024) {
+        setSpreadMode('single');
+      }
+    };
+    handleViewportMode();
+    window.addEventListener('resize', handleViewportMode);
+    return () => window.removeEventListener('resize', handleViewportMode);
   }, []);
 
   const visibleIndices = useMemo(() => {
@@ -78,18 +345,24 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
   }, [currentIndex, pages.length, spreadMode]);
 
   const recomputeScale = useCallback(() => {
-    const horizontalPadding = 64;
-    const verticalChrome = 112;
-    const availW = Math.max(320, window.innerWidth - horizontalPadding);
-    const availH = Math.max(320, window.innerHeight - verticalChrome);
+    const mobile = window.innerWidth < 640;
+    const horizontalPadding = mobile ? 16 : 64;
+    const verticalChrome = mobile ? 104 : 112;
+    const availW = Math.max(280, window.innerWidth - horizontalPadding);
+    const availH = Math.max(280, window.innerHeight - verticalChrome);
 
     const activeCount = visibleIndices.length;
     const targetW = activeCount === 2 ? PAGE_WIDTH_PX * 2 + 16 : PAGE_WIDTH_PX;
     const targetH = PAGE_HEIGHT_PX;
 
-    const nextScale = Math.min(availW / targetW, availH / targetH, 1.05);
-    setScale(Number(Math.max(0.32, nextScale).toFixed(3)));
-  }, [visibleIndices.length]);
+    if (mobile && mobileFitWidth) {
+      setBaseScale(Number(Math.min(1, availW / PAGE_WIDTH_PX).toFixed(3)));
+      return;
+    }
+
+    const fitScale = Math.min(availW / targetW, availH / targetH, 1.05);
+    setBaseScale(Number(Math.max(0.3, fitScale).toFixed(3)));
+  }, [mobileFitWidth, visibleIndices.length]);
 
   useEffect(() => {
     recomputeScale();
@@ -97,68 +370,58 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
     return () => window.removeEventListener('resize', recomputeScale);
   }, [recomputeScale]);
 
-  // Midpoint-synced 3D page flip: swaps spread right as the turning sheet passes 90deg vertical
-  const commitNavigation = useCallback(
-    (computeNextIndex: (baseIdx: number) => number, dir: 'next' | 'prev') => {
-      const base = pendingIndexRef.current ?? currentIndex;
-      const targetIdx = computeNextIndex(base);
-      if (targetIdx === base) return;
+  const effectiveScale = useMemo(() => {
+    const factor = isMobile ? 1 : userZoom;
+    return Number(Math.max(0.28, baseScale * factor).toFixed(3));
+  }, [baseScale, isMobile, userZoom]);
 
-      if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current);
-      if (clearTimerRef.current) window.clearTimeout(clearTimerRef.current);
-
-      if (pendingIndexRef.current !== null) {
-        setCurrentIndex(pendingIndexRef.current);
-      }
-
-      pendingIndexRef.current = targetIdx;
-      setTurnAnim({ dir, key: Date.now() });
-
-      swapTimerRef.current = window.setTimeout(() => {
-        setCurrentIndex(targetIdx);
-        pendingIndexRef.current = null;
-      }, 190);
-
-      clearTimerRef.current = window.setTimeout(() => {
-        setTurnAnim(null);
-      }, 560);
+  const navigateWithTransition = useCallback(
+    (nextIdx: number, dir: 'next' | 'prev') => {
+      if (nextIdx === currentIndex) return;
+      playPageFlipSound(dir);
+      setCurrentIndex(nextIdx);
+      setSlideAnim((prev) => ({ dir, tick: (prev?.tick ?? 0) + 1 }));
     },
-    [currentIndex]
+    [currentIndex, playPageFlipSound]
   );
 
   const navigateToPageNumber = useCallback(
     (targetPageNumber: number) => {
       const idx = pages.findIndex((p) => p.pageNumber === targetPageNumber);
       if (idx !== -1) {
-        const base = pendingIndexRef.current ?? currentIndex;
         setTocOpen(false);
-        commitNavigation(() => idx, idx >= base ? 'next' : 'prev');
+        navigateWithTransition(idx, idx >= currentIndex ? 'next' : 'prev');
       }
     },
-    [commitNavigation, currentIndex, pages]
+    [currentIndex, navigateWithTransition, pages]
   );
 
   const goPrev = useCallback(() => {
-    commitNavigation((prev) => {
-      if (prev <= 0) return 0;
-      if (spreadMode === 'single' || pages.length === 2) return prev - 1;
-      if (prev <= 2) return 0;
-      const step = prev % 2 === 1 ? 2 : 1;
-      return Math.max(0, prev - step);
-    }, 'prev');
-  }, [commitNavigation, pages.length, spreadMode]);
+    if (currentIndex <= 0) return;
+    let nextIdx = currentIndex - 1;
+    if (spreadMode === 'spread' && pages.length > 2) {
+      if (currentIndex <= 2) nextIdx = 0;
+      else {
+        const step = currentIndex % 2 === 1 ? 2 : 1;
+        nextIdx = Math.max(0, currentIndex - step);
+      }
+    }
+    navigateWithTransition(nextIdx, 'prev');
+  }, [currentIndex, navigateWithTransition, pages.length, spreadMode]);
 
   const goNext = useCallback(() => {
-    commitNavigation((prev) => {
-      const maxIdx = pages.length - 1;
-      if (prev >= maxIdx) return maxIdx;
-      if (spreadMode === 'single') return prev + 1;
-      if (pages.length === 2) return maxIdx;
-      if (prev === 0) return 1;
-      const leftIdx = prev % 2 === 1 ? prev : prev - 1;
-      return Math.min(maxIdx, leftIdx + 2);
-    }, 'next');
-  }, [commitNavigation, pages.length, spreadMode]);
+    const maxIdx = pages.length - 1;
+    if (currentIndex >= maxIdx) return;
+    let nextIdx = currentIndex + 1;
+    if (spreadMode === 'spread' && pages.length > 2) {
+      if (currentIndex === 0) nextIdx = 1;
+      else {
+        const leftIdx = currentIndex % 2 === 1 ? currentIndex : currentIndex - 1;
+        nextIdx = Math.min(maxIdx, leftIdx + 2);
+      }
+    }
+    navigateWithTransition(nextIdx, 'next');
+  }, [currentIndex, navigateWithTransition, pages.length, spreadMode]);
 
   useEffect(() => {
     setPageInput(String(pages[currentIndex]?.pageNumber ?? 1));
@@ -179,7 +442,6 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [goNext, goPrev]);
 
-  // Interactive Mouse / Touch Swipe Handlers (skips interactive page controls)
   const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
     const target = e.target as HTMLElement;
     if (
@@ -193,31 +455,16 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
     swipeStartRef.current = { x: e.clientX, y: e.clientY };
   };
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (!swipeStartRef.current) return;
-    const dx = e.clientX - swipeStartRef.current.x;
-    const dy = e.clientY - swipeStartRef.current.y;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      setDragOffsetPx(Math.max(-36, Math.min(36, dx * 0.18)));
-    }
-  };
-
   const handlePointerUp = (e: React.PointerEvent<HTMLElement>) => {
     if (!swipeStartRef.current) return;
     const dx = e.clientX - swipeStartRef.current.x;
     const dy = e.clientY - swipeStartRef.current.y;
     swipeStartRef.current = null;
-    setDragOffsetPx(0);
 
-    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) {
       if (dx < 0) goNext();
       else goPrev();
     }
-  };
-
-  const handlePointerCancel = () => {
-    swipeStartRef.current = null;
-    setDragOffsetPx(0);
   };
 
   const progressPercent =
@@ -227,69 +474,124 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
 
   const isTwoUp = visibleIndices.length === 2;
   const stageWidth =
-    (isTwoUp ? PAGE_WIDTH_PX * 2 + 16 : PAGE_WIDTH_PX) * scale;
-  const stageHeight = PAGE_HEIGHT_PX * scale;
+    (isTwoUp ? PAGE_WIDTH_PX * 2 + 16 : PAGE_WIDTH_PX) * effectiveScale;
+  const stageHeight = PAGE_HEIGHT_PX * effectiveScale;
 
   const atStart = visibleIndices[0] === 0;
   const atEnd = visibleIndices[visibleIndices.length - 1] >= pages.length - 1;
 
+  const isTurntableSpinning = !isMuted || spotifyPlaying;
+
   return (
-    <div className="viewer-root relative flex min-h-screen w-full flex-col items-center justify-between overflow-x-clip bg-desk text-cream selection:bg-terracotta/30">
-      {/* Subtle Darkened Spinning Vinyl Record Backdrop (Off-Centered Right, Screen Only) */}
+    <div className="viewer-root relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-x-clip bg-desk text-cream selection:bg-terracotta/30">
+      {/* Synced Spinning Vinyl Record + Cat GIF Center Label Backdrop (Right Side, Screen Only) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-y-0 right-[-230px] z-0 flex items-center justify-center select-none print:hidden"
+        className="pointer-events-none fixed inset-y-0 right-[-170px] z-0 flex items-center justify-center select-none sm:right-[-210px] print:hidden"
       >
-        <div className="relative flex h-[660px] w-[660px] items-center justify-center opacity-[0.22] transition-opacity duration-500">
-          {/* Rotating Vinyl Disc Layer */}
+        <div className="relative flex h-[360px] w-[360px] items-center justify-center opacity-20 transition-opacity duration-500 sm:h-[640px] sm:w-[640px] sm:opacity-[0.28]">
           <div
-            className="h-full w-full"
-            style={{
-              animation: 'vinylSpinSlow 26s linear infinite',
-              animationPlayState: isVinylSpinning ? 'running' : 'paused',
-            }}
+            className={`relative flex h-full w-full items-center justify-center rounded-full ${
+              isTurntableSpinning
+                ? 'vinyl-turntable-spin'
+                : 'vinyl-turntable-paused'
+            }`}
           >
-            {!vinylImgFailed ? (
+            {vinylSrcIdx < VINYL_SOURCES.length ? (
               <img
-                src="/images/vinyl-record.png"
+                src={VINYL_SOURCES[vinylSrcIdx]}
                 alt=""
-                onError={() => setVinylImgFailed(true)}
-                className="h-full w-full object-contain brightness-[0.72] contrast-95 saturate-75 drop-shadow-[0_0_70px_rgba(0,0,0,0.95)]"
+                onError={() => setVinylSrcIdx((i) => i + 1)}
+                className="h-full w-full rounded-full object-contain brightness-75 contrast-105 saturate-75 drop-shadow-[0_0_70px_rgba(0,0,0,0.95)]"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center rounded-full border border-cream/15 bg-[#120E0D] shadow-2xl">
-                <div className="h-[82%] w-[82%] rounded-full border border-cream/10" />
-                <div className="absolute h-[64%] w-[64%] rounded-full border border-terracotta/20" />
-                <div className="absolute h-[46%] w-[46%] rounded-full border border-cream/10" />
-              </div>
+              <div className="h-full w-full rounded-full border border-cream/15 bg-[#110D0C] shadow-2xl" />
             )}
+
+            <svg
+              viewBox="0 0 400 400"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <linearGradient
+                  id="vinylSheen"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="#EADDCF" stopOpacity="0" />
+                  <stop offset="46%" stopColor="#EADDCF" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#EADDCF" stopOpacity="0.16" />
+                  <stop offset="54%" stopColor="#EADDCF" stopOpacity="0" />
+                  <stop offset="100%" stopColor="#EADDCF" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <circle cx="200" cy="200" r="190" fill="url(#vinylSheen)" />
+              <circle
+                cx="200"
+                cy="200"
+                r="172"
+                fill="none"
+                stroke="#EADDCF"
+                strokeOpacity="0.08"
+                strokeWidth="1"
+                strokeDasharray="18 10"
+              />
+              <circle
+                cx="200"
+                cy="200"
+                r="142"
+                fill="none"
+                stroke="#D27D67"
+                strokeOpacity="0.14"
+                strokeWidth="1"
+                strokeDasharray="28 16"
+              />
+              <circle
+                cx="200"
+                cy="200"
+                r="112"
+                fill="none"
+                stroke="#EADDCF"
+                strokeOpacity="0.09"
+                strokeWidth="1"
+              />
+            </svg>
+
+            <div className="absolute flex h-[31%] w-[31%] items-center justify-center overflow-hidden rounded-full border-[3px] border-[#1A1716] bg-mahogany shadow-inner">
+              {catSrcIdx < CAT_SOURCES.length ? (
+                <img
+                  src={CAT_SOURCES[catSrcIdx]}
+                  alt=""
+                  onError={() => setCatSrcIdx((i) => i + 1)}
+                  className="h-full w-full object-cover brightness-85"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center text-center">
+                  <span className="font-sans text-[8px] font-bold uppercase tracking-widest text-terracotta">
+                    3CSC
+                  </span>
+                  <span className="font-display text-[10px] font-bold text-cream">
+                    Side A
+                  </span>
+                </div>
+              )}
+              <span className="absolute h-3.5 w-3.5 rounded-full bg-desk ring-2 ring-cream/30" />
+            </div>
           </div>
 
-          {/* Stationary Upright Center Label (Cat GIF stays right-side-up while disc spins) */}
-          {!catMediaFailed && (
-            <div className="absolute flex h-[196px] w-[196px] items-center justify-center overflow-hidden rounded-full border-4 border-[#161110]/90 shadow-inner">
-              <img
-                src="/images/cat-music.gif"
-                alt=""
-                onError={() => setCatMediaFailed(true)}
-                className="h-full w-full object-cover brightness-75 saturate-75"
-              />
-              <span className="absolute h-4 w-4 rounded-full bg-desk ring-2 ring-mahogany/70" />
-            </div>
-          )}
-
-          {/* Soft Radial Edge Vignette so the record melts into #1A1716 */}
           <div
-            className="absolute inset-0 rounded-full"
+            className="pointer-events-none absolute inset-0 rounded-full"
             style={{
               background:
-                'radial-gradient(circle, rgba(26,23,22,0) 42%, rgba(26,23,22,0.82) 100%)',
+                'radial-gradient(circle, rgba(26,23,22,0) 48%, rgba(26,23,22,0.78) 100%)',
             }}
           />
         </div>
       </div>
 
-      {/* Top Reading Progress Bar (Screen Only) */}
+      {/* Top Reading Progress Bar */}
       <div className="fixed left-0 right-0 top-0 z-40 h-1 bg-mahogany/50 print:hidden">
         <div
           className="h-full bg-terracotta transition-all duration-300"
@@ -297,48 +599,90 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
         />
       </div>
 
-      {/* Top Info Ribbon + Soundtrack Toggle (Screen Only) */}
-      <div className="z-30 flex w-full max-w-6xl items-center justify-between gap-3 px-5 pb-1 pt-3 font-sans text-xs text-cream/70 print:hidden">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-block h-2 w-2 rounded-full bg-terracotta" />
-          <span className="font-semibold uppercase tracking-wider text-cream">
+      {/* Top Info Ribbon + Sound Toggle + Spotify Drawer Toggle */}
+      <header className="z-30 flex w-full max-w-6xl items-center justify-between gap-2 px-3 pb-1 pt-2.5 font-sans text-xs text-cream/75 sm:px-5 sm:pt-3 print:hidden">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-terracotta" />
+          <span className="truncate font-semibold uppercase tracking-wider text-cream">
             Human After All
           </span>
-          <span className="hidden text-cream/40 sm:inline">|</span>
-          <span className="hidden text-cream/60 sm:inline">
-            UST College of Science • 3CSC Digital Edition
+          <span className="hidden text-cream/35 md:inline">|</span>
+          <span className="hidden truncate text-cream/60 md:inline">
+            UST College of Science • 3CSC
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={toggleMute}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+              !isMuted
+                ? 'border-terracotta bg-terracotta/20 text-cream'
+                : 'border-cream/20 bg-[#261D1C]/90 text-cream/80 hover:border-terracotta/60'
+            }`}
+            title={
+              !isMuted
+                ? 'Mute ambient music & page-flip SFX'
+                : 'Unmute ambient music & page-flip SFX'
+            }
+          >
+            {!isMuted ? (
+              <>
+                <Volume2 className="h-3.5 w-3.5 text-terracotta" />
+                <span className="hidden sm:inline">
+                  {spotifyPlaying ? 'Spotify + SFX' : 'Sound On'}
+                </span>
+              </>
+            ) : (
+              <>
+                <VolumeX className="h-3.5 w-3.5 text-cream/65" />
+                <span className="hidden sm:inline">Muted</span>
+              </>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={() => setMusicOpen((o) => !o)}
-            className="inline-flex items-center gap-2 rounded-full border border-terracotta/45 bg-[#261D1C]/90 px-3 py-1 text-[11px] font-medium text-cream transition hover:border-terracotta hover:bg-mahogany/80"
-            title="Open Issue Spotify Playlist"
+            className="inline-flex items-center gap-1.5 rounded-full border border-terracotta/45 bg-[#261D1C]/90 px-2.5 py-1 text-[11px] font-medium text-cream transition hover:border-terracotta hover:bg-mahogany/80"
+            title="Open 3CSC Spotify Playlist"
           >
             <Disc3
               className={`h-3.5 w-3.5 text-terracotta ${
-                isVinylSpinning ? 'animate-spin' : ''
+                isTurntableSpinning ? 'animate-spin' : ''
               }`}
-              style={{ animationDuration: '6s' }}
+              style={{ animationDuration: '5s' }}
             />
-            <span>{musicOpen ? 'Hide Soundtrack' : 'Issue Soundtrack'}</span>
+            <span className="hidden sm:inline">Playlist</span>
           </button>
 
-          <span className="hidden text-[11px] text-cream/60 md:inline">
-            Page{' '}
-            <strong className="text-cream">
-              {String(pages[currentIndex]?.pageNumber ?? 1).padStart(2, '0')}
-            </strong>{' '}
-            / {totalPlannedPages}
-          </span>
+          {isMobile && (
+            <button
+              type="button"
+              onClick={() => setMobileFitWidth((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-full border border-cream/20 bg-[#261D1C]/90 px-2.5 py-1 text-[11px] font-medium text-cream"
+              title="Toggle full-page view vs. scrollable width view"
+            >
+              {mobileFitWidth ? (
+                <>
+                  <Minimize2 className="h-3 w-3 text-terracotta" />
+                  <span>Fit</span>
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="h-3 w-3 text-terracotta" />
+                  <span>Zoom</span>
+                </>
+              )}
+            </button>
+          )}
         </div>
-      </div>
+      </header>
 
-      {/* Persistent Collapsible Spotify Drawer (Mounted continuously so audio never resets on page flip) */}
+      {/* Persistent Collapsible Spotify Drawer (Forced Fresh Embed Key) */}
       <div
-        className={`fixed right-5 top-12 z-40 w-80 max-w-[calc(100vw-2.5rem)] rounded-xl border border-terracotta/40 bg-[#231918]/95 p-3.5 font-sans text-cream shadow-2xl backdrop-blur-md transition-all duration-200 print:hidden ${
+        className={`fixed right-3 top-12 z-40 w-80 max-w-[calc(100vw-1.5rem)] rounded-xl border border-terracotta/40 bg-[#231918]/95 p-3.5 font-sans text-cream shadow-2xl backdrop-blur-md transition-all duration-200 sm:right-5 print:hidden ${
           musicOpen
             ? 'visible translate-y-0 opacity-100'
             : 'pointer-events-none invisible -translate-y-2 opacity-0'
@@ -348,27 +692,18 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
           <div className="flex items-center gap-1.5">
             <Music className="h-3.5 w-3.5 text-terracotta" />
             <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-terracotta">
-              3CSC Reading Soundtrack
+              3CSC Spotify Soundtrack
             </span>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <button
               type="button"
-              onClick={() => setIsVinylSpinning((s) => !s)}
-              className="inline-flex items-center gap-1 rounded border border-cream/20 px-2 py-0.5 text-[9px] font-semibold text-cream/85 hover:border-terracotta"
-              title="Toggle background vinyl rotation"
+              onClick={() => setSpotifyCacheKey(Date.now())}
+              title="Reload latest Spotify playlist tracks"
+              className="inline-flex items-center gap-1 rounded border border-cream/15 px-1.5 py-0.5 text-[9px] font-semibold text-cream/80 hover:border-terracotta hover:text-cream"
             >
-              {isVinylSpinning ? (
-                <>
-                  <Pause className="h-2.5 w-2.5 text-terracotta" />
-                  <span>Vinyl</span>
-                </>
-              ) : (
-                <>
-                  <Play className="h-2.5 w-2.5 text-terracotta" />
-                  <span>Vinyl</span>
-                </>
-              )}
+              <RefreshCw className="h-2.5 w-2.5 text-terracotta" />
+              <span>Sync</span>
             </button>
             <button
               type="button"
@@ -382,36 +717,39 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
         </div>
 
         <iframe
-          src={SPOTIFY_EMBED_SRC}
+          key={spotifyCacheKey}
+          src={spotifyEmbedSrc}
           title="Human After All Spotify Playlist"
           width="100%"
           height="152"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"
+          loading="eager"
           className="mt-2.5 rounded-lg border-0"
         />
 
         <div className="mt-2 flex items-center justify-between text-[9.5px] text-cream/65">
-          <span>Music keeps playing while you flip pages</span>
+          <span>Playlist ID: {SPOTIFY_PLAYLIST_ID.slice(0, 8)}…</span>
           <a
             href={SPOTIFY_PLAYLIST_URL}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 font-semibold text-terracotta hover:underline"
           >
-            <span>Spotify</span>
+            <span>Open in Spotify</span>
             <ExternalLink className="h-2.5 w-2.5" />
           </a>
         </div>
       </div>
 
-      {/* 3D Book-Spine Flipbook Stage with Swipe Gesture Support */}
+      {/* Magazine Stage */}
       <main
         onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerCancel}
-        className="viewer-stage relative z-10 flex w-full flex-1 cursor-grab touch-pan-y items-center justify-center overflow-hidden py-2 active:cursor-grabbing"
+        className={`viewer-stage relative z-10 flex w-full flex-1 items-center justify-center py-1.5 sm:py-2 ${
+          isMobile && mobileFitWidth
+            ? 'items-start overflow-x-hidden overflow-y-auto'
+            : 'touch-pan-y overflow-hidden'
+        }`}
       >
         <div
           className="flex items-center justify-center print:!h-auto print:!w-auto"
@@ -422,77 +760,36 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
         >
           <div
             className="scale-stage relative flex items-center justify-center gap-4"
-            style={
-              {
-                '--stage-scale': scale,
-                perspective: '2600px',
-                transform:
-                  dragOffsetPx !== 0
-                    ? `scale(${scale}) translateX(${dragOffsetPx}px)`
-                    : undefined,
-              } as React.CSSProperties
-            }
+            style={{ '--stage-scale': effectiveScale } as React.CSSProperties}
           >
-            {/* Center Book-Binding Spine Shadow (Two-Page Spreads Only, Screen Only) */}
             {isTwoUp && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 top-0 left-1/2 z-20 w-10 -translate-x-1/2 print:hidden"
+                className="pointer-events-none absolute bottom-0 left-1/2 top-0 z-20 w-8 -translate-x-1/2 print:hidden"
                 style={{
                   background:
-                    'linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,12,11,0.38) 48%, rgba(20,12,11,0.38) 52%, rgba(0,0,0,0) 100%)',
+                    'linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,12,11,0.34) 50%, rgba(0,0,0,0) 100%)',
                 }}
               />
             )}
 
-            {/* Physical 3D Turning Page Leaf Overlay (Screen Only) */}
-            {turnAnim && (
-              <div
-                key={turnAnim.key}
-                aria-hidden="true"
-                className={`pointer-events-none absolute top-0 bottom-0 z-30 print:hidden ${
-                  isTwoUp
-                    ? 'left-[calc(50%+8px)] w-[calc(50%-8px)] origin-left'
-                    : 'inset-0 origin-left'
-                } ${
-                  isTwoUp
-                    ? turnAnim.dir === 'next'
-                      ? ' flip-leaf-spread-next'
-                      : ' flip-leaf-spread-prev'
-                    : turnAnim.dir === 'next'
-                    ? ' flip-leaf-single-next'
-                    : ' flip-leaf-single-prev'
-                }`}
-                style={{ transformStyle: 'preserve-3d' }}
-              >
-                {/* Front Face of Turning Sheet */}
-                <div
-                  className="absolute inset-0 rounded-r-xs border border-mahogany/20 bg-[#EADDCF] shadow-2xl"
-                  style={{
-                    backfaceVisibility: 'hidden',
-                    backgroundImage:
-                      'linear-gradient(90deg, rgba(74,44,42,0.22) 0%, rgba(234,221,207,0.98) 14%, rgba(246,239,230,1) 65%, rgba(74,44,42,0.12) 100%)',
-                  }}
-                />
-                {/* Back Face of Turning Sheet */}
-                <div
-                  className="absolute inset-0 rounded-l-xs border border-mahogany/20 bg-[#E6D7C7] shadow-2xl"
-                  style={{
-                    backfaceVisibility: 'hidden',
-                    transform: 'rotateY(180deg)',
-                    backgroundImage:
-                      'linear-gradient(270deg, rgba(74,44,42,0.24) 0%, rgba(234,221,207,0.98) 15%, rgba(246,239,230,1) 70%, rgba(74,44,42,0.1) 100%)',
-                  }}
-                />
-              </div>
-            )}
-
             {pages.map((spec, idx) => {
               const isVisible = visibleIndices.includes(idx);
+              const animClass =
+                isVisible && slideAnim
+                  ? slideAnim.dir === 'next'
+                    ? 'page-transition-next'
+                    : 'page-transition-prev'
+                  : '';
+
               return (
                 <div
-                  key={spec.id}
-                  className={`magazine-page-wrapper ${
+                  key={
+                    isVisible && slideAnim
+                      ? `${spec.id}-${slideAnim.tick}`
+                      : spec.id
+                  }
+                  className={`magazine-page-wrapper ${animClass} ${
                     isVisible ? '' : 'is-inactive-page'
                   }`}
                 >
@@ -504,19 +801,19 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
         </div>
       </main>
 
-      {/* Floating Bottom Control Dock (Screen Only) */}
+      {/* Bottom Floating Control Dock */}
       <nav
         aria-label="Magazine controls"
-        className="z-40 mb-3 flex flex-wrap items-center justify-center gap-2 rounded-full border border-cream/15 bg-[#261D1C]/95 px-3.5 py-2 font-sans text-xs text-cream shadow-2xl backdrop-blur-md print:hidden"
+        className="z-40 mb-2.5 flex max-w-[calc(100vw-1rem)] items-center justify-center gap-1 rounded-full border border-cream/15 bg-[#261D1C]/95 px-2.5 py-1.5 font-sans text-xs text-cream shadow-2xl backdrop-blur-md sm:mb-3 sm:gap-2 sm:px-3.5 sm:py-2 print:hidden"
       >
         <button
           type="button"
           onClick={() => setTocOpen(true)}
-          className="flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-cream/90 transition hover:bg-cream/10"
+          className="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-medium text-cream/90 transition hover:bg-cream/10"
           title="Open Table of Contents"
         >
           <List className="h-3.5 w-3.5 text-terracotta" />
-          <span>Contents</span>
+          <span className="hidden sm:inline">Contents</span>
         </button>
 
         <div className="h-4 w-px bg-cream/15" />
@@ -525,11 +822,11 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
           type="button"
           onClick={goPrev}
           disabled={atStart}
-          className="flex items-center gap-1 rounded-full px-2.5 py-1.5 transition hover:bg-cream/10 disabled:opacity-35"
+          className="flex items-center gap-1 rounded-full px-2 py-1.5 transition hover:bg-cream/10 disabled:opacity-35 sm:px-2.5"
           title="Previous Page (Left Arrow or Swipe Right)"
         >
           <ChevronLeft className="h-4 w-4" />
-          <span className="hidden sm:inline">Prev</span>
+          <span className="hidden md:inline">Prev</span>
         </button>
 
         <form
@@ -538,69 +835,102 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
             const num = parseInt(pageInput, 10);
             if (!Number.isNaN(num)) navigateToPageNumber(num);
           }}
-          className="flex items-center gap-1.5 px-1"
+          className="flex items-center gap-1 px-0.5 sm:gap-1.5 sm:px-1"
         >
-          <span className="text-[11px] text-cream/60">Page</span>
           <input
             type="text"
             inputMode="numeric"
             value={pageInput}
             onChange={(e) => setPageInput(e.target.value)}
             aria-label="Jump to page number"
-            className="w-9 rounded bg-desk/90 px-1.5 py-0.5 text-center text-xs font-semibold text-cream ring-1 ring-cream/20 focus:outline-none focus:ring-terracotta"
+            className="w-8 rounded bg-desk/90 px-1 py-0.5 text-center text-xs font-semibold text-cream ring-1 ring-cream/20 focus:outline-none focus:ring-terracotta sm:w-9"
           />
-          <span className="text-[11px] text-cream/60">of {pages.length}</span>
+          <span className="text-[11px] text-cream/60">/ {pages.length}</span>
         </form>
 
         <button
           type="button"
           onClick={goNext}
           disabled={atEnd}
-          className="flex items-center gap-1 rounded-full px-2.5 py-1.5 transition hover:bg-cream/10 disabled:opacity-35"
+          className="flex items-center gap-1 rounded-full px-2 py-1.5 transition hover:bg-cream/10 disabled:opacity-35 sm:px-2.5"
           title="Next Page (Right Arrow or Swipe Left)"
         >
-          <span className="hidden sm:inline">Next</span>
+          <span className="hidden md:inline">Next</span>
           <ChevronRight className="h-4 w-4" />
         </button>
 
-        <div className="h-4 w-px bg-cream/15" />
+        <div className="hidden h-4 w-px bg-cream/15 lg:block" />
+        <div className="hidden items-center gap-1 lg:flex">
+          <button
+            type="button"
+            onClick={() =>
+              setUserZoom((z) => Number(Math.max(0.65, z - 0.05).toFixed(2)))
+            }
+            className="rounded-full p-1 text-cream/75 hover:bg-cream/10 hover:text-cream"
+            title="Zoom Out"
+          >
+            <Minus className="h-3 w-3" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setUserZoom(DEFAULT_DESKTOP_ZOOM)}
+            className="min-w-[38px] rounded px-1 py-0.5 text-center text-[10.5px] font-semibold text-cream/85 hover:bg-cream/10"
+            title="Reset to default 90% zoom"
+          >
+            {Math.round(userZoom * 100)}%
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              setUserZoom((z) => Number(Math.min(1.1, z + 0.05).toFixed(2)))
+            }
+            className="rounded-full p-1 text-cream/75 hover:bg-cream/10 hover:text-cream"
+            title="Zoom In"
+          >
+            <Plus className="h-3 w-3" />
+          </button>
+        </div>
+
+        <div className="hidden h-4 w-px bg-cream/15 lg:block" />
 
         <button
           type="button"
           onClick={() =>
             setSpreadMode((m) => (m === 'spread' ? 'single' : 'spread'))
           }
-          className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-cream/90 transition hover:bg-cream/10 md:flex"
+          className="hidden items-center gap-1.5 rounded-full px-2.5 py-1.5 font-medium text-cream/90 transition hover:bg-cream/10 lg:flex"
           title="Toggle Single Page vs. Two-Page Spread"
         >
           {spreadMode === 'spread' ? (
             <>
               <FileText className="h-3.5 w-3.5 text-terracotta" />
-              <span>Single View</span>
+              <span>Single</span>
             </>
           ) : (
             <>
               <BookOpen className="h-3.5 w-3.5 text-terracotta" />
-              <span>Spread View</span>
+              <span>Spread</span>
             </>
           )}
         </button>
 
+        <div className="h-4 w-px bg-cream/15" />
+
         <button
           type="button"
           onClick={() => window.print()}
-          className="flex items-center gap-1.5 rounded-full bg-terracotta px-3.5 py-1.5 font-semibold text-white shadow-sm transition hover:bg-terracotta/90"
-          title="Save as Vector PDF (Enable Background Graphics in Chrome Print)"
+          className="flex items-center gap-1.5 rounded-full bg-terracotta px-2.5 py-1.5 font-semibold text-white shadow-sm transition hover:bg-terracotta/90 sm:px-3.5"
+          title="Save as Vector PDF (Enable Background Graphics in Chrome/Edge Print)"
         >
           <Printer className="h-3.5 w-3.5" />
-          <span>Print / Export PDF</span>
+          <span className="hidden sm:inline">Export PDF</span>
         </button>
       </nav>
 
-      {/* Table of Contents Slide-Over Drawer (Screen Only) */}
+      {/* Table of Contents Slide-Over Drawer */}
       {tocOpen && (
         <div className="fixed inset-0 z-50 flex justify-start bg-black/60 backdrop-blur-xs print:hidden">
-          <aside className="flex h-full w-full max-w-md flex-col border-r border-cream/15 bg-[#231918] p-6 text-cream shadow-2xl">
+          <aside className="flex h-full w-[88vw] max-w-md flex-col border-r border-cream/15 bg-[#231918] p-5 text-cream shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-cream/15 pb-4">
               <div>
                 <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-terracotta">
@@ -659,9 +989,9 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
 
             <div className="mt-4 rounded-lg border border-terracotta/30 bg-mahogany/50 p-3 font-sans text-[11px] leading-relaxed text-cream/80">
               <strong className="text-terracotta">PDF Export Tip:</strong> Click{' '}
-              <em>Print / Export PDF</em>, select <strong>Save as PDF</strong>,
-              Paper Size <strong>Letter</strong>, Margins <strong>None</strong>,
-              and check <strong>Background graphics</strong>.
+              <em>Export PDF</em>, select <strong>Save as PDF</strong>, Paper
+              Size <strong>Letter</strong>, Margins <strong>None</strong>, and
+              check <strong>Background graphics</strong>.
             </div>
           </aside>
           <div className="flex-1" onClick={() => setTocOpen(false)} />

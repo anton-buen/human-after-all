@@ -11,7 +11,6 @@
 }
 
 @layer utilities {
-  /* Subtle warm linen/paper grain overlay for #EADDCF pages on screen */
   .paper-grain {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
   }
@@ -22,73 +21,98 @@
   }
 }
 
-@keyframes vinylSpinTurntable {
-  from {
+/* Vinyl Turntable & Clean Real-Content Page Transitions */
+@keyframes vinylTurntableRotate {
+  0% {
     transform: rotate(0deg);
   }
-  to {
+  100% {
     transform: rotate(360deg);
   }
 }
 
-@keyframes eqPulse1 {
-  0%, 100% { height: 4px; }
-  50% { height: 13px; }
+@keyframes editorialSlideNext {
+  0% {
+    opacity: 0.74;
+    transform: perspective(1800px) translateX(20px) rotateY(-3.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1800px) translateX(0) rotateY(0deg);
+  }
 }
 
-@keyframes eqPulse2 {
-  0%, 100% { height: 12px; }
-  45% { height: 5px; }
-  80% { height: 14px; }
+@keyframes editorialSlidePrev {
+  0% {
+    opacity: 0.74;
+    transform: perspective(1800px) translateX(-20px) rotateY(3.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1800px) translateX(0) rotateY(0deg);
+  }
 }
 
-@keyframes eqPulse3 {
-  0%, 100% { height: 7px; }
-  35% { height: 14px; }
-  70% { height: 4px; }
-}
-
-/* Screen-only 3D Flipbook & Book Stack Aesthetics */
 @media screen {
   .is-inactive-page {
     display: none !important;
   }
 
-  .book-3d-viewport {
-    perspective: 2800px;
-    transform-style: preserve-3d;
+  .scale-stage {
+    transform: scale(var(--stage-scale, 1));
+    transform-origin: center center;
+    transition: transform 180ms ease-out;
   }
 
-  .turning-leaf-3d {
-    transform-style: preserve-3d;
-    will-change: transform;
+  .vinyl-turntable-spin {
+    animation: vinylTurntableRotate 10s linear infinite !important;
+    animation-play-state: running !important;
   }
 
-  .leaf-face {
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+  .vinyl-turntable-paused {
+    animation: vinylTurntableRotate 10s linear infinite !important;
+    animation-play-state: paused !important;
   }
 
-  /* Subtle stacked paper-edge thickness on open book */
-  .book-leaf-left .magazine-page {
+  .page-transition-next {
+    animation: editorialSlideNext 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .page-transition-prev {
+    animation: editorialSlidePrev 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Subtle Tactile Hover Micro-Interactions on All Cards, Boxes, Quotes & Tables */
+@media screen and (hover: hover) {
+  .magazine-page div[class*="border"][class*="rounded"]:not(.pointer-events-none):not([role="dialog"]),
+  .magazine-page section[class*="border"],
+  .magazine-page blockquote {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .magazine-page div[class*="border"][class*="rounded"]:not(.pointer-events-none):not([role="dialog"]):hover,
+  .magazine-page section[class*="border"]:hover,
+  .magazine-page blockquote:hover {
+    position: relative;
+    z-index: 15;
+    transform: translateY(-1.5px);
+    border-color: rgba(210, 125, 103, 0.68);
     box-shadow:
-      -3px 0 0 #dfd0bf,
-      -6px 0 0 #cfc0af,
-      -18px 24px 52px rgba(0, 0, 0, 0.62);
+      0 6px 16px -4px rgba(74, 44, 42, 0.13),
+      0 2px 6px -2px rgba(210, 125, 103, 0.12);
   }
 
-  .book-leaf-right .magazine-page {
-    box-shadow:
-      3px 0 0 #dfd0bf,
-      6px 0 0 #cfc0af,
-      18px 24px 52px rgba(0, 0, 0, 0.62);
+  .magazine-page tbody tr {
+    transition: background-color 160ms ease;
   }
 
-  .book-leaf-single .magazine-page {
-    box-shadow:
-      4px 0 0 #dfd0bf,
-      7px 0 0 #cfc0af,
-      0 26px 60px rgba(0, 0, 0, 0.65);
+  .magazine-page tbody tr:hover {
+    background-color: rgba(210, 125, 103, 0.11);
   }
 }
 
@@ -104,6 +128,7 @@
   *::after {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    animation: none !important;
   }
 
   html,
@@ -120,9 +145,7 @@
 
   .viewer-root,
   .viewer-stage,
-  .book-scale-shell,
-  .book-scale-stage,
-  .book-3d-viewport {
+  .scale-stage {
     display: block !important;
     position: static !important;
     width: 8.5in !important;
@@ -132,7 +155,7 @@
     padding: 0 !important;
     overflow: visible !important;
     transform: none !important;
-    perspective: none !important;
+    gap: 0 !important;
   }
 
   .is-inactive-page {
@@ -141,9 +164,6 @@
 
   .magazine-page-wrapper {
     display: block !important;
-    position: static !important;
-    left: auto !important;
-    top: auto !important;
     width: 8.5in !important;
     height: 11in !important;
     margin: 0 !important;
@@ -155,7 +175,7 @@
     page-break-inside: avoid;
   }
 
-  .magazine-page-wrapper.is-last-magazine-page {
+  .magazine-page-wrapper:last-child {
     break-after: auto !important;
     page-break-after: auto !important;
   }

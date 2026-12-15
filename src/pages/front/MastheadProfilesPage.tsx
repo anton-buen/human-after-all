@@ -9,17 +9,20 @@ interface MastheadProfilesPageProps {
   onNavigate: (pageNumber: number) => void;
 }
 
+const AVATAR_EXTS = ['jpg', 'jpeg', 'png', 'webp'] as const;
+
 const ProfileAvatar: React.FC<{ member: EditorialMemberProfile }> = ({
   member,
 }) => {
-  const [failed, setFailed] = useState(false);
+  const [extIndex, setExtIndex] = useState(0);
+  const basePath = member.avatarPath.replace(/\.(jpg|jpeg|png|webp)$/i, '');
 
-  if (!failed) {
+  if (extIndex < AVATAR_EXTS.length) {
     return (
       <img
-        src={member.avatarPath}
+        src={`${basePath}.${AVATAR_EXTS[extIndex]}`}
         alt={member.fullName}
-        onError={() => setFailed(true)}
+        onError={() => setExtIndex((i) => i + 1)}
         className="h-11 w-11 shrink-0 rounded-full border border-terracotta/60 object-cover"
       />
     );
