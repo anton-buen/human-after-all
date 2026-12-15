@@ -32,7 +32,7 @@ export const CitationLink: React.FC<CitationLinkProps> = ({ id, label }) => {
   }
 
   return (
-    <span ref={wrapperRef} className="relative inline-block">
+    <span ref={wrapperRef} className="relative inline-block print:inline">
       {/* Screen Interactive Popover Trigger */}
       <button
         type="button"

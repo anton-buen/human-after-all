@@ -26,7 +26,7 @@ const LookbookImage: React.FC<LookbookImageProps> = ({
 
   if (attempt === 'fallback') {
     return (
-      <div className="flex h-[205px] w-full flex-col items-center justify-center rounded border border-mahogany/15 bg-[#F6EFE6] p-3 text-center">
+      <div className="flex h-[195px] w-full flex-col items-center justify-center rounded border border-mahogany/15 bg-[#F6EFE6] p-3 text-center">
         <svg
           viewBox="0 0 120 120"
           className="h-24 w-24 text-mahogany"
@@ -45,12 +45,12 @@ const LookbookImage: React.FC<LookbookImageProps> = ({
   }
 
   return (
-    <div className="h-[205px] w-full overflow-hidden rounded border border-mahogany/15 bg-[#F6EFE6]">
+    <div className="h-[195px] w-full overflow-hidden rounded border border-mahogany/15 bg-[#F6EFE6]">
       <img
         src={`${basePath}.${attempt}`}
         alt={alt}
         onError={handleError}
-        className="h-full w-full object-cover object-top"
+        className="h-[195px] w-full object-cover object-top"
       />
     </div>
   );

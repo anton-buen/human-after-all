@@ -161,13 +161,24 @@ const AudienceSwitcherWidget: React.FC = () => {
         {AUDIENCE_PROFILES.map((item) => (
           <div
             key={item.id}
-            className="rounded border border-mahogany/20 bg-white p-2.5"
+            className="rounded border border-mahogany/20 bg-white p-3"
           >
-            <p className="font-sans text-[8.5px] font-bold uppercase text-terracotta">
-              {item.audience} ({item.leadAppeal})
+            <p className="font-sans text-[9px] font-bold uppercase text-mahogany">
+              {item.audience}
             </p>
-            <p className="mt-1 font-body text-[9.4px] leading-snug text-charcoal">
+            <p className="mt-1 inline-block rounded-sm bg-terracotta/15 px-1.5 py-0.5 font-sans text-[8.2px] font-bold uppercase text-terracotta">
+              {item.leadAppeal}
+            </p>
+            <p className="mt-1.5 font-body text-[9.2px] leading-[1.4] text-charcoal">
+              <strong className="font-sans text-mahogany">Priority:</strong>{' '}
+              {item.priorityFocus}
+            </p>
+            <p className="mt-1.5 font-body text-[9.4px] leading-[1.42] text-charcoal">
               {item.adaptedMessage}
+            </p>
+            <p className="mt-1.5 border-t border-mahogany/10 pt-1.5 font-body text-[9px] italic leading-[1.38] text-mahogany">
+              <strong className="font-sans not-italic">Pre-Meeting Check:</strong>{' '}
+              {item.guidingQuestion}
             </p>
           </div>
         ))}
@@ -182,7 +193,7 @@ export const AltheaPage1: React.FC = () => (
     sectionTitle="Unit 01 • The Big Five in Technical Teams"
     footerLeft="By Althea Kate P. Fian • Content & Copy Editor"
   >
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-3 print:pb-7">
       <ArticleHeader
         unitBadge="Unit 01 • Trait Profiles & Persuasion"
         title="The Big Five, Persuasion, and the Human Side of Communicating Competence"
@@ -432,6 +443,32 @@ export const AltheaPage2: React.FC = () => (
       </div>
 
       <AudienceSwitcherWidget />
+
+      <div className="hidden rounded-md border border-mahogany/20 bg-white/85 p-3 print:block">
+        <h3 className="font-display text-[12px] font-bold text-mahogany">
+          One Evidence Base, Three Audience Bridges
+        </h3>
+        <p className="mt-0.5 font-body text-[9.6px] leading-[1.42] text-charcoal">
+          Adapt emphasis and vocabulary to the listener without changing the
+          underlying evidence or promising more than the system can deliver.
+        </p>
+        <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.3px] leading-[1.42] text-charcoal">
+          <p>
+            <strong className="font-sans text-mahogany">Technical teammate:</strong>{' '}
+            Show test results, architecture trade-offs, and remaining limits.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Project manager:</strong>{' '}
+            Connect the decision to schedule risk, sprint scope, and a feasible
+            mitigation milestone.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Client or end-user:</strong>{' '}
+            Lead with workflow impact and cost clarity; define unfamiliar terms
+            and avoid overpromising.
+          </p>
+        </div>
+      </div>
     </div>
   </MagazinePage>
 );
@@ -442,7 +479,7 @@ export const AltheaPage3: React.FC = () => (
     sectionTitle="Unit 01 • Communication Growth Roadmap"
     footerLeft="By Althea Kate P. Fian • Content & Copy Editor"
   >
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-3 print:pb-7">
       <div>
         <h2 className="font-display text-[17px] font-bold text-mahogany">
           From Self-Awareness to Adaptability: A 5-Step Growth Roadmap
@@ -726,6 +763,11 @@ export const AltheaPage4: React.FC = () => (
             </p>
           </div>
         </div>
+
+        <HorizonStrip
+          shortTerm="Choose one upcoming discussion and prepare a clear, evidence-based message that also answers the listener's most important concern."
+          longTerm="Build a communication practice that combines technical clarity, trustworthy evidence, and respect for the people affected by each design."
+        />
       </div>
     </div>
   </MagazinePage>

@@ -46,7 +46,7 @@ export const MastheadProfilesPage: React.FC<MastheadProfilesPageProps> = ({
       sectionTitle="Front Matter • Editorial Masthead & Peer Profiles"
       footerLeft="UST College of Science • Department of Computer Sciences (3CSC)"
     >
-      <div className="flex h-full flex-col gap-3">
+      <div className="flex h-full flex-col gap-3 print:pb-7">
         {/* Top Masthead Banner */}
         <div className="flex items-end justify-between border-b border-mahogany/20 pb-2">
           <div>
@@ -107,11 +107,11 @@ export const MastheadProfilesPage: React.FC<MastheadProfilesPageProps> = ({
         </div>
 
         {/* 6 Remaining Board Members Stretching Cleanly via flex-1 */}
-        <div className="grid flex-1 grid-cols-2 grid-rows-3 gap-3">
+        <div className="grid flex-1 grid-cols-2 grid-rows-3 gap-2.5">
           {boardMembers.map((member) => (
             <div
               key={member.id}
-              className="flex flex-col gap-2 rounded-md border border-mahogany/20 bg-white/80 p-3"
+              className="flex flex-col gap-1.5 rounded-md border border-mahogany/20 bg-white/80 p-2.5"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
@@ -138,19 +138,19 @@ export const MastheadProfilesPage: React.FC<MastheadProfilesPageProps> = ({
                   </a>
                 </div>
 
-                <p className="mt-2 font-sans text-[9.4px] leading-[1.4] text-mahogany/85">
+                <p className="mt-1 font-sans text-[9.4px] leading-[1.4] text-mahogany/85">
                   <strong>Role:</strong> {member.operationalMandate}
                 </p>
-                <p className="mt-1.5 font-body text-[9.8px] italic leading-[1.42] text-charcoal/85">
+                <p className="mt-1 font-body text-[9.8px] italic leading-[1.42] text-charcoal/85">
                   {member.bioPlaceholder}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between border-t border-mahogany/10 pt-1.5 font-sans text-[8.8px]">
-                <span className="truncate pr-2 font-medium text-mahogany/75">
+              <div className="flex min-w-0 items-start justify-between gap-2 border-t border-mahogany/10 pt-1 font-sans text-[8.8px]">
+                <span className="min-w-0 flex-1 break-words font-medium leading-snug text-mahogany/75">
                   Feature: <em>{member.featureTitle}</em>
                 </span>
-                <span className="shrink-0 font-semibold text-terracotta">
+                <span className="max-w-[35%] shrink-0 text-right font-semibold leading-tight text-terracotta">
                   {member.signatureStrength}
                 </span>
               </div>

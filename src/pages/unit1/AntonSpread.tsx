@@ -299,7 +299,7 @@ export const AntonPage2: React.FC = () => (
     sectionTitle="Unit 01 • Nature, Nurture & Reciprocal Determinism"
     footerLeft="By Antonio III B. Buenafe • Editor-in-Chief"
   >
-    <div className="flex h-full flex-col gap-3.5">
+    <div className="flex h-full flex-col gap-3.5 print:pb-7">
       {/* Section 1: Hardware vs. Software */}
       <div>
         <h2 className="font-display text-[16px] font-bold text-mahogany">
@@ -616,7 +616,14 @@ export const AntonPage2: React.FC = () => (
               Proxy Feedback Loop
             </text>
 
-            <circle cx="330" cy="106" r="18" fill="#D27D67" />
+            <rect
+              x="288"
+              y="93"
+              width="84"
+              height="26"
+              rx="13"
+              fill="#D27D67"
+            />
             <text
               x="330"
               y="109"
@@ -660,7 +667,7 @@ export const AntonPage3: React.FC = () => (
     sectionTitle="Unit 01 • Cognitive Offloading & Personal Disclosure"
     footerLeft="By Antonio III B. Buenafe • Editor-in-Chief"
   >
-    <div className="flex h-full flex-col gap-3.5">
+    <div className="flex h-full flex-col gap-3.5 print:pb-7">
       <div className="grid grid-cols-2 gap-4 font-body text-[10.8px] leading-[1.56] text-charcoal">
         <p>
           When technology users delegate complex problem-solving or code
@@ -825,7 +832,7 @@ export const AntonPage4: React.FC = () => (
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-mahogany/15 font-body text-[10.1px] leading-[1.45] text-charcoal">
+            <tbody className="divide-y divide-mahogany/15 font-body text-[10.2px] leading-[1.52] text-charcoal [&_td]:py-3.5">
               <tr>
                 <td className="px-3 py-2.5 font-sans font-bold text-mahogany">
                   <span className="mr-1.5 inline-block rounded bg-terracotta/15 px-1.5 py-0.5 text-[8.5px] text-terracotta">

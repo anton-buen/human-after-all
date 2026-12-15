@@ -172,7 +172,7 @@ export const MarcPage1: React.FC = () => (
     sectionTitle="Unit 02 • Self-Concept Architecture"
     footerLeft="By Marc Stephen S. Pangan • Proposal & Logistics Manager"
   >
-    <div className="flex h-full flex-col gap-3.5">
+    <div className="flex h-full flex-col gap-3.5 print:gap-2.5">
       <ArticleHeader
         unitBadge="Unit 02 • Self-Image & Cybernetics"
         title="Debugging the Self: The Psychological Architecture of the Programmer"
@@ -905,6 +905,23 @@ export const MarcPage4: React.FC = () => (
           </div>
         </div>
 
+        <div className="rounded border border-mahogany/15 bg-white/75 px-3 py-2">
+          <div className="grid grid-cols-3 gap-3 font-body text-[9.7px] leading-[1.42] text-charcoal">
+            <p>
+              <strong className="font-sans text-mahogany">Pause:</strong> Notice
+              the fixed verdict before acting on it.
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Reframe:</strong> State
+              what remains to be learned, without denying the difficulty.
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Return:</strong> Choose
+              one small attempt and review what it teaches.
+            </p>
+          </div>
+        </div>
+
         <div className="rounded-md border border-terracotta/40 bg-[#F6EFE6] px-3 py-2.5">
           <h3 className="font-display text-[11.5px] font-bold text-mahogany">
             A practical re-entry after avoidance
@@ -925,23 +942,6 @@ export const MarcPage4: React.FC = () => (
               Afterward, record what you learned and what support would make the
               next attempt more manageable. Carry one observation into the next
               work session instead of replaying the whole mistake.
-            </p>
-          </div>
-        </div>
-
-        <div className="rounded border border-mahogany/15 bg-white/75 px-3 py-2">
-          <div className="grid grid-cols-3 gap-3 font-body text-[9.7px] leading-[1.42] text-charcoal">
-            <p>
-              <strong className="font-sans text-mahogany">Pause:</strong> Notice
-              the fixed verdict before acting on it.
-            </p>
-            <p>
-              <strong className="font-sans text-mahogany">Reframe:</strong> State
-              what remains to be learned, without denying the difficulty.
-            </p>
-            <p>
-              <strong className="font-sans text-mahogany">Return:</strong> Choose
-              one small attempt and review what it teaches.
             </p>
           </div>
         </div>

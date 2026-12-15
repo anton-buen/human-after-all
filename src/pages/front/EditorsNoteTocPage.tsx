@@ -23,7 +23,7 @@ export const EditorsNoteTocPage: React.FC<EditorsNoteTocPageProps> = ({
       sectionTitle="Front Matter • Editor's Note & Contents"
       footerLeft="Human After All • Issue 01 Overview"
     >
-      <div className="grid h-full grid-cols-12 gap-5">
+      <div className="grid h-full grid-cols-12 gap-5 print:pb-7">
         {/* Left Column: Editor's Note, Issue Metrics & UN SDGs */}
         <div className="col-span-5 flex h-full flex-col gap-2.5 border-r border-mahogany/15 pr-4">
           <div>

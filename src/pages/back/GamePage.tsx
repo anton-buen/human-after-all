@@ -73,7 +73,7 @@ export const GamePage: React.FC = () => {
               href={GAME_VERCEL_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 font-sans text-[9.5px] font-bold text-terracotta underline decoration-dotted underline-offset-2 hover:text-mahogany"
+              className="inline-flex shrink-0 items-center gap-1 font-sans text-[9.5px] font-bold text-terracotta underline decoration-dotted underline-offset-2 hover:text-mahogany print:hidden"
             >
               <span>Open Fullscreen Game</span>
               <ExternalLink className="h-3 w-3" />

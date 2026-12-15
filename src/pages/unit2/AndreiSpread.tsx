@@ -743,36 +743,51 @@ export const AndreiPage4: React.FC = () => (
               and stay warmly engaged in the next team thread.
             </p>
           </div>
-
-          <div className="rounded-md border border-terracotta/35 bg-[#F6EFE6] px-3 py-1.5">
-            <h3 className="font-display text-[11.5px] font-bold text-mahogany">
-              From signal to a steadier response
-            </h3>
-            <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.46] text-charcoal">
-              <p>
-                <strong className="font-sans text-mahogany">Notice:</strong> What
-                happened, in observable terms, and what meaning did I attach to
-                it?
-              </p>
-              <p>
-                <strong className="font-sans text-mahogany">Widen:</strong> What
-                other explanations fit the facts, including ordinary limits on
-                attention or time?
-              </p>
-              <p>
-                <strong className="font-sans text-mahogany">Choose:</strong> What
-                respectful action keeps me connected while leaving room for an
-                honest answer?
-              </p>
-            </div>
-          </div>
-
-          <p className="rounded border-l-[3px] border-terracotta bg-white/80 px-3 py-1.5 font-body text-[10px] italic leading-[1.46] text-mahogany">
-            A delayed response is information about timing; a pattern of care and
-            communication is stronger evidence about belonging. Give both the
-            relationship and yourself enough context to be understood.
-          </p>
         </div>
+
+        <div className="mt-2.5 rounded-md border border-terracotta/35 bg-[#F6EFE6] px-3 py-2.5">
+          <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+            From signal to a steadier response
+          </h3>
+          <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.46] text-charcoal">
+            <p>
+              <strong className="font-sans text-mahogany">Notice:</strong> What
+              happened, in observable terms, and what meaning did I attach to
+              it?
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Widen:</strong> What
+              other explanations fit the facts, including ordinary limits on
+              attention or time?
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Choose:</strong> What
+              respectful action keeps me connected while leaving room for an
+              honest answer?
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-2 rounded border-l-[3px] border-terracotta bg-white/80 px-3 py-1.5 font-body text-[10px] italic leading-[1.46] text-mahogany">
+          A delayed response is information about timing; a pattern of care and
+          communication is stronger evidence about belonging. Give both the
+          relationship and yourself enough context to be understood.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-3 gap-3 rounded-md border border-mahogany/20 bg-white/80 px-3 py-2 font-body text-[9.6px] leading-[1.44] text-charcoal">
+        <p>
+          <strong className="font-sans text-mahogany">Signal:</strong> Name the
+          observable event before deciding what it means.
+        </p>
+        <p>
+          <strong className="font-sans text-mahogany">Context:</strong> Leave
+          room for workload, timing, and communication differences.
+        </p>
+        <p>
+          <strong className="font-sans text-mahogany">Response:</strong> Choose
+          one direct, respectful action that protects connection.
+        </p>
       </div>
     </div>
   </MagazinePage>

@@ -139,6 +139,7 @@ interface PracticeCheckItemProps {
   onToggle: (id: string) => void;
   badge: string;
   title: string;
+  stackBadge?: boolean;
   children: React.ReactNode;
 }
 
@@ -148,6 +149,7 @@ const PracticeCheckItem: React.FC<PracticeCheckItemProps> = ({
   onToggle,
   badge,
   title,
+  stackBadge = false,
   children,
 }) => (
   <div className="rounded border border-mahogany/15 bg-white/90 p-3">
@@ -163,15 +165,34 @@ const PracticeCheckItem: React.FC<PracticeCheckItemProps> = ({
           <Square className="h-3.5 w-3.5" />
         )}
       </span>
-      <span className="mt-0.5 hidden shrink-0 font-sans text-[10px] font-bold text-terracotta print:inline">
-        [ ]
-      </span>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 11 11"
+        className="mt-0.5 hidden h-[11px] w-[11px] shrink-0 print:inline-block"
+      >
+        <rect
+          x="0.75"
+          y="0.75"
+          width="9.5"
+          height="9.5"
+          rx="1.5"
+          fill="white"
+          stroke="#D27D67"
+          strokeWidth="1.5"
+        />
+      </svg>
       <div className="flex-1">
-        <div className="flex items-center gap-1.5">
+        <div
+          className={
+            stackBadge
+              ? 'flex flex-col items-start gap-0.5'
+              : 'flex items-center gap-1.5'
+          }
+        >
           <span className="font-sans text-[8.3px] font-bold uppercase tracking-wider text-terracotta">
             {badge}
           </span>
-          <span className="text-mahogany/30">•</span>
+          {!stackBadge && <span className="text-mahogany/30">•</span>}
           <span
             className={`font-display text-[11.5px] font-bold ${
               checked ? 'line-through text-mahogany/60 print:no-underline print:text-mahogany' : 'text-mahogany'
@@ -572,6 +593,7 @@ export const DwaynePage3: React.FC = () => {
               onToggle={toggle}
               badge="5-Min Daily"
               title="Values Reminder"
+              stackBadge
             >
               Select 3 core personal values (creativity, kindness, curiosity,
               connection, integrity) and spend 5 minutes daily writing why one
@@ -583,6 +605,7 @@ export const DwaynePage3: React.FC = () => {
               onToggle={toggle}
               badge="Reflection"
               title="Affirmation in Action"
+              stackBadge
             >
               When receiving criticism, pause before defending or withdrawing;
               anchor in your core value first, then engage and observe how your
@@ -594,6 +617,7 @@ export const DwaynePage3: React.FC = () => {
               onToggle={toggle}
               badge="Daily Check"
               title="Common Humanity"
+              stackBadge
             >
               Whenever feeling isolated in difficulty, write one sentence
               acknowledging that peers share similar struggles—dissolving shame

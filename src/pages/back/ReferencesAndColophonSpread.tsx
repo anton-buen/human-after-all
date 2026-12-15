@@ -1,6 +1,6 @@
 import React from 'react';
 import { MagazinePage } from '../../components/layout/MagazinePage';
-import { CitationEntry } from '../../types/magazine';
+import type { CitationEntry } from '../../types/magazine';
 import { SORTED_APA_LIST } from '../../data/citations';
 
 const withoutLeadingArticle = (text: string) => text.replace(/^The\s+/i, '');
@@ -29,11 +29,81 @@ const secondReferencePage = sortReferences(
   })
 );
 
+const formatApa = (entry: CitationEntry): React.ReactNode => {
+  const dateParts = entry.fullApa.match(
+    /^([\s\S]+?\((?:\d{4}[a-z]?|n\.d\.)(?:,\s[^)]*)?\)\.\s)([\s\S]+)$/
+  );
+  if (!dateParts) return entry.fullApa;
+
+  const [, authorAndDate, rest] = dateParts;
+  const journal = rest.match(
+    /^([\s\S]+?)\.\s+([^,]+),\s+(\d+(?:\.\d+)?)(\(\d+\))?(,\s[\s\S]+)$/
+  );
+  if (journal) {
+    return (
+      <>
+        {authorAndDate}
+        {journal[1]}. <em>{journal[2]}</em>, <em>{journal[3]}</em>
+        {journal[4]}
+        {journal[5]}
+      </>
+    );
+  }
+
+  const editedChapter = rest.match(
+    /^([\s\S]+?)\.\s+(In\s+[\s\S]+?\(Ed(?:s)?\.\),\s+)([\s\S]+)$/
+  );
+  if (editedChapter) {
+    const book = editedChapter[3].match(
+      /^([\s\S]+?)\s+\(Vol\.\s+(\d+)([\s\S]+)$/
+    );
+    return (
+      <>
+        {authorAndDate}
+        {editedChapter[1]}. {editedChapter[2]}
+        <em>{book ? book[1] : editedChapter[3]}</em>
+        {book && (
+          <>
+            {' (Vol. '}
+            <em>{book[2]}</em>
+            {book[3]}
+          </>
+        )}
+      </>
+    );
+  }
+
+  const courseTextChapter = rest.match(
+    /^([\s\S]+?\.\s+In\s+[^:]+:\s+)([\s\S]+?)(\.\s+Bay Path University\.)$/
+  );
+  if (courseTextChapter) {
+    return (
+      <>
+        {authorAndDate}
+        {courseTextChapter[1]}
+        <em>{courseTextChapter[2]}</em>
+        {courseTextChapter[3]}
+      </>
+    );
+  }
+
+  const titleEnd = rest.indexOf('. ');
+  if (titleEnd < 0) return <>{authorAndDate}<em>{rest}</em></>;
+
+  return (
+    <>
+      {authorAndDate}
+      <em>{rest.slice(0, titleEnd)}</em>
+      {rest.slice(titleEnd)}
+    </>
+  );
+};
+
 const ReferenceList: React.FC<{ entries: CitationEntry[] }> = ({ entries }) => (
   <ol className="space-y-2.5 font-body text-[10px] leading-[1.48] text-charcoal">
     {entries.map((entry) => (
-      <li key={entry.id} className="break-words pl-4 -indent-4">
-        {entry.fullApa}
+      <li key={entry.id} className="hanging-indent break-words">
+        {formatApa(entry)}
         {entry.url && (
           <>
             {' '}
@@ -83,7 +153,7 @@ export const ReferencesPage2: React.FC = () => (
     sectionTitle="Back Matter • Credits & Ethics"
     footerLeft="APA 7th Edition References • M–W"
   >
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-2">
       <header className="border-b border-mahogany/20 pb-2.5">
         <p className="font-sans text-[8.5px] font-bold uppercase tracking-[0.18em] text-terracotta">
           Back Matter • 02
@@ -95,57 +165,64 @@ export const ReferencesPage2: React.FC = () => (
 
       <ReferenceList entries={secondReferencePage} />
 
+      <section className="rounded-md border border-mahogany/20 bg-white/85 p-2.5">
+        <h2 className="font-display text-[11px] font-bold text-mahogany">
+          Visual Assets, Infographics &amp; Interactive Media Attribution
+        </h2>
+        <ol className="mt-1.5 space-y-1.5 font-body text-[8.8px] leading-[1.38] text-charcoal">
+          <li className="hanging-indent break-words">
+            Ilano, D. A. E., &amp; Cupalao, A. J. E. (2026).{' '}
+            <em>Self &amp; System: Interactive psychological connections game</em>{' '}
+            [Web application]. Vercel.{' '}
+            <a
+              href="https://connections-perdev.vercel.app/connections.html"
+              target="_blank"
+              rel="noreferrer"
+              className="text-mahogany underline decoration-terracotta/50 underline-offset-2"
+            >
+              https://connections-perdev.vercel.app/connections.html
+            </a>
+          </li>
+          <li className="hanging-indent break-words">
+            Human After All Editorial Art Team. (2026).{' '}
+            <em>
+              Botanical-circuit cover artwork and Unit 03 professional attire
+              lookbook illustrations
+            </em>{' '}
+            [AI-assisted editorial illustrations curated by J. J. C. Roxas &amp;
+            A. B. Buenafe; original vector SVG diagrams engineered by E. J.
+            Santiago &amp; 3CSC Editorial Board]. University of Santo Tomas
+            College of Science.
+          </li>
+        </ol>
+      </section>
+
       <section className="rounded-md border border-mahogany/20 bg-white/85 p-3">
         <h2 className="font-display text-[12px] font-bold text-mahogany">
           Acknowledgments
         </h2>
-        <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
-          This issue is a collaborative work by the seven student contributors
-          credited in the masthead. We recognize the research, reflection,
-          writing, visual design, and production that each role brought to the
-          shared project.
+        <p className="mt-1 font-body text-[9.6px] leading-[1.42] text-charcoal">
+          We thank Inst. Lowel Urian, MAEd, F-ELECK Personality Development
+          &amp; SOUP Facilitator; the UST College of Science Department of
+          Computer Sciences (Section 3CSC); and the seven-member Editorial Board
+          for their guidance, collaboration, and contributions.
         </p>
       </section>
 
       <section className="rounded-md border border-terracotta/35 bg-[#F6EFE6] p-3">
         <h2 className="font-display text-[12px] font-bold text-mahogany">
-          Ethical AI Colophon
+          Technical Colophon &amp; UST College of Science AI Ethics Statement
         </h2>
-        <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
-          AI tools, where used for ideation or drafting, are aids rather than
-          authors or evidence. Contributors remain responsible for checking
-          claims against cited sources, protecting personal information, and
-          reviewing generated material for accuracy, bias, and clarity. Any
-          material assistance should be disclosed in accordance with course
-          guidance; generated text is not a substitute for firsthand reflection
-          or source verification.
+        <p className="mt-1 font-body text-[9.6px] leading-[1.42] text-charcoal">
+          All seven feature essays, personal reflections, and growth roadmaps
+          are authentically human-authored and verified against peer-reviewed
+          sources. The initial Canva/Genially proposal evolved into a custom
+          React, TypeScript, and Tailwind CSS web-flipbook and print-to-PDF
+          engine. Generative AI was used transparently only as an assistive aid
+          for layout engineering and original editorial illustrations; it did
+          not author the feature writing or replace source verification and
+          editorial accountability.
         </p>
-        <div className="mt-2 grid grid-cols-3 gap-2">
-          <div className="rounded border border-mahogany/10 bg-white/75 p-2">
-            <h3 className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
-              Verify
-            </h3>
-            <p className="mt-0.5 font-body text-[9px] leading-[1.4] text-charcoal">
-              Check claims against the cited research and correct errors.
-            </p>
-          </div>
-          <div className="rounded border border-mahogany/10 bg-white/75 p-2">
-            <h3 className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
-              Protect
-            </h3>
-            <p className="mt-0.5 font-body text-[9px] leading-[1.4] text-charcoal">
-              Keep private or identifying information out of prompts.
-            </p>
-          </div>
-          <div className="rounded border border-mahogany/10 bg-white/75 p-2">
-            <h3 className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
-              Own
-            </h3>
-            <p className="mt-0.5 font-body text-[9px] leading-[1.4] text-charcoal">
-              Review and stand behind every published contribution.
-            </p>
-          </div>
-        </div>
       </section>
     </div>
   </MagazinePage>

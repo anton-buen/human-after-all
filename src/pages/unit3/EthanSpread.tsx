@@ -94,9 +94,22 @@ const PreCallFramingWidget: React.FC = () => {
                   <Square className="h-3.5 w-3.5" />
                 )}
               </span>
-              <span className="mt-0.5 hidden shrink-0 font-sans text-[9.5px] font-bold text-terracotta print:inline">
-                [ ]
-              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 11 11"
+                className="mt-0.5 hidden h-[11px] w-[11px] shrink-0 print:inline-block"
+              >
+                <rect
+                  x="0.75"
+                  y="0.75"
+                  width="9.5"
+                  height="9.5"
+                  rx="1.5"
+                  fill="white"
+                  stroke="#D27D67"
+                  strokeWidth="1.5"
+                />
+              </svg>
               <div>
                 <span
                   className={`block font-sans text-[9.5px] font-bold ${
