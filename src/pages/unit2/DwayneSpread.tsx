@@ -42,7 +42,7 @@ const YetReframerWidget: React.FC = () => {
     YET_REFRAMES.find((item) => item.id === selectedId) ?? YET_REFRAMES[0];
 
   return (
-    <div className="rounded-md border border-mahogany/25 bg-[#F6EFE6] p-3">
+    <div className="rounded-md border border-mahogany/25 bg-[#F6EFE6] p-3.5">
       <div className="flex items-center justify-between border-b border-mahogany/15 pb-1.5">
         <div className="flex items-center gap-1.5">
           <Sparkles className="h-3.5 w-3.5 text-terracotta" />
@@ -99,7 +99,7 @@ const YetReframerWidget: React.FC = () => {
             <span className="font-sans text-[8px] font-bold uppercase tracking-wider text-mahogany/70">
               Fixed-Mindset Verdict (Before)
             </span>
-            <p className="mt-0.5 font-body text-[9.8px] italic leading-snug text-charcoal">
+            <p className="mt-0.5 font-body text-[10px] italic leading-[1.46] text-charcoal">
               {current.fixed}
             </p>
           </div>
@@ -107,7 +107,7 @@ const YetReframerWidget: React.FC = () => {
             <span className="font-sans text-[8px] font-bold uppercase tracking-wider text-terracotta">
               &ldquo;Yet&rdquo; Trajectory Upgrade (After)
             </span>
-            <p className="mt-0.5 font-body text-[9.8px] font-medium leading-snug text-mahogany">
+            <p className="mt-0.5 font-body text-[10px] font-medium leading-[1.46] text-mahogany">
               {current.growth}
             </p>
           </div>
@@ -150,7 +150,7 @@ const PracticeCheckItem: React.FC<PracticeCheckItemProps> = ({
   title,
   children,
 }) => (
-  <div className="rounded border border-mahogany/15 bg-white/90 p-2.5">
+  <div className="rounded border border-mahogany/15 bg-white/90 p-3">
     <button
       type="button"
       onClick={() => onToggle(id)}
@@ -168,19 +168,19 @@ const PracticeCheckItem: React.FC<PracticeCheckItemProps> = ({
       </span>
       <div className="flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="font-sans text-[8px] font-bold uppercase tracking-wider text-terracotta">
+          <span className="font-sans text-[8.3px] font-bold uppercase tracking-wider text-terracotta">
             {badge}
           </span>
           <span className="text-mahogany/30">•</span>
           <span
-            className={`font-display text-[11px] font-bold ${
+            className={`font-display text-[11.5px] font-bold ${
               checked ? 'line-through text-mahogany/60 print:no-underline print:text-mahogany' : 'text-mahogany'
             }`}
           >
             {title}
           </span>
         </div>
-        <div className="mt-1 font-body text-[9.5px] leading-[1.42] text-charcoal">
+        <div className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
           {children}
         </div>
       </div>
@@ -203,7 +203,7 @@ export const DwaynePage1: React.FC = () => (
         role="Interactive Content & Ethics Coordinator"
       />
 
-      <div className="grid grid-cols-2 gap-4 font-body text-[10.1px] leading-[1.47] text-charcoal">
+      <div className="grid grid-cols-2 gap-4 font-body text-[10.8px] leading-[1.55] text-charcoal">
         <div className="space-y-2">
           <p>
             <span className="float-left mr-2 mt-0.5 font-display text-[31px] font-bold leading-[0.85] text-terracotta">
@@ -294,7 +294,7 @@ export const DwaynePage1: React.FC = () => (
       </div>
 
       {/* Coordinated 3-Framework Convergence Bar */}
-      <div className="grid grid-cols-3 gap-2.5 rounded-md border border-mahogany/25 bg-[#F6EFE6] p-2.5 font-sans">
+      <div className="grid grid-cols-3 gap-2.5 rounded-md border border-mahogany/25 bg-[#F6EFE6] p-2 font-sans">
         <div className="rounded border border-mahogany/15 bg-white p-2">
           <span className="text-[8.2px] font-bold uppercase tracking-wider text-terracotta">
             01 • Cognitive Trajectory
@@ -302,7 +302,7 @@ export const DwaynePage1: React.FC = () => (
           <p className="mt-0.5 font-display text-[11px] font-bold text-mahogany">
             Growth Mindset (Dweck, 2006)
           </p>
-          <p className="mt-0.5 font-body text-[9.2px] leading-snug text-charcoal">
+          <p className="mt-0.5 font-body text-[10px] leading-[1.45] text-charcoal">
             Replaces static aptitude verdicts with effort, strategy, and the
             linguistic power of &ldquo;yet.&rdquo;
           </p>
@@ -314,7 +314,7 @@ export const DwaynePage1: React.FC = () => (
           <p className="mt-0.5 font-display text-[11px] font-bold text-mahogany">
             Self-Compassion (Neff, 2003b)
           </p>
-          <p className="mt-0.5 font-body text-[9.2px] leading-snug text-charcoal">
+          <p className="mt-0.5 font-body text-[10px] leading-[1.45] text-charcoal">
             Eliminates self-directed hostility via warmth, shared humanity, and
             balanced mindfulness.
           </p>
@@ -326,9 +326,27 @@ export const DwaynePage1: React.FC = () => (
           <p className="mt-0.5 font-display text-[11px] font-bold text-mahogany">
             Self-Affirmation (Steele, 1988)
           </p>
-          <p className="mt-0.5 font-body text-[9.2px] leading-snug text-charcoal">
+          <p className="mt-0.5 font-body text-[10px] leading-[1.45] text-charcoal">
             Grounds identity in enduring values so harsh critique fuels
             calibration instead of defensiveness.
+          </p>
+        </div>
+      </div>
+
+      <div className="rounded-md border border-terracotta/35 bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          When a difficult moment arrives
+        </h3>
+        <div className="mt-1 grid grid-cols-2 gap-4 font-body text-[10px] leading-[1.46] text-charcoal">
+          <p>
+            Add <strong>&ldquo;yet&rdquo;</strong> to keep the learning goal
+            open, then name one concrete next step. Offer yourself the same
+            patience you would give a teammate working through a hard bug.
+          </p>
+          <p>
+            If criticism threatens your confidence, recall a value that remains
+            true beyond this result. From that steadier ground, the feedback can
+            be examined for what is useful without turning it into a verdict.
           </p>
         </div>
       </div>
@@ -342,10 +360,10 @@ export const DwaynePage2: React.FC = () => (
     sectionTitle="Unit 02 • Personal Feature & Analysis"
     footerLeft="By Dwayne Anthony E. Ilano • Interactive Content & Ethics Coordinator"
   >
-    <div className="flex h-full flex-col gap-2.5">
+    <div className="flex h-full flex-col gap-3">
       <ReflectionBox title="Quit, Don't Quit 'Yet'... Noodles, Don't Noodles 'Yet': A Personal Reflection on Growth">
-        <div className="grid grid-cols-2 gap-3.5 text-[9.9px] leading-[1.46]">
-          <div className="space-y-1.5">
+        <div className="grid grid-cols-2 gap-3.5 text-[10.7px] leading-[1.54]">
+          <div className="space-y-2.5">
             <p>
               There was a time when I believed my limitations were permanent.{' '}
               <em>I am not a natural leader,</em> I would tell myself.{' '}
@@ -376,7 +394,7 @@ export const DwaynePage2: React.FC = () => (
             </p>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2.5">
             <p>
               Common humanity has been especially freeing. Whenever my internal
               critic whispers that everyone else is managing effortlessly while
@@ -411,6 +429,30 @@ export const DwaynePage2: React.FC = () => (
       />
 
       <YetReframerWidget />
+
+      <div className="rounded-md border border-terracotta/40 bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          Turn the reframe into a small experiment
+        </h3>
+        <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p>
+            <strong className="font-sans text-mahogany">Choose one moment:</strong>{' '}
+            Pick a real task where the fixed verdict tends to appear, rather
+            than trying to change every habit at once.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Define practice:</strong>{' '}
+            Decide what observable action would count as progress, even if the
+            result is imperfect or uncomfortable.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Review kindly:</strong>{' '}
+            Ask what the attempt taught you and what support, strategy, or
+            repetition could help next time.
+          </p>
+        </div>
+      </div>
+
     </div>
   </MagazinePage>
 );
@@ -429,7 +471,7 @@ export const DwaynePage3: React.FC = () => {
       sectionTitle="Unit 02 • Your Mindset Upgrade (Weeks 1–3)"
       footerLeft="By Dwayne Anthony E. Ilano • Interactive Content & Ethics Coordinator"
     >
-      <div className="flex h-full flex-col gap-2.5">
+      <div className="flex h-full flex-col gap-3.5">
         <div className="flex items-end justify-between border-b border-mahogany/20 pb-1.5">
           <div>
             <span className="font-sans text-[8.5px] font-bold uppercase tracking-[0.18em] text-terracotta">
@@ -444,18 +486,18 @@ export const DwaynePage3: React.FC = () => {
           </span>
         </div>
 
-        <p className="font-body text-[9.9px] leading-[1.44] text-charcoal">
+        <p className="font-body text-[10.6px] leading-[1.52] text-charcoal">
           This progressive roadmap translates self-concept psychology into
           immediate daily habits—each step small enough to practice today yet
           structured to compound into lasting change.
         </p>
 
         {/* Week 1 */}
-        <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] p-2.5">
+        <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] p-3">
           <h3 className="font-display text-[12px] font-bold text-mahogany">
             Week 1: Cultivating Awareness (Dweck, 2006)
           </h3>
-          <div className="mt-1.5 grid grid-cols-2 gap-2">
+          <div className="mt-1.5 grid grid-cols-2 gap-2.5">
             <PracticeCheckItem
               id="w1p"
               checked={!!checkedMap.w1p}
@@ -484,11 +526,11 @@ export const DwaynePage3: React.FC = () => {
         </div>
 
         {/* Week 2 */}
-        <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] p-2.5">
+        <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] p-3">
           <h3 className="font-display text-[12px] font-bold text-mahogany">
             Week 2: Building Self-Compassion (Neff, 2003b)
           </h3>
-          <div className="mt-1.5 grid grid-cols-2 gap-2">
+          <div className="mt-1.5 grid grid-cols-2 gap-2.5">
             <PracticeCheckItem
               id="w2p"
               checked={!!checkedMap.w2p}
@@ -519,11 +561,11 @@ export const DwaynePage3: React.FC = () => {
         </div>
 
         {/* Week 3 */}
-        <div className="rounded-md border border-terracotta/55 bg-[#F6EFE6] p-2.5">
+        <div className="rounded-md border border-terracotta/55 bg-[#F6EFE6] p-3">
           <h3 className="font-display text-[12px] font-bold text-mahogany">
             Week 3: Practicing Self-Affirmation (Steele, 1988)
           </h3>
-          <div className="mt-1.5 grid grid-cols-3 gap-2">
+          <div className="mt-1.5 grid grid-cols-3 gap-2.5">
             <PracticeCheckItem
               id="w3p1"
               checked={!!checkedMap.w3p1}
@@ -559,6 +601,40 @@ export const DwaynePage3: React.FC = () => {
             </PracticeCheckItem>
           </div>
         </div>
+
+        <div className="rounded-md border border-terracotta/40 bg-white/80 px-3 py-2.5">
+          <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+            End-of-week review: notice, keep, adjust
+          </h3>
+          <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+            <p>
+              <strong className="font-sans text-mahogany">Notice:</strong>{' '}
+              Which fixed script appeared most often, and what situation
+              tended to bring it forward?
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Keep:</strong> Which
+              practice felt supportive enough to repeat during a busy class or
+              project week?
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Adjust:</strong>{' '}
+              What smaller cue or reminder would make the next attempt easier
+              to begin?
+            </p>
+          </div>
+        </div>
+
+        <div className="rounded border-l-[3px] border-terracotta bg-white/80 px-3 py-2">
+          <p className="font-sans text-[8.5px] font-bold uppercase tracking-[0.14em] text-terracotta">
+            A five-minute routine
+          </p>
+          <p className="mt-0.5 font-body text-[9.8px] leading-[1.42] text-charcoal">
+            Name the challenge, write one fixed thought and its &ldquo;yet&rdquo;
+            revision, choose one value to carry into the task, then record what
+            you learned without grading yourself as a person.
+          </p>
+        </div>
       </div>
     </MagazinePage>
   );
@@ -575,9 +651,9 @@ export const DwaynePage4: React.FC<SpreadNavProps> = ({ onNavigate }) => {
       sectionTitle="Unit 02 • Integration, Principles & Puzzle Bridge"
       footerLeft="By Dwayne Anthony E. Ilano • Interactive Content & Ethics Coordinator"
     >
-      <div className="flex h-full flex-col gap-3">
+      <div className="flex h-full flex-col gap-3.5">
         {/* Week 4 */}
-        <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] p-3">
+        <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] p-3.5">
           <span className="font-sans text-[8.5px] font-bold uppercase tracking-[0.16em] text-terracotta">
             4-Week Actionable Workbook (Part 2 of 2)
           </span>
@@ -615,56 +691,106 @@ export const DwaynePage4: React.FC<SpreadNavProps> = ({ onNavigate }) => {
         </div>
 
         {/* 5 Ongoing Resources */}
-        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
+        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3.5">
           <h3 className="font-display text-[13.5px] font-bold text-mahogany">
             Five Ongoing Principles for Sustainable Self-Image
           </h3>
-          <div className="mt-2 grid grid-cols-5 gap-2 font-sans">
-            <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2">
-              <span className="text-[8px] font-bold uppercase text-terracotta">
+          <div className="mt-2 grid grid-cols-5 gap-2.5 font-sans">
+            <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2.5">
+              <span className="text-[8.3px] font-bold uppercase text-terracotta">
                 01 • Remember &ldquo;Yet&rdquo;
               </span>
-              <p className="mt-1 font-body text-[9.1px] leading-snug text-charcoal">
+              <p className="mt-1 font-body text-[9.8px] leading-[1.46] text-charcoal">
                 Append one word to every self-limiting statement to keep growth
                 open.
               </p>
             </div>
-            <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2">
-              <span className="text-[8px] font-bold uppercase text-terracotta">
+            <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2.5">
+              <span className="text-[8.3px] font-bold uppercase text-terracotta">
                 02 • Compassion First
               </span>
-              <p className="mt-1 font-body text-[9.1px] leading-snug text-charcoal">
+              <p className="mt-1 font-body text-[9.8px] leading-[1.46] text-charcoal">
                 Ensure you are never punishing yourself for your current
                 starting point.
               </p>
             </div>
-            <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2">
-              <span className="text-[8px] font-bold uppercase text-terracotta">
+            <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2.5">
+              <span className="text-[8.3px] font-bold uppercase text-terracotta">
                 03 • Values Anchor
               </span>
-              <p className="mt-1 font-body text-[9.1px] leading-snug text-charcoal">
+              <p className="mt-1 font-body text-[9.8px] leading-[1.46] text-charcoal">
                 Recall core values under threat to stay receptive to hard
                 feedback.
               </p>
             </div>
-            <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2">
-              <span className="text-[8px] font-bold uppercase text-terracotta">
+            <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2.5">
+              <span className="text-[8.3px] font-bold uppercase text-terracotta">
                 04 • Community
               </span>
-              <p className="mt-1 font-body text-[9.1px] leading-snug text-charcoal">
+              <p className="mt-1 font-body text-[9.8px] leading-[1.46] text-charcoal">
                 Share your growth goals with trusted peers; connection beats
                 isolation.
               </p>
             </div>
-            <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2">
-              <span className="text-[8px] font-bold uppercase text-terracotta">
+            <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2.5">
+              <span className="text-[8.3px] font-bold uppercase text-terracotta">
                 05 • Never Quit Self
               </span>
-              <p className="mt-1 font-body text-[9.1px] leading-snug text-charcoal">
+              <p className="mt-1 font-body text-[9.8px] leading-[1.46] text-charcoal">
                 Interrupt self-limiting scripts without abandoning your capacity
                 to grow.
               </p>
             </div>
+          </div>
+        </div>
+
+        <div className="rounded-md border border-terracotta/40 bg-white/80 px-3 py-2.5">
+          <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+            Review, keep, and adapt the four-week system
+          </h3>
+          <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.46] text-charcoal">
+            <p>
+              <strong className="font-sans text-mahogany">Review:</strong>{' '}
+              Which phrase or situation most reliably brought a fixed
+              self-judgment into focus? Describe the cue, not just the outcome.
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Keep:</strong> Which
+              of the four practices helped you stay engaged with challenge
+              without lowering a meaningful standard?
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Adapt:</strong>{' '}
+              Choose a realistic frequency for the next month and identify one
+              person who can support the habit when motivation dips.
+            </p>
+          </div>
+        </div>
+
+        <div className="rounded border-l-[3px] border-terracotta bg-[#F6EFE6] px-3 py-2">
+          <p className="font-sans text-[8.5px] font-bold uppercase tracking-[0.14em] text-terracotta">
+            A sustainable next step
+          </p>
+          <p className="mt-0.5 font-body text-[10px] leading-[1.45] text-charcoal">
+            Keep the practices small enough to repeat and flexible enough to
+            survive a demanding semester. If a routine slips, restart with the
+            next available moment rather than turning a missed day into a new
+            identity verdict.
+          </p>
+        </div>
+
+        <div className="rounded border border-mahogany/15 bg-white/75 px-3 py-2">
+          <div className="grid grid-cols-2 gap-4 font-body text-[9.8px] leading-[1.42] text-charcoal">
+            <p>
+              <strong className="font-sans text-mahogany">When routine slips:</strong>{' '}
+              Restart with one phrase or one minute of reflection; a missed
+              practice is a cue to adjust, not evidence that growth has stopped.
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">When progress feels slow:</strong>{' '}
+              Look for process evidence—asking for help, staying present with
+              feedback, or returning to a hard task after a pause.
+            </p>
           </div>
         </div>
 
@@ -687,7 +813,7 @@ export const DwaynePage4: React.FC<SpreadNavProps> = ({ onNavigate }) => {
                 Put Your Mindset Update Into Play: &ldquo;Self &amp;
                 System&rdquo; Connections Puzzle
               </h3>
-              <p className="mt-1 font-body text-[9.9px] leading-[1.46] text-cream/90">
+              <p className="mt-1 font-body text-[10.4px] leading-[1.5] text-cream/90">
                 Test how growth mindset, self-compassion, and self-affirmation
                 connect across the Big Five personality traits, Emotional
                 Intelligence, AI Ethics, and the Johari Window in our custom

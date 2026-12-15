@@ -65,7 +65,7 @@ const ProphecyBreakerWidget: React.FC = () => {
     PROPHECY_PHASES.find((p) => p.step === activeStep) ?? PROPHECY_PHASES[0];
 
   return (
-    <div className="rounded-md border border-mahogany/25 bg-[#F6EFE6] p-3">
+    <div className="rounded-md border border-mahogany/25 bg-[#F6EFE6] p-3.5">
       <div className="flex items-center justify-between border-b border-mahogany/15 pb-1.5">
         <div className="flex items-center gap-1.5">
           <RefreshCw className="h-3.5 w-3.5 text-terracotta" />
@@ -106,19 +106,19 @@ const ProphecyBreakerWidget: React.FC = () => {
         </div>
 
         <div className="mt-2 grid grid-cols-2 gap-2.5">
-          <div className="rounded border border-mahogany/15 bg-white p-2.5">
+          <div className="rounded border border-mahogany/15 bg-white p-3">
             <span className="font-sans text-[8.2px] font-bold uppercase tracking-wider text-mahogany">
               Cyclical Trap Mechanism
             </span>
-            <p className="mt-1 font-body text-[9.8px] leading-[1.44] text-charcoal">
+            <p className="mt-1 font-body text-[10.2px] leading-[1.5] text-charcoal">
               {current.trapMechanism}
             </p>
           </div>
-          <div className="rounded border border-terracotta/50 bg-white p-2.5">
+          <div className="rounded border border-terracotta/50 bg-white p-3">
             <span className="font-sans text-[8.2px] font-bold uppercase tracking-wider text-terracotta">
               Prophecy Interruption Protocol
             </span>
-            <p className="mt-1 font-body text-[9.8px] leading-[1.44] text-charcoal">
+            <p className="mt-1 font-body text-[10.2px] leading-[1.5] text-charcoal">
               {current.breakerAction}
             </p>
           </div>
@@ -151,7 +151,7 @@ export const AndreiPage1: React.FC = () => (
     sectionTitle="Unit 02 • Algorithmic Self-Image"
     footerLeft="By Andrei Jonathan E. Cupalao • Production & Media Coordinator"
   >
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-3.5">
       <ArticleHeader
         unitBadge="Unit 02 • Digital Sociometer"
         title="The Digital Hall of Mirrors: Chasing Shadows in the Feed"
@@ -160,7 +160,7 @@ export const AndreiPage1: React.FC = () => (
         role="Production & Media Coordinator"
       />
 
-      <div className="grid grid-cols-2 gap-4 font-body text-[10.5px] leading-[1.54] text-charcoal">
+      <div className="grid grid-cols-2 gap-4 font-body text-[10.8px] leading-[1.56] text-charcoal">
         <div className="space-y-2.5">
           <p>
             <span className="float-left mr-2 mt-0.5 font-display text-[33px] font-bold leading-[0.85] text-terracotta">
@@ -222,42 +222,42 @@ export const AndreiPage1: React.FC = () => (
         </div>
 
         <div className="mt-2.5 grid grid-cols-3 gap-2.5">
-          <div className="rounded border border-mahogany/15 bg-white p-2.5">
+          <div className="rounded border border-mahogany/15 bg-white p-3">
             <span className="font-sans text-[8.2px] font-bold uppercase tracking-wider text-mahogany">
               Pillar 01 • Perceived Self-Image
             </span>
             <p className="mt-0.5 font-display text-[11.5px] font-bold text-mahogany">
               Unfiltered Behind-the-Scenes
             </p>
-            <p className="mt-1 font-body text-[9.5px] leading-[1.42] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               Experiences normal human fatigue, quiet weekends, and messy
               work-in-progress drafts—yet judges them harshly against polished
               feeds.
             </p>
           </div>
 
-          <div className="rounded border border-terracotta/55 bg-white p-2.5">
+          <div className="rounded border border-terracotta/55 bg-white p-3">
             <span className="font-sans text-[8.2px] font-bold uppercase tracking-wider text-terracotta">
               Pillar 02 • Contingent Self-Worth
             </span>
             <p className="mt-0.5 font-display text-[11.5px] font-bold text-mahogany">
               Outsourced to Metrics
             </p>
-            <p className="mt-1 font-body text-[9.5px] leading-[1.42] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               Emotional stability rises and crashes on view counts, read
               receipts, and reaction tallies rather than intrinsic values or
               lived character.
             </p>
           </div>
 
-          <div className="rounded border border-mahogany/15 bg-white p-2.5">
+          <div className="rounded border border-mahogany/15 bg-white p-3">
             <span className="font-sans text-[8.2px] font-bold uppercase tracking-wider text-mahogany">
               Pillar 03 • Synthetic Ideal Self
             </span>
             <p className="mt-0.5 font-display text-[11.5px] font-bold text-mahogany">
               Composite Highlight Reel
             </p>
-            <p className="mt-1 font-body text-[9.5px] leading-[1.42] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               Aggregates hundreds of peers&apos; peak moments into one
               unattainable persona—guaranteeing chronic incongruence.
             </p>
@@ -269,6 +269,25 @@ export const AndreiPage1: React.FC = () => (
         quote="Rather than grounding self-worth in genuine lived experiences, we inadvertently delegate our emotional stability to the volatile court of public perception, treating every digital interaction as an audit of our right to belong."
         attribution="Andrei Jonathan E. Cupalao • Feature Analysis"
       />
+
+      <div className="rounded border-l-[3px] border-terracotta bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          Put the comparison back in context
+        </h3>
+        <div className="mt-1 grid grid-cols-2 gap-4 font-body text-[10px] leading-[1.48] text-charcoal">
+          <p>
+            A feed shows selected outcomes, not the effort, uncertainty, or
+            ordinary downtime surrounding them. Before turning a highlight into
+            a personal standard, identify what the post leaves outside the
+            frame.
+          </p>
+          <p>
+            Then choose a measure you can influence: a question asked, a draft
+            completed, or a genuine conversation started. Those actions provide
+            more useful feedback than a public metric alone.
+          </p>
+        </div>
+      </div>
     </div>
   </MagazinePage>
 );
@@ -279,14 +298,14 @@ export const AndreiPage2: React.FC = () => (
     sectionTitle="Unit 02 • The Sociometer & Self-Fulfilling Prophecies"
     footerLeft="By Andrei Jonathan E. Cupalao • Production & Media Coordinator"
   >
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-3.5">
       <div>
         <h2 className="font-display text-[16px] font-bold text-mahogany">
           The Feedback Loop: Decentering the Sociometer and Disrupting
           Prophecies
         </h2>
 
-        <div className="mt-1.5 grid grid-cols-2 gap-4 font-body text-[10.3px] leading-[1.48] text-charcoal">
+        <div className="mt-1.5 grid grid-cols-2 gap-4 font-body text-[10.8px] leading-[1.55] text-charcoal">
           <p>
             To understand why digital validation exerts such a grip on
             self-image, we must examine evolutionary psychology.{' '}
@@ -323,7 +342,7 @@ export const AndreiPage2: React.FC = () => (
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-mahogany/15 font-body text-[9.6px] leading-[1.42] text-charcoal">
+          <tbody className="divide-y divide-mahogany/15 font-body text-[10px] leading-[1.48] text-charcoal">
             <tr>
               <td className="border-r border-mahogany/15 px-3 py-2">
                 <strong className="block font-sans text-[9.5px] text-mahogany">
@@ -356,6 +375,33 @@ export const AndreiPage2: React.FC = () => (
                 silence or latency as existential rejection.
               </td>
             </tr>
+            <tr>
+              <td className="border-r border-mahogany/15 px-3 py-2.5">
+                <strong className="block font-sans text-[9.8px] text-mahogany">
+                  Social Feedback = Contextual Evidence
+                </strong>
+                In-person cues can be clarified through conversation and
+                repeated interaction rather than a single moment.
+              </td>
+              <td className="px-3 py-2.5">
+                A delayed reply has many possible causes—workload, timing, or
+                notification habits—and cannot by itself establish rejection.
+              </td>
+            </tr>
+            <tr className="bg-cream/35">
+              <td className="border-r border-mahogany/15 px-3 py-2.5">
+                <strong className="block font-sans text-[9.8px] text-mahogany">
+                  Calibrated Response = Repair
+                </strong>
+                When a relationship needs attention, a direct, respectful
+                question can test the interpretation and reopen connection.
+              </td>
+              <td className="px-3 py-2.5">
+                Pause before withdrawing; check the facts, then send a clear
+                follow-up or invite a conversation without demanding instant
+                reassurance.
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -369,6 +415,30 @@ export const AndreiPage2: React.FC = () => (
         recalibrating our gauge from external scorekeeping to autonomous internal
         worth.
       </p>
+
+      <div className="rounded-md border border-terracotta/35 bg-[#F6EFE6] px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          Two questions before the next scroll
+        </h3>
+        <div className="mt-1 grid grid-cols-2 gap-4 font-body text-[10px] leading-[1.46] text-charcoal">
+          <p>
+            <strong>What do I know?</strong> Separate observable facts—such as
+            the message and its timing—from the story that silence must mean
+            disapproval.
+          </p>
+          <p>
+            <strong>What can I do?</strong> Choose one proportionate action:
+            wait, check in directly, or return attention to the task already in
+            front of me.
+          </p>
+        </div>
+      </div>
+
+      <p className="rounded border-l-[3px] border-terracotta bg-white/80 px-3 py-2 font-body text-[9.8px] leading-[1.42] text-mahogany">
+        Keep the interpretation provisional until you can check it against
+        broader context; one quiet interval is not a complete account of a
+        relationship.
+      </p>
     </div>
   </MagazinePage>
 );
@@ -379,12 +449,12 @@ export const AndreiPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
     sectionTitle="Unit 02 • 3-Tier Sociometer Recalibration Roadmap"
     footerLeft="By Andrei Jonathan E. Cupalao • Production & Media Coordinator"
   >
-    <div className="flex h-full flex-col gap-2.5">
+    <div className="flex h-full flex-col gap-3.5">
       <div>
         <h2 className="font-display text-[16.5px] font-bold text-mahogany">
           Recalibrating the Gauge: Cultivating Autonomous Self-Worth
         </h2>
-        <p className="mt-0.5 font-body text-[10.2px] leading-[1.45] text-charcoal">
+        <p className="mt-0.5 font-body text-[10.7px] leading-[1.52] text-charcoal">
           Liberating self-image from volatile external approval requires
           transitioning from sociometric-dependent esteem{' '}
           <CitationLink id="leary-1995" label="(Leary et al., 1995)" /> to
@@ -393,7 +463,7 @@ export const AndreiPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
       </div>
 
       {/* Phase 1 */}
-      <div className="rounded-md border border-mahogany/20 bg-white/85 p-2.5">
+      <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
         <div className="flex items-center justify-between border-b border-mahogany/10 pb-1">
           <span className="font-sans text-[8.8px] font-bold uppercase tracking-[0.14em] text-terracotta">
             Phase 01 • Cognitive Auditing &amp; Prophecy Interruption
@@ -402,33 +472,36 @@ export const AndreiPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
             Objective: Halt withdrawal before it conditions peers
           </span>
         </div>
-        <div className="mt-1.5 grid grid-cols-3 gap-2 font-body text-[9.5px] leading-[1.4] text-charcoal">
-          <div className="rounded bg-[#F6EFE6] p-2">
+        <div className="mt-1.5 grid grid-cols-3 gap-2.5 font-body text-[10px] leading-[1.48] text-charcoal">
+          <div className="rounded bg-[#F6EFE6] p-2.5">
             <strong className="block font-sans text-[8.8px] uppercase text-mahogany">
               Metric Fasting
             </strong>
             Designate feed-free daily windows (first and last hour of the day)
-            to mute artificial sociometric alarms.
+            to mute artificial sociometric alarms. Use the pause to notice
+            whether checking has become automatic.
           </div>
-          <div className="rounded bg-[#F6EFE6] p-2">
+          <div className="rounded bg-[#F6EFE6] p-2.5">
             <strong className="block font-sans text-[8.8px] uppercase text-mahogany">
               Reality-Check Protocol
             </strong>
             Document objective facts on paper vs. insecure narratives:{' '}
-            <em>&ldquo;Is this concrete rejection or a false definition?&rdquo;</em>
+            <em>&ldquo;Is this concrete rejection or a false definition?&rdquo;</em>{' '}
+            If the evidence is incomplete, leave the conclusion open.
           </div>
-          <div className="rounded bg-[#F6EFE6] p-2">
+          <div className="rounded bg-[#F6EFE6] p-2.5">
             <strong className="block font-sans text-[8.8px] uppercase text-mahogany">
               Opposite-Action Testing
             </strong>
             Counter isolation impulses by offering a genuine compliment, engaged
-            question, or idea in group spaces.
+            question, or idea in group spaces. Treat the response as an
+            experiment, not a test of personal worth.
           </div>
         </div>
       </div>
 
       {/* Phase 2 */}
-      <div className="rounded-md border border-mahogany/20 bg-white/85 p-2.5">
+      <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
         <div className="flex items-center justify-between border-b border-mahogany/10 pb-1">
           <span className="font-sans text-[8.8px] font-bold uppercase tracking-[0.14em] text-terracotta">
             Phase 02 • Self-Compassion Pivot Over Contingent Esteem
@@ -439,7 +512,7 @@ export const AndreiPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
             Model
           </span>
         </div>
-        <p className="mt-1 font-body text-[9.6px] leading-[1.4] text-charcoal">
+        <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
           Rather than chasing fragile performance-based esteem, stabilize your
           internal gauge using the tripartite model explored in Dwayne&apos;s{' '}
           <CrossLink page={20} onNavigate={onNavigate}>
@@ -447,33 +520,36 @@ export const AndreiPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
           </CrossLink>
           :
         </p>
-        <div className="mt-1.5 grid grid-cols-3 gap-2 font-body text-[9.5px] leading-[1.4] text-charcoal">
-          <div className="rounded bg-[#F6EFE6] p-2">
+        <div className="mt-1.5 grid grid-cols-3 gap-2.5 font-body text-[10px] leading-[1.48] text-charcoal">
+          <div className="rounded bg-[#F6EFE6] p-2.5">
             <strong className="block font-sans text-[8.8px] uppercase text-mahogany">
               Self-Kindness
             </strong>
             Rephrase harsh internal critique during social setbacks with the
-            warmth reserved for a close friend.
+            warmth reserved for a close friend. Kindness makes room for repair
+            without excusing harm.
           </div>
-          <div className="rounded bg-[#F6EFE6] p-2">
+          <div className="rounded bg-[#F6EFE6] p-2.5">
             <strong className="block font-sans text-[8.8px] uppercase text-mahogany">
               Common Humanity
             </strong>
             Recognize awkwardness and inadequacy as universal human conditions,
-            never isolated personal defects.
+            never isolated personal defects. Shared struggle can invite support
+            rather than comparison.
           </div>
-          <div className="rounded bg-[#F6EFE6] p-2">
+          <div className="rounded bg-[#F6EFE6] p-2.5">
             <strong className="block font-sans text-[8.8px] uppercase text-mahogany">
               Mindfulness
             </strong>
             Hold jealousy or fear of rejection in balanced awareness without
-            amplifying them into verdicts on total worth.
+            amplifying them into verdicts on total worth. Name the feeling, then
+            choose a response deliberately.
           </div>
         </div>
       </div>
 
       {/* Phase 3 */}
-      <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] p-2.5">
+      <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] p-3">
         <div className="flex items-center justify-between border-b border-mahogany/15 pb-1">
           <span className="font-sans text-[8.8px] font-bold uppercase tracking-[0.14em] text-terracotta">
             Phase 03 • Values-Anchored Core &amp; Semantic Growth
@@ -482,8 +558,8 @@ export const AndreiPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
             Objective: Self-integrity independent of social metrics
           </span>
         </div>
-        <div className="mt-1.5 grid grid-cols-2 gap-2.5 font-body text-[9.6px] leading-[1.42] text-charcoal">
-          <div className="rounded bg-white/90 p-2">
+        <div className="mt-1.5 grid grid-cols-2 gap-2.5 font-body text-[10px] leading-[1.48] text-charcoal">
+          <div className="rounded bg-white/90 p-2.5">
             <strong className="font-sans text-[8.8px] uppercase text-mahogany">
               Steele&apos;s <CitationLink id="steele-1988" label="(1988)" />{' '}
               Self-Affirmation:
@@ -493,9 +569,10 @@ export const AndreiPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
               <em>Values Reminder</em> (p. 22)
             </CrossLink>{' '}
             on a core trait (integrity, curiosity, empathy) outside peer
-            scoring.
+            scoring. Return to this value when a reaction count starts to feel
+            like a measure of belonging.
           </div>
-          <div className="rounded bg-white/90 p-2">
+          <div className="rounded bg-white/90 p-2.5">
             <strong className="font-sans text-[8.8px] uppercase text-mahogany">
               Dweck&apos;s <CitationLink id="dweck-2006" label="(2006)" />{' '}
               &ldquo;Yet&rdquo; Shift:
@@ -508,9 +585,32 @@ export const AndreiPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
             :{' '}
             <em>
               &ldquo;I have not found my conversational rhythm in this setting
-              yet.&rdquo;
+              yet.&rdquo; Let the word signal practice still in progress.
             </em>
           </div>
+        </div>
+      </div>
+
+      <div className="rounded-md border border-terracotta/35 bg-white/80 px-3 py-2.5">
+        <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+          A one-day calibration routine
+        </h3>
+        <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+          <p>
+            <strong className="font-sans text-mahogany">Morning:</strong> Set a
+            short metric-free window and decide what meaningful work or
+            connection deserves attention first.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">In the moment:</strong>{' '}
+            When a post or message stirs comparison, write the observable cue
+            beside the interpretation it triggered.
+          </p>
+          <p>
+            <strong className="font-sans text-mahogany">Evening:</strong>{' '}
+            Recall one value-led action and one moment when you stayed open to
+            uncertainty instead of withdrawing.
+          </p>
         </div>
       </div>
 
@@ -518,6 +618,12 @@ export const AndreiPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
         shortTerm="Enforce a 60-minute morning/night metric fast this week, and execute one Opposite-Action message whenever group-chat silence triggers withdrawal."
         longTerm="Cultivate autonomous self-worth anchored in personal values and authentic offline presence rather than algorithmic validation loops."
       />
+
+      <p className="rounded border-l-[3px] border-terracotta bg-white/80 px-3 py-2 font-body text-[9.8px] leading-[1.42] text-mahogany">
+        At day&apos;s end, note one moment when you checked the evidence, met
+        yourself with compassion, or acted from a chosen value instead of a
+        metric.
+      </p>
     </div>
   </MagazinePage>
 );
@@ -530,8 +636,8 @@ export const AndreiPage4: React.FC = () => (
   >
     <div className="flex h-full flex-col gap-3">
       <ReflectionBox title="The Echo Chamber in My Head: A Personal Reflection on the Digital Sociometer">
-        <div className="grid grid-cols-2 gap-4 text-[10.2px] leading-[1.5]">
-          <div className="space-y-2">
+        <div className="grid grid-cols-2 gap-4 text-[10.8px] leading-[1.56]">
+          <div className="space-y-2.5">
             <p>
               For a long time, my phone felt less like a communication tool and
               more like a live broadcast of my social ranking. Whenever I sent a
@@ -561,7 +667,7 @@ export const AndreiPage4: React.FC = () => (
             </p>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <p>
               Naturally, my peers read my guarded posture and flat tone as cold
               indifference or arrogant aloofness. Assuming I preferred to work
@@ -594,7 +700,7 @@ export const AndreiPage4: React.FC = () => (
       />
 
       {/* Sociometer Signal vs. Noise Diagnostic Card */}
-      <div className="rounded-md border border-mahogany/25 bg-white/85 p-3">
+      <div className="rounded-md border border-mahogany/25 bg-white/85 p-3.5">
         <div className="flex items-center justify-between border-b border-mahogany/15 pb-1.5">
           <div className="flex items-center gap-1.5">
             <Activity className="h-3.5 w-3.5 text-terracotta" />
@@ -612,7 +718,7 @@ export const AndreiPage4: React.FC = () => (
             <span className="text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
               01 • Ambiguous Digital Cue
             </span>
-            <p className="mt-1 font-body text-[9.6px] leading-snug text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.45] text-charcoal">
               Unanswered group-chat proposal, delayed read receipts, or quiet
               reaction metrics on a shared creative draft.
             </p>
@@ -622,7 +728,7 @@ export const AndreiPage4: React.FC = () => (
             <span className="text-[8.5px] font-bold uppercase tracking-wider text-mahogany">
               02 • False Prophecy Script
             </span>
-            <p className="mt-1 font-body text-[9.6px] leading-snug text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.45] text-charcoal">
               Sociometer equates latency with exile; defensive one-word replies
               accidentally broadcast cold disinterest to teammates.
             </p>
@@ -632,11 +738,40 @@ export const AndreiPage4: React.FC = () => (
             <span className="text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
               03 • Grounded Recalibration
             </span>
-            <p className="mt-1 font-body text-[9.6px] leading-snug text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.45] text-charcoal">
               Account for peers&apos; busy bandwidth, affirm intrinsic values,
               and stay warmly engaged in the next team thread.
             </p>
           </div>
+
+          <div className="rounded-md border border-terracotta/35 bg-[#F6EFE6] px-3 py-1.5">
+            <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+              From signal to a steadier response
+            </h3>
+            <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.46] text-charcoal">
+              <p>
+                <strong className="font-sans text-mahogany">Notice:</strong> What
+                happened, in observable terms, and what meaning did I attach to
+                it?
+              </p>
+              <p>
+                <strong className="font-sans text-mahogany">Widen:</strong> What
+                other explanations fit the facts, including ordinary limits on
+                attention or time?
+              </p>
+              <p>
+                <strong className="font-sans text-mahogany">Choose:</strong> What
+                respectful action keeps me connected while leaving room for an
+                honest answer?
+              </p>
+            </div>
+          </div>
+
+          <p className="rounded border-l-[3px] border-terracotta bg-white/80 px-3 py-1.5 font-body text-[10px] italic leading-[1.46] text-mahogany">
+            A delayed response is information about timing; a pattern of care and
+            communication is stronger evidence about belonging. Give both the
+            relationship and yourself enough context to be understood.
+          </p>
         </div>
       </div>
     </div>

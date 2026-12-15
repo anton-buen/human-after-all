@@ -172,7 +172,7 @@ export const MarcPage1: React.FC = () => (
     sectionTitle="Unit 02 • Self-Concept Architecture"
     footerLeft="By Marc Stephen S. Pangan • Proposal & Logistics Manager"
   >
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-3.5">
       <ArticleHeader
         unitBadge="Unit 02 • Self-Image & Cybernetics"
         title="Debugging the Self: The Psychological Architecture of the Programmer"
@@ -181,7 +181,7 @@ export const MarcPage1: React.FC = () => (
         role="Proposal & Logistics Manager"
       />
 
-      <div className="grid grid-cols-2 gap-4 font-body text-[10.5px] leading-[1.52] text-charcoal">
+      <div className="grid grid-cols-2 gap-4 font-body text-[10.8px] leading-[1.56] text-charcoal">
         <p>
           <span className="float-left mr-2 mt-0.5 font-display text-[33px] font-bold leading-[0.85] text-terracotta">
             W
@@ -221,14 +221,14 @@ export const MarcPage1: React.FC = () => (
         </div>
 
         <div className="grid grid-cols-3 gap-2.5">
-          <div className="rounded-md border border-mahogany/20 bg-white/85 p-2.5">
+          <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
             <span className="font-sans text-[8.2px] font-bold uppercase tracking-wider text-terracotta">
               01 • Local Configuration
             </span>
             <h3 className="mt-0.5 font-display text-[12px] font-bold text-mahogany">
               Self-Image
             </h3>
-            <p className="mt-1 font-body text-[9.6px] leading-[1.42] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               The internal mental picture and subjective perception held about
               oneself. Crucially,{' '}
               <CitationLink id="rogers-1959" label="Rogers (1959)" /> noted this
@@ -238,28 +238,28 @@ export const MarcPage1: React.FC = () => (
             </p>
           </div>
 
-          <div className="rounded-md border border-mahogany/20 bg-white/85 p-2.5">
+          <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
             <span className="font-sans text-[8.2px] font-bold uppercase tracking-wider text-terracotta">
               02 • System Health Metric
             </span>
             <h3 className="mt-0.5 font-display text-[12px] font-bold text-mahogany">
               Self-Esteem (Self-Worth)
             </h3>
-            <p className="mt-1 font-body text-[9.6px] leading-[1.42] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               Represents the emotional regard, personal value, and overall
               evaluation an individual places upon themselves and their
               capabilities across academic, social, and engineering challenges.
             </p>
           </div>
 
-          <div className="rounded-md border border-mahogany/20 bg-white/85 p-2.5">
+          <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
             <span className="font-sans text-[8.2px] font-bold uppercase tracking-wider text-terracotta">
               03 • Target Deployment
             </span>
             <h3 className="mt-0.5 font-display text-[12px] font-bold text-mahogany">
               Ideal Self
             </h3>
-            <p className="mt-1 font-body text-[9.6px] leading-[1.42] text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.48] text-charcoal">
               The aspirational architecture—the capable, composed technologist
               an individual ultimately strives to become. Stability depends on
               aligning current local configuration with this target state.
@@ -267,7 +267,7 @@ export const MarcPage1: React.FC = () => (
           </div>
         </div>
 
-        <p className="font-body text-[10.2px] leading-[1.48] text-charcoal">
+        <p className="font-body text-[10.6px] leading-[1.52] text-charcoal">
           <strong>Congruence vs. Incongruence:</strong> Psychological stability
           occurs when real self-image closely matches the ideal self. When a
           wide gap opens, the system enters <em>incongruence</em>, triggering
@@ -279,6 +279,18 @@ export const MarcPage1: React.FC = () => (
       </div>
 
       <RogersCongruenceWidget />
+
+      <div className="mt-2 hidden rounded border border-mahogany/20 bg-white/80 p-2.5 print:block">
+        <h3 className="font-display text-[11px] font-bold text-mahogany">
+          A practical self-concept update
+        </h3>
+        <p className="mt-1 font-body text-[9.8px] leading-[1.42] text-charcoal">
+          Compare your current self-image with evidence from completed tasks,
+          choose one specific skill to practice, and update the target from
+          repeated experience rather than treating one setback as a global
+          judgment.
+        </p>
+      </div>
     </div>
   </MagazinePage>
 );
@@ -295,7 +307,7 @@ export const MarcPage2: React.FC = () => (
           Psycho-Cybernetics: The Mind as an Automated Servo-Mechanism
         </h2>
 
-        <div className="mt-2 grid grid-cols-2 gap-4 font-body text-[10.6px] leading-[1.55] text-charcoal">
+        <div className="mt-2 grid grid-cols-2 gap-4 font-body text-[10.8px] leading-[1.56] text-charcoal">
           <div className="space-y-2.5">
             <p>
               Why does an inaccurate self-image so stubbornly resist change,
@@ -350,7 +362,7 @@ export const MarcPage2: React.FC = () => (
 
         <svg
           viewBox="0 0 660 192"
-          className="mt-1.5 h-[172px] w-full"
+          className="mt-1.5 h-[180px] w-full"
           role="img"
           aria-label="Closed-loop cybernetic diagram from Self-Image Setpoint to Subconscious Servo-Mechanism, Protective Execution, and Recursive Feedback"
         >
@@ -542,7 +554,7 @@ export const MarcPage2: React.FC = () => (
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-mahogany/15 font-body text-[9.6px] leading-[1.4] text-charcoal">
+          <tbody className="divide-y divide-mahogany/15 font-body text-[10px] leading-[1.46] text-charcoal">
             <tr>
               <td className="px-3 py-2 font-sans font-bold text-mahogany">
                 Internal Config Belief
@@ -585,6 +597,18 @@ export const MarcPage2: React.FC = () => (
           </tbody>
         </table>
       </div>
+
+      <div className="rounded border-l-[3px] border-terracotta bg-[#F6EFE6] px-3 py-2">
+        <p className="font-sans text-[8.5px] font-bold uppercase tracking-[0.14em] text-terracotta">
+          A useful feedback-loop check
+        </p>
+        <p className="mt-0.5 font-body text-[10px] leading-[1.45] text-charcoal">
+          Ask whether an outcome reflects a stable ability limit or a
+          changeable strategy, preparation, or support need. That distinction
+          keeps the servo-mechanism aimed at a testable next action rather than
+          an old self-image.
+        </p>
+      </div>
     </div>
   </MagazinePage>
 );
@@ -595,12 +619,12 @@ export const MarcPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
     sectionTitle="Unit 02 • Psychological Refactoring Roadmap"
     footerLeft="By Marc Stephen S. Pangan • Proposal & Logistics Manager"
   >
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-3.5">
       <div>
         <h2 className="font-display text-[17px] font-bold text-mahogany">
           Actionable Growth Roadmap: Bridging the Gap
         </h2>
-        <p className="mt-1 font-body text-[10.4px] leading-[1.48] text-charcoal">
+        <p className="mt-1 font-body text-[10.8px] leading-[1.54] text-charcoal">
           Preventing the neurosis of incongruence and transforming a
           self-limiting self-image into a functional asset requires intentional
           psychological refactoring. Developers can deploy three evidence-based
@@ -611,7 +635,7 @@ export const MarcPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
       {/* 3 Evidence-Based Protocols with Cross-Article Hyperlinks */}
       <div className="space-y-2.5">
         {/* Protocol 1 */}
-        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
+        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3.5">
           <div className="flex items-center justify-between">
             <span className="font-sans text-[8.8px] font-bold uppercase tracking-[0.15em] text-terracotta">
               Protocol 01 • Cognitive Recompilation
@@ -624,7 +648,7 @@ export const MarcPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
             Refactoring Mindsets: The &ldquo;Yet&rdquo; Protocol{' '}
             <CitationLink id="dweck-2006" label="(Dweck, 2006)" />
           </h3>
-          <p className="mt-1 font-body text-[10px] leading-[1.46] text-charcoal">
+          <p className="mt-1 font-body text-[10.6px] leading-[1.52] text-charcoal">
             Shift away from a <em>Fixed Mindset</em>—which views traits as
             static limits—toward a <em>Growth Mindset</em>, the conviction that
             abilities develop through sustained effort, learning from bugs, and
@@ -647,7 +671,7 @@ export const MarcPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
         </div>
 
         {/* Protocol 2 */}
-        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3">
+        <div className="rounded-md border border-mahogany/20 bg-white/85 p-3.5">
           <div className="flex items-center justify-between">
             <span className="font-sans text-[8.8px] font-bold uppercase tracking-[0.15em] text-terracotta">
               Protocol 02 • Pre-Review Integrity Buffer
@@ -660,7 +684,7 @@ export const MarcPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
             Securing System Integrity: Self-Affirmation Theory{' '}
             <CitationLink id="steele-1988" label="(Steele, 1988)" />
           </h3>
-          <p className="mt-1 font-body text-[10px] leading-[1.46] text-charcoal">
+          <p className="mt-1 font-body text-[10.6px] leading-[1.52] text-charcoal">
             Even with a growth mindset, harsh critique on a major build can
             trigger ego defenses.{' '}
             <CitationLink id="steele-1988" label="Steele's (1988)" />{' '}
@@ -678,7 +702,7 @@ export const MarcPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
         </div>
 
         {/* Protocol 3 */}
-        <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] p-3">
+        <div className="rounded-md border border-mahogany/20 bg-[#F6EFE6] p-3.5">
           <div className="flex items-center justify-between">
             <span className="font-sans text-[8.8px] font-bold uppercase tracking-[0.15em] text-terracotta">
               Protocol 03 • Resilient Exception Handling
@@ -692,7 +716,7 @@ export const MarcPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
             <CitationLink id="leary-1995" label="(Leary et al., 1995;" />{' '}
             <CitationLink id="neff-2003a" label="Neff, 2003a)" />
           </h3>
-          <p className="mt-1 font-body text-[10px] leading-[1.46] text-charcoal">
+          <p className="mt-1 font-body text-[10.6px] leading-[1.52] text-charcoal">
             <CitationLink id="leary-1995" label="Leary et al.'s (1995)" />{' '}
             Sociometer Theory conceptualizes self-esteem as an evolutionary
             gauge tracking social inclusion versus exclusion—making contingent
@@ -708,6 +732,41 @@ export const MarcPage3: React.FC<SpreadNavProps> = ({ onNavigate }) => (
             feel universal rather than isolating, and practicing{' '}
             <strong>mindfulness</strong> without over-identifying with mistakes.
           </p>
+        </div>
+      </div>
+
+      <div className="rounded-md border border-terracotta/35 bg-white/80 p-3">
+        <h3 className="font-display text-[12px] font-bold text-mahogany">
+          Rehearse the protocol in a code review
+        </h3>
+        <div className="mt-2 grid grid-cols-3 gap-2.5">
+          <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2.5">
+            <p className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
+              Before
+            </p>
+            <p className="mt-1 font-body text-[9.8px] leading-[1.44] text-charcoal">
+              Name the specific skill under pressure and recall a value that
+              still matters beyond this one review.
+            </p>
+          </div>
+          <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2.5">
+            <p className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
+              During
+            </p>
+            <p className="mt-1 font-body text-[9.8px] leading-[1.44] text-charcoal">
+              Separate the comment about the work from a verdict about the
+              person; ask which change would make the next test clearer.
+            </p>
+          </div>
+          <div className="rounded border border-mahogany/15 bg-[#F6EFE6] p-2.5">
+            <p className="font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
+              After
+            </p>
+            <p className="mt-1 font-body text-[9.8px] leading-[1.44] text-charcoal">
+              Try one revision, note what the evidence says, and acknowledge
+              effort without requiring instant mastery.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -731,10 +790,10 @@ export const MarcPage4: React.FC = () => (
     sectionTitle="Unit 02 • Personal Reflection & Runtime Audit"
     footerLeft="By Marc Stephen S. Pangan • Proposal & Logistics Manager"
   >
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-3.5">
       <ReflectionBox title="Debugging the Servo-Mechanism of Imposter Syndrome">
-        <div className="grid grid-cols-2 gap-4 text-[10.1px] leading-[1.48]">
-          <div className="space-y-2">
+        <div className="grid grid-cols-2 gap-4 text-[10.8px] leading-[1.55]">
+          <div className="space-y-2.5">
             <p>
               Stepping into complex software projects and transitioning toward
               specialized technical domains presents a constant tension between
@@ -761,7 +820,7 @@ export const MarcPage4: React.FC = () => (
             </p>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <p>
               This is precisely where{' '}
               <CitationLink id="maltz-1960" label="Maxwell Maltz's (1960)" />{' '}
@@ -797,7 +856,7 @@ export const MarcPage4: React.FC = () => (
       />
 
       {/* Companion Systems Trace Box */}
-      <div className="rounded-md border border-mahogany/25 bg-white/85 p-3">
+      <div className="rounded-md border border-mahogany/25 bg-white/85 p-3.5">
         <div className="flex items-center justify-between border-b border-mahogany/15 pb-1.5">
           <div className="flex items-center gap-1.5">
             <Terminal className="h-3.5 w-3.5 text-terracotta" />
@@ -816,7 +875,7 @@ export const MarcPage4: React.FC = () => (
             <span className="text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
               01 • Threat Trigger
             </span>
-            <p className="mt-1 font-body text-[9.6px] leading-snug text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.45] text-charcoal">
               <strong>Signal:</strong> Unfamiliar integration spec or dense
               documentation wall widens Rogers&apos; incongruence gap and spikes
               imposter dread.
@@ -827,7 +886,7 @@ export const MarcPage4: React.FC = () => (
             <span className="text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
               02 • Decoy Escape Script
             </span>
-            <p className="mt-1 font-body text-[9.6px] leading-snug text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.45] text-charcoal">
               <strong>Symptom:</strong> Servo-mechanism pivots to low-stakes
               terminal &ldquo;vibe coding&rdquo;—simulating momentum while
               avoiding the real codebase.
@@ -838,10 +897,51 @@ export const MarcPage4: React.FC = () => (
             <span className="text-[8.5px] font-bold uppercase tracking-wider text-mahogany">
               03 • Manual Override
             </span>
-            <p className="mt-1 font-body text-[9.6px] leading-snug text-charcoal">
+            <p className="mt-1 font-body text-[10px] leading-[1.45] text-charcoal">
               <strong>Patch:</strong> Pause prompt generation, isolate one small
               integration module manually, and practice self-kindness while
               debugging.
+            </p>
+          </div>
+        </div>
+
+        <div className="rounded-md border border-terracotta/40 bg-[#F6EFE6] px-3 py-2.5">
+          <h3 className="font-display text-[11.5px] font-bold text-mahogany">
+            A practical re-entry after avoidance
+          </h3>
+          <div className="mt-1.5 grid grid-cols-3 gap-3 font-body text-[9.8px] leading-[1.45] text-charcoal">
+            <p>
+              <strong className="font-sans text-mahogany">Name the trigger.</strong>{' '}
+              Which part of the task feels exposing: unfamiliar terminology,
+              integration risk, or asking for help?
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Reduce the first step.</strong>{' '}
+              Open one relevant file, write one question, or run one focused test
+              before reaching for a shortcut.
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Review the evidence.</strong>{' '}
+              Afterward, record what you learned and what support would make the
+              next attempt more manageable. Carry one observation into the next
+              work session instead of replaying the whole mistake.
+            </p>
+          </div>
+        </div>
+
+        <div className="rounded border border-mahogany/15 bg-white/75 px-3 py-2">
+          <div className="grid grid-cols-3 gap-3 font-body text-[9.7px] leading-[1.42] text-charcoal">
+            <p>
+              <strong className="font-sans text-mahogany">Pause:</strong> Notice
+              the fixed verdict before acting on it.
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Reframe:</strong> State
+              what remains to be learned, without denying the difficulty.
+            </p>
+            <p>
+              <strong className="font-sans text-mahogany">Return:</strong> Choose
+              one small attempt and review what it teaches.
             </p>
           </div>
         </div>
