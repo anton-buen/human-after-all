@@ -1,7 +1,11 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { MagazinePage } from '../../components/layout/MagazinePage';
-import { FULL_ISSUE_TOC, UN_SDGS } from '../../data/frontMatterData';
+import {
+  FULL_ISSUE_TOC,
+  getMemberGithubUrl,
+  UN_SDGS,
+} from '../../data/frontMatterData';
 
 interface EditorsNoteTocPageProps {
   onNavigate: (pageNumber: number) => void;
@@ -17,6 +21,8 @@ const ISSUE_METRICS = [
 export const EditorsNoteTocPage: React.FC<EditorsNoteTocPageProps> = ({
   onNavigate,
 }) => {
+  const editorGithubUrl = getMemberGithubUrl('Antonio III B. Buenafe');
+
   return (
     <MagazinePage
       pageNumber={2}
@@ -62,7 +68,18 @@ export const EditorsNoteTocPage: React.FC<EditorsNoteTocPageProps> = ({
 
             <div className="mt-3 border-l-2 border-terracotta pl-2.5 font-sans">
               <p className="text-[10.5px] font-bold text-mahogany">
-                Antonio III B. Buenafe
+                {editorGithubUrl ? (
+                  <a
+                    href={editorGithubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition hover:text-terracotta hover:underline decoration-terracotta/70 underline-offset-2"
+                  >
+                    Antonio III B. Buenafe
+                  </a>
+                ) : (
+                  'Antonio III B. Buenafe'
+                )}
               </p>
               <p className="text-[9px] uppercase tracking-[0.14em] text-terracotta">
                 Editor-in-Chief • 3CSC

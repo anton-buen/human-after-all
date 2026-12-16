@@ -2,6 +2,10 @@ import React, { useState } from 'react';
 import { ExternalLink, Gamepad2, QrCode, RefreshCw } from 'lucide-react';
 import { MagazinePage } from '../../components/layout/MagazinePage';
 import { CitationLink } from '../../components/editorial/CitationLink';
+import {
+  GAME_GITHUB_URL,
+  getMemberGithubUrl,
+} from '../../data/frontMatterData';
 
 export const GAME_VERCEL_URL =
   'https://connections-perdev.vercel.app/connections.html';
@@ -45,6 +49,8 @@ const GameQrBadge: React.FC<{ sizeClass?: string }> = ({
 
 export const GamePage: React.FC = () => {
   const [iframeKey, setIframeKey] = useState<number>(0);
+  const dwayneGithubUrl = getMemberGithubUrl('Dwayne Anthony E. Ilano');
+  const andreiGithubUrl = getMemberGithubUrl('Andrei Jonathan E. Cupalao');
 
   return (
     <MagazinePage
@@ -61,23 +67,54 @@ export const GamePage: React.FC = () => {
               Interactive Synthesis Puzzle
             </span>
             <span className="font-sans text-[9px] font-semibold text-mahogany/75">
-              By <strong>Dwayne Anthony E. Ilano</strong> &amp;{' '}
-              <strong>Andrei Jonathan E. Cupalao</strong>
+              By{' '}
+              <strong>
+                <a
+                  href={dwayneGithubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="transition hover:text-terracotta hover:underline underline-offset-2"
+                >
+                  Dwayne Anthony E. Ilano
+                </a>
+              </strong>{' '}
+              &amp;{' '}
+              <strong>
+                <a
+                  href={andreiGithubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="transition hover:text-terracotta hover:underline underline-offset-2"
+                >
+                  Andrei Jonathan E. Cupalao
+                </a>
+              </strong>
             </span>
           </div>
           <div className="mt-1.5 flex items-baseline justify-between gap-4">
             <h1 className="font-display text-[22px] font-bold leading-tight text-mahogany">
               Self &amp; System: The Connections Challenge
             </h1>
-            <a
-              href={GAME_VERCEL_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 font-sans text-[9.5px] font-bold text-terracotta underline decoration-dotted underline-offset-2 hover:text-mahogany print:hidden"
-            >
-              <span>Open Fullscreen Game</span>
-              <ExternalLink className="h-3 w-3" />
-            </a>
+            <div className="inline-flex shrink-0 items-center gap-2 print:hidden">
+              <a
+                href={GAME_VERCEL_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex shrink-0 items-center gap-1 font-sans text-[9.5px] font-bold text-terracotta underline decoration-dotted underline-offset-2 hover:text-mahogany"
+              >
+                <span>Open Fullscreen Game</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <a
+                href={GAME_GITHUB_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex shrink-0 items-center gap-1 font-sans text-[9.5px] font-bold text-terracotta underline decoration-dotted underline-offset-2 hover:text-mahogany"
+              >
+                <span>GitHub Repo</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
           </div>
         </header>
 
@@ -190,12 +227,15 @@ export const GamePage: React.FC = () => {
               <h3 className="font-display text-[13px] font-bold text-mahogany">
                 Scan the QR Code or Click the Live Vercel Link
               </h3>
-              <a
-                href={GAME_VERCEL_URL}
-                className="block font-sans text-[10px] font-semibold text-mahogany underline"
-              >
-                {GAME_VERCEL_URL}
-              </a>
+              <div className="flex items-center gap-1.5 whitespace-nowrap font-sans text-[10px] font-semibold text-mahogany">
+                <a href={GAME_VERCEL_URL} className="underline">
+                  {GAME_VERCEL_URL}
+                </a>
+                <span>• Source:</span>
+                <a href={GAME_GITHUB_URL} className="underline">
+                  github.com/dwun03/connections-perdev
+                </a>
+              </div>
             </div>
             <GameQrBadge sizeClass="h-20 w-20" />
           </div>

@@ -24,34 +24,32 @@ const LookbookImage: React.FC<LookbookImageProps> = ({
     setAttempt((prev) => (prev === 'jpg' ? 'jpeg' : 'fallback'));
   };
 
-  if (attempt === 'fallback') {
-    return (
-      <div className="flex h-[195px] w-full flex-col items-center justify-center rounded border border-mahogany/15 bg-[#F6EFE6] p-3 text-center">
-        <svg
-          viewBox="0 0 120 120"
-          className="h-24 w-24 text-mahogany"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-        >
-          <path d="M38 26 L50 18 L60 32 L70 18 L82 26 L94 46 L82 52 L78 40 V102 H42 V40 L38 52 L26 46 Z" />
-          <path d="M60 32 V102" stroke="#D27D67" />
-        </svg>
-        <span className="mt-1 font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
-          {tierLabel}
-        </span>
-      </div>
-    );
-  }
-
   return (
-    <div className="h-[195px] w-full overflow-hidden rounded border border-mahogany/15 bg-[#F6EFE6]">
-      <img
-        src={`${basePath}.${attempt}`}
-        alt={alt}
-        onError={handleError}
-        className="h-[195px] w-full object-cover object-top"
-      />
+    <div className="h-[188px] w-full overflow-hidden rounded border border-mahogany/15">
+      {attempt === 'fallback' ? (
+        <div className="flex h-full w-full flex-col items-center justify-center bg-[#F6EFE6] p-3 text-center">
+          <svg
+            viewBox="0 0 120 120"
+            className="h-24 w-24 text-mahogany"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          >
+            <path d="M38 26 L50 18 L60 32 L70 18 L82 26 L94 46 L82 52 L78 40 V102 H42 V40 L38 52 L26 46 Z" />
+            <path d="M60 32 V102" stroke="#D27D67" />
+          </svg>
+          <span className="mt-1 font-sans text-[8.5px] font-bold uppercase tracking-wider text-terracotta">
+            {tierLabel}
+          </span>
+        </div>
+      ) : (
+        <img
+          src={`${basePath}.${attempt}`}
+          alt={alt}
+          onError={handleError}
+          className="h-full w-full object-cover object-top"
+        />
+      )}
     </div>
   );
 };

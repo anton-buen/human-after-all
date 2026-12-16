@@ -73,7 +73,15 @@ export const MastheadProfilesPage: React.FC<MastheadProfilesPageProps> = ({
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="font-display text-[13.5px] font-bold text-mahogany">
-                    {leadEditor.fullName}
+                    <a
+                      href={leadEditor.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={`View @${leadEditor.githubHandle} on GitHub`}
+                      className="transition hover:text-terracotta hover:underline decoration-terracotta/70 underline-offset-2"
+                    >
+                      {leadEditor.fullName}
+                    </a>
                   </h2>
                   <span className="rounded-sm bg-mahogany px-2 py-0.5 font-sans text-[8.5px] font-semibold uppercase tracking-[0.14em] text-cream">
                     {leadEditor.role}
@@ -97,7 +105,7 @@ export const MastheadProfilesPage: React.FC<MastheadProfilesPageProps> = ({
                 }}
                 className="inline-block rounded bg-terracotta px-2.5 py-1 text-[9px] font-bold text-white hover:bg-mahogany"
               >
-                Pages {leadEditor.pageRange} →
+                Pages {leadEditor.pageRange}
               </a>
               <p className="mt-1.5 text-[8.8px] font-semibold text-mahogany/75">
                 {leadEditor.signatureStrength}
@@ -119,7 +127,15 @@ export const MastheadProfilesPage: React.FC<MastheadProfilesPageProps> = ({
                     <ProfileAvatar member={member} />
                     <div>
                       <h3 className="font-display text-[12px] font-bold leading-tight text-mahogany">
-                        {member.fullName}
+                        <a
+                          href={member.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          title={`View @${member.githubHandle} on GitHub`}
+                          className="transition hover:text-terracotta hover:underline decoration-terracotta/70 underline-offset-2"
+                        >
+                          {member.fullName}
+                        </a>
                       </h3>
                       <p className="mt-0.5 font-sans text-[8.5px] font-bold uppercase tracking-[0.12em] text-terracotta">
                         {member.role}

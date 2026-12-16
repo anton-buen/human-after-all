@@ -1,4 +1,5 @@
 import React from 'react';
+import { getMemberGithubUrl } from '../../data/frontMatterData';
 
 interface ArticleHeaderProps {
   unitBadge: string;
@@ -15,6 +16,8 @@ export const ArticleHeader: React.FC<ArticleHeaderProps> = ({
   author,
   role,
 }) => {
+  const githubUrl = getMemberGithubUrl(author);
+
   return (
     <header className="mb-4 border-b border-mahogany/20 pb-3.5">
       <div className="mb-1.5 flex items-center gap-2">
@@ -38,7 +41,20 @@ export const ArticleHeader: React.FC<ArticleHeaderProps> = ({
       <div className="mt-2.5 flex items-center justify-between font-sans text-[10.5px] text-charcoal/85">
         <div>
           <span className="uppercase tracking-wider text-mahogany/65">By </span>
-          <strong className="font-semibold text-mahogany">{author}</strong>
+          {githubUrl ? (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="group transition hover:text-terracotta hover:underline decoration-terracotta/70 underline-offset-2"
+            >
+              <strong className="font-semibold text-mahogany group-hover:text-terracotta">
+                {author}
+              </strong>
+            </a>
+          ) : (
+            <strong className="font-semibold text-mahogany">{author}</strong>
+          )}
           <span className="mx-1.5 text-terracotta">•</span>
           <span className="text-charcoal/75">{role}</span>
         </div>

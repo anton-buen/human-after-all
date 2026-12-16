@@ -16,6 +16,8 @@ export interface EditorialMemberProfile {
   id: string;
   initials: string;
   fullName: string;
+  githubHandle: string;
+  githubUrl: string;
   role: string;
   operationalMandate: string;
   featureTitle: string;
@@ -25,6 +27,9 @@ export interface EditorialMemberProfile {
   bioPlaceholder: string;
   signatureStrength: string;
 }
+
+export const GAME_GITHUB_URL =
+  'https://github.com/dwun03/connections-perdev';
 
 export const UN_SDGS: SDGItem[] = [
   {
@@ -129,6 +134,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     id: 'anton',
     initials: 'AB',
     fullName: 'Buenafe, Antonio III B.',
+    githubHandle: 'anton-buen',
+    githubUrl: 'https://github.com/anton-buen',
     role: 'Editor-in-Chief & Author',
     operationalMandate:
       'Oversees thematic cohesion, rubric alignment, deadline adherence, and overall editorial architecture.',
@@ -144,6 +151,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     id: 'althea',
     initials: 'AF',
     fullName: 'Fian, Althea Kate P.',
+    githubHandle: 'eafian',
+    githubUrl: 'https://github.com/eafian',
     role: 'Content & Copy Editor & Author',
     operationalMandate:
       'Audits language mechanics, editorial tone of voice, clarity, and APA 7th edition citation integrity.',
@@ -159,6 +168,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     id: 'marc',
     initials: 'MP',
     fullName: 'Pangan, Marc Stephen S.',
+    githubHandle: 'stephenctrl',
+    githubUrl: 'https://github.com/stephenctrl',
     role: 'Proposal & Logistics Manager & Author',
     operationalMandate:
       'Leads proposal documentation, milestone scheduling, and equitable workflow risk mitigation.',
@@ -174,6 +185,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     id: 'andrei',
     initials: 'AC',
     fullName: 'Cupalao, Andrei Jonathan E.',
+    githubHandle: 'etrna89',
+    githubUrl: 'https://github.com/etrna89',
     role: 'Production & Media Coordinator & Author',
     operationalMandate:
       'Manages digital deployment, flipbook hyperlink integrity, and high-resolution print-to-PDF rendering.',
@@ -189,6 +202,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     id: 'dwayne',
     initials: 'DI',
     fullName: 'Ilano, Dwayne Anthony E.',
+    githubHandle: 'dwun03',
+    githubUrl: 'https://github.com/dwun03',
     role: 'Interactive Content & Ethics Coordinator & Author',
     operationalMandate:
       'Designs the "Self & System" interactive puzzle and oversees UST College of Science AI ethics compliance.',
@@ -204,6 +219,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     id: 'joshua',
     initials: 'JR',
     fullName: 'Roxas, Joshua Jakob C.',
+    githubHandle: 'JakobRoxas',
+    githubUrl: 'https://github.com/JakobRoxas',
     role: 'Art & Layout Director & Author',
     operationalMandate:
       'Directs editorial grid hierarchy, Libre Baskerville/Lora typography pairings, and warm journal color palettes.',
@@ -219,6 +236,8 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     id: 'ethan',
     initials: 'ES',
     fullName: 'Santiago, Ethan J.',
+    githubHandle: 'spectorspidey',
+    githubUrl: 'https://github.com/spectorspidey',
     role: 'Visual Assets & Infographics Specialist & Author',
     operationalMandate:
       'Designs custom vector infographics, visual diagrams, pull-quote styling, and ergonomic guides.',
@@ -231,3 +250,19 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     signatureStrength: 'Visual Clarity',
   },
 ];
+
+export const getMemberGithubUrl = (
+  authorName: string
+): string | undefined => {
+  const authorTokens = authorName.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  if (authorTokens.length < 2) return undefined;
+
+  const matches = EDITORIAL_BOARD_PROFILES.filter((member) => {
+    const memberTokens = new Set(
+      member.fullName.toLowerCase().match(/[a-z0-9]+/g) ?? []
+    );
+    return authorTokens.every((token) => memberTokens.has(token));
+  });
+
+  return matches.length === 1 ? matches[0].githubUrl : undefined;
+};

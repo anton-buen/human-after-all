@@ -99,8 +99,13 @@ const formatApa = (entry: CitationEntry): React.ReactNode => {
   );
 };
 
-const ReferenceList: React.FC<{ entries: CitationEntry[] }> = ({ entries }) => (
-  <ol className="space-y-2.5 font-body text-[10px] leading-[1.48] text-charcoal">
+const ReferenceList: React.FC<{
+  entries: CitationEntry[];
+  compact?: boolean;
+}> = ({ entries, compact = false }) => (
+  <ol
+    className={`${compact ? 'space-y-1.5' : 'space-y-2.5'} font-body text-[10px] leading-[1.48] text-charcoal`}
+  >
     {entries.map((entry) => (
       <li key={entry.id} className="hanging-indent break-words">
         {formatApa(entry)}
@@ -163,13 +168,13 @@ export const ReferencesPage2: React.FC = () => (
         </h1>
       </header>
 
-      <ReferenceList entries={secondReferencePage} />
+      <ReferenceList entries={secondReferencePage} compact />
 
       <section className="rounded-md border border-mahogany/20 bg-white/85 p-2.5">
         <h2 className="font-display text-[11px] font-bold text-mahogany">
           Visual Assets, Infographics &amp; Interactive Media Attribution
         </h2>
-        <ol className="mt-1.5 space-y-1.5 font-body text-[8.8px] leading-[1.38] text-charcoal">
+        <ol className="mt-1.5 space-y-1 font-body text-[8.8px] leading-[1.38] text-charcoal">
           <li className="hanging-indent break-words">
             Ilano, D. A. E., &amp; Cupalao, A. J. E. (2026).{' '}
             <em>Self &amp; System: Interactive psychological connections game</em>{' '}
@@ -184,15 +189,41 @@ export const ReferencesPage2: React.FC = () => (
             </a>
           </li>
           <li className="hanging-indent break-words">
+            Pinterest. (n.d.).{' '}
+            <em>Business casual professional attire inspiration</em>{' '}
+            [Photograph]. Pinterest.{' '}
+            <a
+              href="https://www.pinterest.com/pin/956733514601974308/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-mahogany underline decoration-terracotta/50 underline-offset-2"
+            >
+              https://www.pinterest.com/pin/956733514601974308/
+            </a>
+          </li>
+          <li className="hanging-indent break-words">
+            Pinterest. (n.d.).{' '}
+            <em>Business formal and smart casual professional attire inspiration</em>{' '}
+            [Photograph]. Pinterest.{' '}
+            <a
+              href="https://www.pinterest.com/pin/678214025179901090/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-mahogany underline decoration-terracotta/50 underline-offset-2"
+            >
+              https://www.pinterest.com/pin/678214025179901090/
+            </a>
+          </li>
+          <li className="hanging-indent break-words">
             Human After All Editorial Art Team. (2026).{' '}
             <em>
-              Botanical-circuit cover artwork and Unit 03 professional attire
-              lookbook illustrations
+              Botanical-circuit front cover artwork and AI-assisted business
+              formal lookbook figure
             </em>{' '}
-            [AI-assisted editorial illustrations curated by J. J. C. Roxas &amp;
-            A. B. Buenafe; original vector SVG diagrams engineered by E. J.
-            Santiago &amp; 3CSC Editorial Board]. University of Santo Tomas
-            College of Science.
+            [Editorial illustrations curated by J. J. C. Roxas &amp; A. B.
+            Buenafe; original vector SVG diagrams engineered by E. J. Santiago
+            &amp; 3CSC Editorial Board]. University of Santo Tomas College of
+            Science.
           </li>
         </ol>
       </section>

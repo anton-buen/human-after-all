@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { GAME_GITHUB_URL, getMemberGithubUrl } from '../../data/frontMatterData';
 import { MagazinePage } from '../../components/layout/MagazinePage';
 import { GAME_VERCEL_URL } from './GamePage';
 
@@ -8,13 +9,22 @@ interface BackCoverPageProps {
 }
 
 const CONTRIBUTORS = [
-  'Antonio III B. Buenafe • Editor-in-Chief',
-  'Althea Kate P. Fian • Content & Copy Editor',
-  'Marc Stephen S. Pangan • Proposal & Logistics Manager',
-  'Andrei Jonathan E. Cupalao • Production & Media Coordinator',
-  'Dwayne Anthony E. Ilano • Interactive Content & Ethics Coordinator',
-  'Joshua Jakob C. Roxas • Art & Layout Director',
-  'Ethan J. Santiago • Visual Assets & Infographics Specialist',
+  { name: 'Antonio III B. Buenafe', role: 'Editor-in-Chief' },
+  { name: 'Althea Kate P. Fian', role: 'Content & Copy Editor' },
+  { name: 'Marc Stephen S. Pangan', role: 'Proposal & Logistics Manager' },
+  {
+    name: 'Andrei Jonathan E. Cupalao',
+    role: 'Production & Media Coordinator',
+  },
+  {
+    name: 'Dwayne Anthony E. Ilano',
+    role: 'Interactive Content & Ethics Coordinator',
+  },
+  { name: 'Joshua Jakob C. Roxas', role: 'Art & Layout Director' },
+  {
+    name: 'Ethan J. Santiago',
+    role: 'Visual Assets & Infographics Specialist',
+  },
 ];
 
 export const BackCoverPage: React.FC<BackCoverPageProps> = ({ onNavigate }) => {
@@ -94,9 +104,26 @@ export const BackCoverPage: React.FC<BackCoverPageProps> = ({ onNavigate }) => {
               3CSC Editorial Collective
             </p>
             <ul className="mt-2.5 space-y-1 font-sans text-[10px] tracking-wide text-cream/90">
-              {CONTRIBUTORS.map((person) => (
-                <li key={person}>{person}</li>
-              ))}
+              {CONTRIBUTORS.map(({ name, role }) => {
+                const githubUrl = getMemberGithubUrl(name);
+                return (
+                  <li key={name}>
+                    {githubUrl ? (
+                      <a
+                        href={githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="transition hover:text-terracotta underline-offset-2 hover:underline"
+                      >
+                        {name}
+                      </a>
+                    ) : (
+                      name
+                    )}{' '}
+                    • {role}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -121,6 +148,16 @@ export const BackCoverPage: React.FC<BackCoverPageProps> = ({ onNavigate }) => {
               className="inline-flex items-center gap-1.5 rounded-full bg-terracotta px-4 py-2 font-semibold uppercase tracking-wider text-white transition hover:bg-terracotta/90"
             >
               <span>Play Self &amp; System</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+
+            <a
+              href={GAME_GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-cream/35 bg-white/10 px-4 py-2 font-semibold uppercase tracking-wider text-cream transition hover:border-terracotta hover:bg-terracotta"
+            >
+              <span>Game Source</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
