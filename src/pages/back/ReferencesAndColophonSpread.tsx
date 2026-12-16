@@ -222,7 +222,8 @@ export const ReferencesPage2: React.FC = () => (
             </em>{' '}
             [Editorial illustrations curated by J. J. C. Roxas &amp; A. B.
             Buenafe; original vector SVG diagrams engineered by E. J. Santiago
-            &amp; 3CSC Editorial Board]. UST CICS.
+            &amp; 3CSC Editorial Board]. University of Santo Tomas, College of
+            Information and Computing Sciences.
           </li>
         </ol>
       </section>
@@ -233,8 +234,8 @@ export const ReferencesPage2: React.FC = () => (
         </h2>
         <p className="mt-1 font-body text-[9.6px] leading-[1.42] text-charcoal">
           We thank Inst. Lowel Urian, MAEd, F-ELECK Personality Development
-          &amp; SOUP Facilitator; the UST CICS Department of
-          Computer Sciences (Section 3CSC); and the seven-member Editorial Board
+          &amp; SOUP Facilitator; the UST College of Information and Computing
+          Sciences (Section 3CSC); and the seven-member Editorial Board
           for their guidance, collaboration, and contributions.
         </p>
       </section>
