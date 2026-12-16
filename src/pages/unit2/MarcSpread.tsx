@@ -836,9 +836,10 @@ export const MarcPage4: React.FC = () => (
               I experienced this firsthand while tackling an integration problem
               in a project I ideated a month ago. Facing a daunting wall of
               text, my subconscious sought a safe escape route, choosing the
-              easier option of larping rather than actually learning the process
-              myself. Suddenly, I found myself addicted to creating projects
-              with just a few words sent into the terminal. It felt like
+              easier option of simulating competence (larping) rather than
+              actually learning the process myself. Suddenly, I found myself
+              addicted to creating projects with just a few words sent into the
+              terminal. It felt like
               necessary effort to pivot my skills into a modern route, but in
               reality, it was my servo-mechanism executing a graceful exit from
               high-stakes work—distracting myself with low-risk vibe coding to

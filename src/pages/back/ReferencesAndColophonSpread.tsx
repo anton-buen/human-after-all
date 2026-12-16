@@ -50,6 +50,18 @@ const formatApa = (entry: CitationEntry): React.ReactNode => {
     );
   }
 
+  const proceedings = rest.match(
+    /^([\s\S]+?)\.\s+(Proceedings of [\s\S]+?)\.\s+([\s\S]+)$/
+  );
+  if (proceedings) {
+    return (
+      <>
+        {authorAndDate}
+        {proceedings[1]}. <em>{proceedings[2]}</em>. {proceedings[3]}
+      </>
+    );
+  }
+
   const editedChapter = rest.match(
     /^([\s\S]+?)\.\s+(In\s+[\s\S]+?\(Ed(?:s)?\.\),\s+)([\s\S]+)$/
   );
@@ -65,7 +77,7 @@ const formatApa = (entry: CitationEntry): React.ReactNode => {
         {book && (
           <>
             {' (Vol. '}
-            <em>{book[2]}</em>
+            {book[2]}
             {book[3]}
           </>
         )}
@@ -74,7 +86,7 @@ const formatApa = (entry: CitationEntry): React.ReactNode => {
   }
 
   const courseTextChapter = rest.match(
-    /^([\s\S]+?\.\s+In\s+[^:]+:\s+)([\s\S]+?)(\.\s+Bay Path University\.)$/
+    /^([\s\S]+?\.\s+In\s+)([\s\S]+?)(\.\s+Bay Path University\.)$/
   );
   if (courseTextChapter) {
     return (

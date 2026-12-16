@@ -11,12 +11,14 @@ interface LookbookImageProps {
   basePath: string;
   alt: string;
   tierLabel: string;
+  imageClassName?: string;
 }
 
 const LookbookImage: React.FC<LookbookImageProps> = ({
   basePath,
   alt,
   tierLabel,
+  imageClassName = '',
 }) => {
   const [attempt, setAttempt] = useState<'jpg' | 'jpeg' | 'fallback'>('jpg');
 
@@ -47,7 +49,7 @@ const LookbookImage: React.FC<LookbookImageProps> = ({
           src={`${basePath}.${attempt}`}
           alt={alt}
           onError={handleError}
-          className="h-full w-full object-cover object-top"
+          className={`h-full w-full object-cover object-top ${imageClassName}`}
         />
       )}
     </div>
@@ -579,6 +581,7 @@ export const JoshuaPage2: React.FC = () => (
             basePath="/images/lookbook-formal"
             alt="Editorial illustration of men's and women's Business Formal attire"
             tierLabel="01 • Business Formal"
+            imageClassName="scale-[1.08] origin-top-left"
           />
           <div className="mt-2">
             <span className="font-sans text-[8px] font-bold uppercase tracking-wider text-terracotta">
