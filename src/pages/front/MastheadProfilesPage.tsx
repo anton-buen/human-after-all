@@ -44,7 +44,7 @@ export const MastheadProfilesPage: React.FC<MastheadProfilesPageProps> = ({
     <MagazinePage
       pageNumber={3}
       sectionTitle="Front Matter • Editorial Masthead & Peer Profiles"
-      footerLeft="UST College of Science • Department of Computer Sciences (3CSC)"
+      footerLeft="UST CICS • Department of Computer Sciences (3CSC)"
     >
       <div className="flex h-full flex-col gap-3 print:pb-7">
         {/* Top Masthead Banner */}

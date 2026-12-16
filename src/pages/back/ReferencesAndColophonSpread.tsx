@@ -222,8 +222,7 @@ export const ReferencesPage2: React.FC = () => (
             </em>{' '}
             [Editorial illustrations curated by J. J. C. Roxas &amp; A. B.
             Buenafe; original vector SVG diagrams engineered by E. J. Santiago
-            &amp; 3CSC Editorial Board]. University of Santo Tomas College of
-            Science.
+            &amp; 3CSC Editorial Board]. UST CICS.
           </li>
         </ol>
       </section>
@@ -234,7 +233,7 @@ export const ReferencesPage2: React.FC = () => (
         </h2>
         <p className="mt-1 font-body text-[9.6px] leading-[1.42] text-charcoal">
           We thank Inst. Lowel Urian, MAEd, F-ELECK Personality Development
-          &amp; SOUP Facilitator; the UST College of Science Department of
+          &amp; SOUP Facilitator; the UST CICS Department of
           Computer Sciences (Section 3CSC); and the seven-member Editorial Board
           for their guidance, collaboration, and contributions.
         </p>
@@ -242,7 +241,7 @@ export const ReferencesPage2: React.FC = () => (
 
       <section className="rounded-md border border-terracotta/35 bg-[#F6EFE6] p-3">
         <h2 className="font-display text-[12px] font-bold text-mahogany">
-          Technical Colophon &amp; UST College of Science AI Ethics Statement
+          Technical Colophon &amp; UST CICS AI Ethics Statement
         </h2>
         <p className="mt-1 font-body text-[9.6px] leading-[1.42] text-charcoal">
           All seven feature essays, personal reflections, and growth roadmaps

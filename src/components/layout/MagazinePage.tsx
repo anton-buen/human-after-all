@@ -14,7 +14,7 @@ export const MagazinePage: React.FC<MagazinePageProps> = ({
   pageNumber,
   totalPlannedPages = 35,
   sectionTitle,
-  footerLeft = 'UST College of Science • BS Computer Science 3CSC',
+  footerLeft = 'UST CICS • BS Computer Science 3CSC',
   variant = 'cream',
   hideChrome = false,
   children,

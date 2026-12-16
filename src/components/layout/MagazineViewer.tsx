@@ -806,7 +806,7 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
           </span>
           <span className="hidden text-cream/35 md:inline">|</span>
           <span className="hidden truncate text-cream/60 md:inline">
-            UST College of Science • 3CSC
+            UST CICS • 3CSC
           </span>
         </div>
 

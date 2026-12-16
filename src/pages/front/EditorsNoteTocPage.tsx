@@ -42,8 +42,8 @@ export const EditorsNoteTocPage: React.FC<EditorsNoteTocPageProps> = ({
 
             <div className="mt-2.5 space-y-2 font-body text-[10.3px] leading-[1.48] text-charcoal/95">
               <p>
-                As Computer Science juniors at the University of Santo Tomas
-                College of Science, we spend our days optimizing algorithms,
+                As Computer Science juniors at UST CICS, we spend our days
+                optimizing algorithms,
                 debugging architectures, and building alongside generative AI.
                 Yet the hardest system we will ever maintain is not written in
                 syntax—it is our own personality, self-concept, and

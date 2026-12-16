@@ -206,7 +206,7 @@ export const EDITORIAL_BOARD_PROFILES: EditorialMemberProfile[] = [
     githubUrl: 'https://github.com/dwun03',
     role: 'Interactive Content & Ethics Coordinator & Author',
     operationalMandate:
-      'Designs the "Self & System" interactive puzzle and oversees UST College of Science AI ethics compliance.',
+      'Designs the "Self & System" interactive puzzle and oversees UST CICS AI ethics compliance.',
     featureTitle: 'The Mindset Update & Mindset Upgrade',
     startPage: 20,
     pageRange: '20–23',

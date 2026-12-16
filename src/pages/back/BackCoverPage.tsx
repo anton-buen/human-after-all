@@ -163,10 +163,10 @@ export const BackCoverPage: React.FC<BackCoverPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Bottom Official UST College of Science Colophon */}
+        {/* Bottom Official UST CICS Colophon */}
         <div className="border-t border-cream/25 pt-3.5 text-center font-sans">
           <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-cream">
-            University of Santo Tomas • College of Science
+            UST CICS
           </p>
           <p className="mt-0.5 text-[9.5px] tracking-[0.14em] text-cream/75 uppercase">
             Department of Computer Sciences • BS Computer Science (Section 3CSC)

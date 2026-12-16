@@ -22,7 +22,7 @@ export const FrontCoverPage: React.FC = () => (
       >
         <div>
           <div className="flex items-center justify-between border-b border-cream/30 pb-2.5 font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-cream/85">
-            <span>UNIVERSITY OF SANTO TOMAS • COLLEGE OF SCIENCE</span>
+            <span>UST CICS</span>
             <span className="text-terracotta">ISSUE 01 • AY 2026–2027</span>
           </div>
           <p className="mt-5 font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-terracotta">
