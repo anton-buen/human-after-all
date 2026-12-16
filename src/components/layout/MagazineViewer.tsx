@@ -14,10 +14,12 @@ import {
   Plus,
   Printer,
   RefreshCw,
+  Shuffle,
   Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
+import { SHUFFLE_TRACK_URIS } from '../../data/soundtrackData';
 import { MagazinePageSpec } from '../../types/magazine';
 
 interface MagazineViewerProps {
@@ -29,10 +31,11 @@ const PAGE_WIDTH_PX = 816; // 8.5in at 96dpi
 const PAGE_HEIGHT_PX = 1056; // 11in at 96dpi
 const DEFAULT_DESKTOP_ZOOM = 0.9; // 90% default scale on desktop browsers
 
-const SPOTIFY_PLAYLIST_ID = '0mgTCInsvHTpGmT0BqD115';
-const SPOTIFY_PLAYLIST_URI = `spotify:playlist:${SPOTIFY_PLAYLIST_ID}`;
+const SPOTIFY_PLAYLIST_ID = '35Bwn7Kd5pcwqrowHkzWPw';
+const SPOTIFY_PLAYLIST_URI = 'spotify:playlist:35Bwn7Kd5pcwqrowHkzWPw';
 const SPOTIFY_EMBED_API_URL = 'https://open.spotify.com/embed/iframe-api/v1';
-const SPOTIFY_PLAYLIST_URL = `https://open.spotify.com/playlist/${SPOTIFY_PLAYLIST_ID}?si=lSMeNfaLThehMrmOkJZICQ`;
+const SPOTIFY_PLAYLIST_URL =
+  'https://open.spotify.com/playlist/35Bwn7Kd5pcwqrowHkzWPw?si=e3288bfcc4064e26';
 const SPOTIFY_EMBED_SRC = `https://open.spotify.com/embed/playlist/${SPOTIFY_PLAYLIST_ID}?utm_source=generator&theme=0`;
 const HOVER_TICK_SELECTOR =
   '.magazine-page div[class*="border"][class*="rounded"]:not(.pointer-events-none):not([role="dialog"]), .magazine-page section[class*="border"], .magazine-page blockquote, .magazine-page tbody tr, nav button, header button, .magazine-page button, .magazine-page a';
@@ -40,17 +43,22 @@ const HOVER_TICK_SELECTOR =
 interface SpotifyPlaybackUpdate {
   data: {
     isPaused: boolean;
+    position: number;
+    duration: number;
   };
 }
 
 interface SpotifyEmbedController {
+  addListener(event: 'ready', listener: () => void): void;
   addListener(
     event: 'playback_update',
     listener: (event: SpotifyPlaybackUpdate) => void
   ): void;
   destroy?: () => void;
   loadUri: (uri: string) => void;
+  play: () => void;
   pause: () => void;
+  resume: () => void;
 }
 
 interface SpotifyIframeAPI {
@@ -82,14 +90,6 @@ const CAT_SOURCES = [
   '/images/cat-music.jpg',
 ];
 
-// Warm lo-fi electric-piano progression (Fmaj9 -> Em7 -> Dm9 -> Cmaj9)
-const AMBIENT_CHORDS: number[][] = [
-  [174.61, 220.0, 261.63, 329.63, 392.0],
-  [164.81, 196.0, 246.94, 293.66, 392.0],
-  [146.83, 220.0, 261.63, 329.63, 349.23],
-  [130.81, 196.0, 246.94, 293.66, 329.63],
-];
-
 export const MagazineViewer: React.FC<MagazineViewerProps> = ({
   pages,
   totalPlannedPages = 35,
@@ -99,17 +99,25 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
   const [isMobile, setIsMobile] = useState(false);
   const [mobileFitWidth, setMobileFitWidth] = useState(false);
   const [userZoom, setUserZoom] = useState(DEFAULT_DESKTOP_ZOOM);
+  const shuffledQueue = useMemo(() => {
+    const queue = [...SHUFFLE_TRACK_URIS];
+    for (let i = queue.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [queue[i], queue[j]] = [queue[j], queue[i]];
+    }
+    return queue;
+  }, []);
 
   const [tocOpen, setTocOpen] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
 
   // Default ON (unmuted) on entry
   const [isMuted, setIsMuted] = useState(false);
-  const [audioRunning, setAudioRunning] = useState(false);
   const [spotifyPlaying, setSpotifyPlaying] = useState(false);
   const [spotifyFallbackReload, setSpotifyFallbackReload] = useState(0);
   const [vinylSrcIdx, setVinylSrcIdx] = useState(0);
   const [catSrcIdx, setCatSrcIdx] = useState(0);
+  const [catFrozenDataUrl, setCatFrozenDataUrl] = useState<string | null>(null);
 
   const [slideAnim, setSlideAnim] = useState<{
     dir: 'next' | 'prev';
@@ -120,13 +128,13 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
 
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const audioStateListenerRef = useRef<(() => void) | null>(null);
-  const chordTimerRef = useRef<number | null>(null);
-  const chordIdxRef = useRef<number>(0);
   const isMutedRef = useRef<boolean>(false);
   const spotifyPlayingRef = useRef<boolean>(false);
+  const userManuallyPausedRef = useRef<boolean>(false);
+  const hasStartedSpotifyRef = useRef<boolean>(false);
+  const autoStartAttemptedRef = useRef<boolean>(false);
+  const shuffleCursorRef = useRef<number>(0);
   const spotifyMountRef = useRef<HTMLDivElement>(null);
-  const spotifyFallbackFrameRef = useRef<HTMLIFrameElement>(null);
   const embedControllerRef = useRef<SpotifyEmbedController | null>(null);
   const lastHoveredRef = useRef<Element | null>(null);
   const lastTickTimeRef = useRef(Number.NEGATIVE_INFINITY);
@@ -141,13 +149,7 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
         .webkitAudioContext;
     if (!AudioCtx) return null;
     if (!audioCtxRef.current) {
-      const context = new AudioCtx();
-      audioCtxRef.current = context;
-      const updateAudioRunning = () =>
-        setAudioRunning(context.state === 'running');
-      audioStateListenerRef.current = updateAudioRunning;
-      context.addEventListener('statechange', updateAudioRunning);
-      updateAudioRunning();
+      audioCtxRef.current = new AudioCtx();
     }
     return audioCtxRef.current;
   }, []);
@@ -256,125 +258,85 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
     oscillator.stop(now + duration);
   }, [getOrCreateAudioContext]);
 
-  // Stop ambient synth loop
-  const stopAmbientLoop = useCallback(() => {
-    if (chordTimerRef.current !== null) {
-      window.clearInterval(chordTimerRef.current);
-      chordTimerRef.current = null;
-    }
-  }, []);
+  const freezeCatFrame = useCallback(
+    (event: React.SyntheticEvent<HTMLImageElement>) => {
+      try {
+        const image = event.currentTarget;
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Unable to create a cat-frame canvas.');
+        context.drawImage(image, 0, 0);
+        setCatFrozenDataUrl(canvas.toDataURL('image/png'));
+      } catch (error) {
+        console.warn('Unable to freeze the center-label cat frame.', error);
+      }
+    },
+    []
+  );
 
-  // Start warm ambient reading soundtrack (waits for AudioContext resume before firing chord 1)
-  const startAmbientLoop = useCallback(() => {
-    if (isMutedRef.current || spotifyPlayingRef.current) return;
-    const ctx = getOrCreateAudioContext();
-    if (!ctx) return;
-
-    const playChord = () => {
+  // Unlock effect audio and make one Spotify play attempt on the first eligible gesture.
+  useEffect(() => {
+    const handleUserInteraction = (event: PointerEvent | KeyboardEvent) => {
+      const target = event.target;
       if (
-        !audioCtxRef.current ||
-        audioCtxRef.current.state !== 'running' ||
-        isMutedRef.current ||
-        spotifyPlayingRef.current
+        target instanceof Element &&
+        target.closest('[data-mute-toggle="true"], [data-soundtrack-drawer="true"]')
       ) {
         return;
       }
-      const now = ctx.currentTime;
-      const freqs = AMBIENT_CHORDS[chordIdxRef.current % AMBIENT_CHORDS.length];
-      chordIdxRef.current += 1;
+      if (isMutedRef.current) return;
 
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(580, now);
+      const context = getOrCreateAudioContext();
+      if (context && context.state !== 'running') {
+        context.resume().catch(() => undefined);
+      }
 
-      const master = ctx.createGain();
-      master.gain.setValueAtTime(0.0001, now);
-      master.gain.exponentialRampToValueAtTime(0.045, now + 0.65);
-      master.gain.exponentialRampToValueAtTime(0.0008, now + 3.7);
-
-      filter.connect(master);
-      master.connect(ctx.destination);
-
-      freqs.forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        osc.type = i === 0 ? 'sine' : 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-        osc.detune.setValueAtTime((i - 2) * 2.5, now);
-        osc.connect(filter);
-        osc.start(now + i * 0.035);
-        osc.stop(now + 3.85);
-      });
-    };
-
-    const activateTimer = () => {
-      if (isMutedRef.current || spotifyPlayingRef.current) return;
-      if (chordTimerRef.current !== null) return;
-      playChord();
-      chordTimerRef.current = window.setInterval(playChord, 3800);
-    };
-
-    if (ctx.state === 'running') {
-      activateTimer();
-    } else {
-      ctx
-        .resume()
-        .then(() => {
-          if (ctx.state === 'running') {
-            activateTimer();
-          }
-        })
-        .catch(() => undefined);
-    }
-  }, [getOrCreateAudioContext]);
-
-  // Attempt autoplay immediately on entry + auto-unlock on first user gesture if browser blocks cold audio
-  useEffect(() => {
-    startAmbientLoop();
-
-    const unlockOnFirstGesture = () => {
-      if (!isMutedRef.current && !spotifyPlayingRef.current) {
-        startAmbientLoop();
+      const controller = embedControllerRef.current;
+      if (
+        !userManuallyPausedRef.current &&
+        !spotifyPlayingRef.current &&
+        !autoStartAttemptedRef.current &&
+        controller
+      ) {
+        autoStartAttemptedRef.current = true;
+        controller.play();
       }
     };
 
-    window.addEventListener('pointerdown', unlockOnFirstGesture, {
+    const handlePointerDown = (event: PointerEvent) =>
+      handleUserInteraction(event);
+    const handleKeyDown = (event: KeyboardEvent) =>
+      handleUserInteraction(event);
+
+    window.addEventListener('pointerdown', handlePointerDown, {
       passive: true,
     });
-    window.addEventListener('keydown', unlockOnFirstGesture);
-    window.addEventListener('touchstart', unlockOnFirstGesture, {
-      passive: true,
-    });
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      window.removeEventListener('pointerdown', unlockOnFirstGesture);
-      window.removeEventListener('keydown', unlockOnFirstGesture);
-      window.removeEventListener('touchstart', unlockOnFirstGesture);
-      if (chordTimerRef.current !== null) {
-        window.clearInterval(chordTimerRef.current);
-      }
-      if (audioCtxRef.current) {
-        if (audioStateListenerRef.current) {
-          audioCtxRef.current.removeEventListener(
-            'statechange',
-            audioStateListenerRef.current
-          );
-        }
-        audioCtxRef.current.close().catch(() => undefined);
-      }
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+      audioCtxRef.current?.close().catch(() => undefined);
     };
-  }, [startAmbientLoop]);
+  }, [getOrCreateAudioContext]);
 
-  const updateSpotifyPlayback = useCallback(
-    (playing: boolean) => {
-      spotifyPlayingRef.current = playing;
-      setSpotifyPlaying(playing);
-      if (playing) {
-        stopAmbientLoop();
-      } else if (!isMutedRef.current) {
-        startAmbientLoop();
+  const advanceShuffleTrack = useCallback(
+    (startPlayback: boolean) => {
+      const controller = embedControllerRef.current;
+      if (!controller || shuffledQueue.length === 0 || isMutedRef.current) {
+        return;
       }
+
+      const nextIndex = (shuffleCursorRef.current + 1) % shuffledQueue.length;
+      shuffleCursorRef.current = nextIndex;
+      spotifyPlayingRef.current = false;
+      setSpotifyPlaying(false);
+      controller.loadUri(shuffledQueue[nextIndex]);
+      if (startPlayback) controller.play();
     },
-    [startAmbientLoop, stopAmbientLoop]
+    [shuffledQueue]
   );
 
   // Create Spotify's official controller when its iframe API becomes available.
@@ -385,15 +347,56 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
       if (!active || !mount || embedControllerRef.current) return;
       api.createController(
         mount,
-        { uri: SPOTIFY_PLAYLIST_URI },
+        { uri: shuffledQueue[0] ?? SPOTIFY_PLAYLIST_URI },
         (controller) => {
           if (!active) {
             controller.destroy?.();
             return;
           }
           embedControllerRef.current = controller;
+          controller.addListener('ready', () => {
+            if (!isMutedRef.current && !userManuallyPausedRef.current) {
+              controller.play();
+            }
+          });
           controller.addListener('playback_update', (event) => {
-            updateSpotifyPlayback(!event.data.isPaused);
+            const playing = !event.data.isPaused;
+            if (isMutedRef.current) {
+              if (playing) controller.pause();
+              spotifyPlayingRef.current = false;
+              setSpotifyPlaying(false);
+              return;
+            }
+
+            if (
+              !playing &&
+              spotifyPlayingRef.current &&
+              event.data.position > 0 &&
+              event.data.duration > 0 &&
+              event.data.position >= event.data.duration - 1200 &&
+              !isMutedRef.current &&
+              !userManuallyPausedRef.current &&
+              shuffledQueue.length > 0
+            ) {
+              advanceShuffleTrack(true);
+              return;
+            }
+
+            if (
+              spotifyPlayingRef.current &&
+              !playing &&
+              !isMutedRef.current
+            ) {
+              userManuallyPausedRef.current = true;
+            }
+            if (playing) {
+              userManuallyPausedRef.current = false;
+              hasStartedSpotifyRef.current = true;
+            }
+
+            spotifyPlayingRef.current = playing;
+            setSpotifyPlaying(playing);
+            if (playing && isMutedRef.current) controller.pause();
           });
         }
       );
@@ -425,68 +428,44 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
       embedControllerRef.current?.destroy?.();
       embedControllerRef.current = null;
     };
-  }, [updateSpotifyPlayback]);
-
-  // Fallback Spotify embeds do not expose playback events, but focusing one must
-  // still stop the ambient loop immediately when the user starts playback.
-  useEffect(() => {
-    const stopAmbientOnSpotifyFocus = () => {
-      const activeElement = document.activeElement;
-      if (
-        activeElement instanceof HTMLIFrameElement &&
-        activeElement.src.startsWith('https://open.spotify.com/embed/')
-      ) {
-        stopAmbientLoop();
-      }
-    };
-    window.addEventListener('blur', stopAmbientOnSpotifyFocus);
-    return () =>
-      window.removeEventListener('blur', stopAmbientOnSpotifyFocus);
-  }, [stopAmbientLoop]);
+  }, [advanceShuffleTrack, shuffledQueue]);
 
   const toggleMute = useCallback(() => {
-    const ctx = getOrCreateAudioContext();
     const currentlyMuted = isMutedRef.current;
+    const controller = embedControllerRef.current;
 
-    if (!currentlyMuted && (!ctx || ctx.state !== 'running' || !audioRunning)) {
-      if (ctx) {
-        ctx
-          .resume()
-          .then(() => {
-            setAudioRunning(ctx.state === 'running');
-            if (!spotifyPlayingRef.current) startAmbientLoop();
-          })
-          .catch(() => undefined);
+    if (!currentlyMuted) {
+      isMutedRef.current = true;
+      setIsMuted(true);
+      userManuallyPausedRef.current = true;
+      if (controller) {
+        controller.pause();
+      } else {
+        // Reload the fallback iframe to stop playback before the API controller is ready.
+        setSpotifyFallbackReload((key) => key + 1);
+      }
+      spotifyPlayingRef.current = false;
+      setSpotifyPlaying(false);
+      if (audioCtxRef.current?.state === 'running') {
+        audioCtxRef.current.suspend().catch(() => undefined);
       }
       return;
     }
 
-    const nextMuted = !currentlyMuted;
-    isMutedRef.current = nextMuted;
-    setIsMuted(nextMuted);
+    isMutedRef.current = false;
+    setIsMuted(false);
+    userManuallyPausedRef.current = false;
 
-    if (nextMuted) {
-      stopAmbientLoop();
-      if (spotifyPlayingRef.current) {
-        embedControllerRef.current?.pause();
-        spotifyPlayingRef.current = false;
-        setSpotifyPlaying(false);
-      }
-      if (ctx?.state === 'running') {
-        ctx.suspend().catch(() => undefined);
-      }
-    } else if (ctx && ctx.state !== 'running') {
-      ctx
-        .resume()
-        .then(() => {
-          setAudioRunning(ctx.state === 'running');
-          if (!spotifyPlayingRef.current) startAmbientLoop();
-        })
-        .catch(() => undefined);
-    } else if (!spotifyPlayingRef.current) {
-      startAmbientLoop();
+    const context = getOrCreateAudioContext();
+    if (context && context.state !== 'running') {
+      context.resume().catch(() => undefined);
     }
-  }, [audioRunning, getOrCreateAudioContext, startAmbientLoop, stopAmbientLoop]);
+
+    if (controller) {
+      if (hasStartedSpotifyRef.current) controller.resume();
+      else controller.play();
+    }
+  }, [getOrCreateAudioContext]);
 
   // Responsive viewport & mobile detection
   useEffect(() => {
@@ -634,6 +613,8 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
     const dy = e.clientY - swipeStartRef.current.y;
     swipeStartRef.current = null;
 
+    if (userZoom > 1.0 || mobileFitWidth) return;
+
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) {
       if (dx < 0) goNext();
       else goPrev();
@@ -653,7 +634,7 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
   const atStart = visibleIndices[0] === 0;
   const atEnd = visibleIndices[visibleIndices.length - 1] >= pages.length - 1;
 
-  const isTurntableSpinning = !isMuted || spotifyPlaying;
+  const isTurntableSpinning = spotifyPlaying && !isMuted;
   const handlePointerOver = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
       const target = event.target;
@@ -679,7 +660,7 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
 
   return (
     <div
-      className="viewer-root relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-x-clip bg-desk text-cream selection:bg-terracotta/30"
+      className="viewer-root relative h-[100dvh] w-screen overflow-hidden bg-desk text-cream selection:bg-terracotta/30"
       onPointerOver={handlePointerOver}
     >
       {/* Synced Spinning Vinyl Record + Cat GIF Center Label Backdrop (Right Side, Screen Only) */}
@@ -759,12 +740,21 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
 
             <div className="absolute flex h-[31%] w-[31%] items-center justify-center overflow-hidden rounded-full border-[3px] border-[#1A1716] bg-mahogany shadow-inner">
               {catSrcIdx < CAT_SOURCES.length ? (
-                <img
-                  src={CAT_SOURCES[catSrcIdx]}
-                  alt=""
-                  onError={() => setCatSrcIdx((i) => i + 1)}
-                  className="h-full w-full object-cover brightness-85"
-                />
+                isTurntableSpinning || !catFrozenDataUrl ? (
+                  <img
+                    src={CAT_SOURCES[catSrcIdx]}
+                    alt=""
+                    onLoad={freezeCatFrame}
+                    onError={() => setCatSrcIdx((i) => i + 1)}
+                    className="h-full w-full object-cover brightness-85"
+                  />
+                ) : (
+                  <img
+                    src={catFrozenDataUrl}
+                    alt=""
+                    className="h-full w-full object-cover brightness-85"
+                  />
+                )
               ) : (
                 <div className="flex flex-col items-center justify-center text-center">
                   <span className="font-sans text-[8px] font-bold uppercase tracking-widest text-terracotta">
@@ -790,7 +780,7 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
       </div>
 
       {/* Top Reading Progress Bar */}
-      <div className="fixed left-0 right-0 top-0 z-40 h-1 bg-mahogany/50 print:hidden">
+      <div className="fixed left-0 right-0 top-0 z-50 h-1 bg-mahogany/50 print:hidden">
         <div
           className="h-full bg-terracotta transition-all duration-300"
           style={{ width: `${progressPercent}%` }}
@@ -798,8 +788,8 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
       </div>
 
       {/* Top Info Ribbon + Sound Toggle + Spotify Drawer Toggle */}
-      <header className="z-30 flex w-full max-w-6xl items-center justify-between gap-2 px-3 pb-1 pt-2.5 font-sans text-xs text-cream/75 sm:px-5 sm:pt-3 print:hidden">
-        <div className="flex min-w-0 items-center gap-2">
+      <header className="fixed left-0 right-0 top-1 z-40 pointer-events-none flex w-full items-center justify-between gap-2 px-3 py-2 font-sans text-xs text-cream/75 sm:px-5 print:hidden">
+        <div className="pointer-events-auto flex min-w-0 items-center gap-2 rounded-full border border-cream/10 bg-[#1A1716]/75 px-3 py-1 backdrop-blur-md">
           <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-terracotta" />
           <span className="truncate font-semibold uppercase tracking-wider text-cream">
             Human After All
@@ -810,7 +800,7 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
           </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={toggleMute}
@@ -820,18 +810,18 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
                 : 'border-cream/20 bg-[#261D1C]/90 text-cream/80 hover:border-terracotta/60'
             }`}
             aria-pressed={!isMuted}
-            data-audio-running={audioRunning}
+            data-mute-toggle="true"
             title={
-              !isMuted
-                ? 'Mute ambient music & page-flip SFX'
-                : 'Unmute ambient music & page-flip SFX'
+              isMuted
+                ? 'Unmute Spotify & page-flip SFX'
+                : 'Mute Spotify & page-flip SFX'
             }
           >
             {!isMuted ? (
               <>
                 <Volume2 className="h-3.5 w-3.5 text-terracotta" />
                 <span className="hidden sm:inline">
-                  {spotifyPlaying ? 'Spotify + SFX' : 'Sound On'}
+                  {spotifyPlaying ? 'Playing' : 'Sound On'}
                 </span>
               </>
             ) : (
@@ -882,7 +872,8 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
 
       {/* Persistent Spotify drawer remains mounted so the cross-origin player can stay active. */}
       <div
-        className={`fixed right-3 top-12 z-40 w-80 max-w-[calc(100vw-1.5rem)] rounded-xl border border-terracotta/40 bg-[#231918]/95 p-3.5 font-sans text-cream shadow-2xl backdrop-blur-md transition-all duration-200 sm:right-5 print:hidden ${
+        data-soundtrack-drawer="true"
+        className={`fixed right-3 top-14 z-50 w-80 max-w-[calc(100vw-1.5rem)] rounded-xl border border-terracotta/40 bg-[#231918]/95 p-3.5 font-sans text-cream shadow-2xl backdrop-blur-md transition-all duration-200 sm:right-5 print:hidden ${
           musicOpen
             ? 'pointer-events-auto translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-2 opacity-0'
@@ -896,6 +887,17 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
             </span>
           </div>
           <div className="flex items-center gap-1">
+            {shuffledQueue.length > 0 && (
+              <button
+                type="button"
+                onClick={() => advanceShuffleTrack(true)}
+                title="Play the next shuffled track"
+                className="inline-flex items-center gap-1 rounded border border-cream/15 px-1.5 py-0.5 text-[9px] font-semibold text-cream/80 hover:border-terracotta hover:text-cream"
+              >
+                <Shuffle className="h-2.5 w-2.5 text-terracotta" />
+                <span>Shuffle</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -925,7 +927,6 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
         <div ref={spotifyMountRef} className="mt-2.5">
           <iframe
             key={spotifyFallbackReload}
-            ref={spotifyFallbackFrameRef}
             src={SPOTIFY_EMBED_SRC}
             title="Human After All Spotify Playlist"
             width="100%"
@@ -954,58 +955,56 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
       <main
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        className={`viewer-stage relative z-10 flex w-full flex-1 items-center justify-center py-1.5 sm:py-2 ${
-          isMobile && mobileFitWidth
-            ? 'items-start overflow-x-hidden overflow-y-auto'
-            : 'touch-pan-y overflow-hidden'
-        }`}
+        className="viewer-stage relative z-10 h-full w-full overflow-auto"
       >
-        <div
-          className="flex items-center justify-center print:!h-auto print:!w-auto"
-          style={{
-            width: `${stageWidth}px`,
-            height: `${stageHeight}px`,
-          }}
-        >
+        <div className="flex min-h-full min-w-full w-max items-center justify-center px-6 pb-20 pt-16 sm:px-12 sm:pb-24 sm:pt-16 print:!block print:!min-h-0 print:!min-w-0 print:!w-auto print:!p-0">
           <div
-            className="scale-stage relative flex items-center justify-center gap-4"
-            style={{ '--stage-scale': effectiveScale } as React.CSSProperties}
+            className="flex items-center justify-center print:!h-auto print:!w-auto"
+            style={{
+              width: `${stageWidth}px`,
+              height: `${stageHeight}px`,
+            }}
           >
-            {isTwoUp && (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-1/2 top-0 z-20 w-8 -translate-x-1/2 print:hidden"
-                style={{
-                  background:
-                    'linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,12,11,0.34) 50%, rgba(0,0,0,0) 100%)',
-                }}
-              />
-            )}
-
-            {pages.map((spec, idx) => {
-              const isVisible = visibleIndices.includes(idx);
-              const animClass =
-                isVisible && slideAnim
-                  ? slideAnim.dir === 'next'
-                    ? 'page-transition-next'
-                    : 'page-transition-prev'
-                  : '';
-
-              return (
+            <div
+              className="scale-stage relative flex items-center justify-center gap-4"
+              style={{ '--stage-scale': effectiveScale } as React.CSSProperties}
+            >
+              {isTwoUp && (
                 <div
-                  key={
-                    isVisible && slideAnim
-                      ? `${spec.id}-${slideAnim.tick}`
-                      : spec.id
-                  }
-                  className={`magazine-page-wrapper ${animClass} ${
-                    isVisible ? '' : 'is-inactive-page'
-                  }`}
-                >
-                  {spec.render(navigateToPageNumber)}
-                </div>
-              );
-            })}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-0 left-1/2 top-0 z-20 w-8 -translate-x-1/2 print:hidden"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(20,12,11,0.34) 50%, rgba(0,0,0,0) 100%)',
+                  }}
+                />
+              )}
+
+              {pages.map((spec, idx) => {
+                const isVisible = visibleIndices.includes(idx);
+                const animClass =
+                  isVisible && slideAnim
+                    ? slideAnim.dir === 'next'
+                      ? 'page-transition-next'
+                      : 'page-transition-prev'
+                    : '';
+
+                return (
+                  <div
+                    key={
+                      isVisible && slideAnim
+                        ? `${spec.id}-${slideAnim.tick}`
+                        : spec.id
+                    }
+                    className={`magazine-page-wrapper ${animClass} ${
+                      isVisible ? '' : 'is-inactive-page'
+                    }`}
+                  >
+                    {spec.render(navigateToPageNumber)}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </main>
@@ -1013,7 +1012,7 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
       {/* Bottom Floating Control Dock */}
       <nav
         aria-label="Magazine controls"
-        className="z-40 mb-2.5 flex max-w-[calc(100vw-1rem)] items-center justify-center gap-1 rounded-full border border-cream/15 bg-[#261D1C]/95 px-2.5 py-1.5 font-sans text-xs text-cream shadow-2xl backdrop-blur-md sm:mb-3 sm:gap-2 sm:px-3.5 sm:py-2 print:hidden"
+        className="fixed bottom-3 left-1/2 z-50 -translate-x-1/2 flex max-w-[calc(100vw-1rem)] items-center justify-center gap-1 rounded-full border border-cream/15 bg-[#261D1C]/95 px-2.5 py-1.5 font-sans text-xs text-cream shadow-2xl backdrop-blur-md sm:gap-2 sm:px-3.5 sm:py-2 print:hidden"
       >
         <button
           type="button"
@@ -1073,7 +1072,7 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
           <button
             type="button"
             onClick={() =>
-              setUserZoom((z) => Number(Math.max(0.65, z - 0.05).toFixed(2)))
+              setUserZoom((z) => Number(Math.max(0.65, z - 0.1).toFixed(2)))
             }
             className="rounded-full p-1 text-cream/75 hover:bg-cream/10 hover:text-cream"
             title="Zoom Out"
@@ -1091,7 +1090,7 @@ export const MagazineViewer: React.FC<MagazineViewerProps> = ({
           <button
             type="button"
             onClick={() =>
-              setUserZoom((z) => Number(Math.min(1.1, z + 0.05).toFixed(2)))
+              setUserZoom((z) => Number(Math.min(1.8, z + 0.1).toFixed(2)))
             }
             className="rounded-full p-1 text-cream/75 hover:bg-cream/10 hover:text-cream"
             title="Zoom In"
